@@ -301,10 +301,11 @@
       <header class="page-head"><h1>About ${esc(DATA.site.name)}</h1><p class="lede">Created by Sankul Suri</p></header>
       <div class="about band" style="padding-top:28px">
         <div class="about-text">
-          <p>I'm Sankul Suri, an aspiring Canadian essayist and an insatiably curious observer of the world around me. I'm drawn to human behaviour, to ideas that question conventional thinking, and to stories that help explain how the world works.</p>
-          <p>I hold an engineering degree in electronics and an MBA in marketing, and I have worked with multinational organizations in several industries. I've spent nearly five years in Canadian consumer lending. I started in underwriting and moved into fraud analysis, then quality assurance. That work taught me to scrutinize evidence and spot patterns other people miss.</p>
-          <p>${esc(DATA.site.name)} began in 2017, when I built a content library for an audio and text platform by hand, one public RSS feed at a time. This is that idea reimagined for a new era. The same instinct for verification lives on in the public Sources page, where anyone can check the status of every feed.</p>
-          <p>The principle is simple: make exceptional publicly available content easier to discover, and send every reader back to the publisher and the voices behind the words.</p>
+          <p>I'm Sankul Suri, an aspiring Canadian writer, an insatiably curious mind with an analytical bent, and a keen observer of the world around me. I'm fascinated by human behaviour, by ideas that question conventional thinking, and by stories that help explain how the world works.</p>
+          <p>I hold an engineering degree in electronics and an MBA in marketing. Earlier in my career I held management roles at multinational organizations in customer success, client retention and pre-sales, where I also coached the teams around me.</p>
+          <p>In Canada I've grown step by step over nearly five years in consumer lending. I started as a loan underwriting officer, was promoted to fraud analyst, and now work in quality assurance on the audit team that reviews underwriting files. Each move sharpened my ability to scrutinize evidence and spot the patterns other people miss.</p>
+          <p>That instinct for verification carries into ${esc(DATA.site.name)}. Its public Sources page lets anyone check the status of every content feed. The idea itself goes back to 2017, when I built a content library for an audio and text platform by hand, one public RSS feed at a time. ${esc(DATA.site.name)} is that idea reimagined for a new era.</p>
+          <p>Its principle is simple: make exceptional publicly available content easier to discover, and lead every reader back to the original publisher and the voices behind the words.</p>
         </div>
         <aside class="contact" aria-label="Contact">
           <h2>Let's collaborate</h2>
