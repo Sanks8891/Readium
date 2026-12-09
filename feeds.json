@@ -14,16 +14,15 @@
         { "name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
         { "name": "The Guardian", "url": "https://www.theguardian.com/world/rss" },
         { "name": "NPR", "url": "https://feeds.npr.org/1004/rss.xml" },
-        { "name": "CBC News", "url": "https://rss.cbc.ca/lineup/world.xml" }
+        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/world/" }
       ]
     },
     {
       "slug": "canada", "name": "Canada", "color": "#d62839",
       "blurb": "News from coast to coast to coast.",
       "feeds": [
-        { "name": "CBC News", "url": "https://rss.cbc.ca/lineup/topstories.xml" },
-        { "name": "CBC Canada", "url": "https://rss.cbc.ca/lineup/canada.xml" },
-        { "name": "CBC Toronto", "url": "https://rss.cbc.ca/lineup/canada-toronto.xml" },
+        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/" },
+        { "name": "Globe Toronto", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/toronto/" },
         { "name": "Global News", "url": "https://globalnews.ca/feed/" },
         { "name": "CityNews Toronto", "url": "https://toronto.citynews.ca/feed/" }
       ]
@@ -36,8 +35,7 @@
         { "name": "The Guardian", "url": "https://www.theguardian.com/business/rss" },
         { "name": "CNBC", "url": "https://www.cnbc.com/id/10001147/device/rss/rss.html" },
         { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/" },
-        { "name": "The Economist", "url": "https://www.economist.com/finance-and-economics/rss.xml" },
-        { "name": "CBC Business", "url": "https://rss.cbc.ca/lineup/business.xml" }
+        { "name": "The Economist", "url": "https://www.economist.com/finance-and-economics/rss.xml" }
       ]
     },
     {
@@ -48,7 +46,7 @@
         { "name": "NPR Politics", "url": "https://feeds.npr.org/1014/rss.xml" },
         { "name": "Politico", "url": "https://rss.politico.com/politics-news.xml" },
         { "name": "The Hill", "url": "https://thehill.com/homenews/feed/" },
-        { "name": "CBC Politics", "url": "https://rss.cbc.ca/lineup/politics.xml" }
+        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/politics/" }
       ]
     },
     {
@@ -135,7 +133,7 @@
         { "name": "Sky Sports", "url": "https://www.skysports.com/rss/12040" },
         { "name": "CBS Sports", "url": "https://www.cbssports.com/rss/headlines/" },
         { "name": "The Guardian", "url": "https://www.theguardian.com/sport/rss" },
-        { "name": "CBC Sports", "url": "https://rss.cbc.ca/lineup/sports.xml" },
+        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/sports/" },
         { "name": "Sportsnet", "url": "https://www.sportsnet.ca/feed/" }
       ]
     },
@@ -296,8 +294,7 @@
         { "name": "Smithsonian", "url": "https://www.smithsonianmag.com/rss/history/" },
         { "name": "History Today", "url": "https://www.historytoday.com/feed/rss.xml" },
         { "name": "HistoryNet", "url": "https://www.historynet.com/feed/" },
-        { "name": "JSTOR Daily", "url": "https://daily.jstor.org/feed/" },
-        { "name": "Ancient Origins", "url": "https://www.ancient-origins.net/rss.xml" }
+        { "name": "JSTOR Daily", "url": "https://daily.jstor.org/feed/" }
       ]
     },
     {
@@ -307,8 +304,7 @@
         { "name": "Bee Culture", "url": "https://www.beeculture.com/feed/" },
         { "name": "American Bee Journal", "url": "https://americanbeejournal.com/feed/" },
         { "name": "The Apiarist", "url": "https://www.theapiarist.org/feed/" },
-        { "name": "Carolina Honeybees", "url": "https://www.carolinahoneybees.com/feed/" },
-        { "name": "Honey Bee Suite", "url": "https://honeybeesuite.com/feed/" }
+        { "name": "Carolina Honeybees", "url": "https://www.carolinahoneybees.com/feed/" }
       ]
     },
     {
