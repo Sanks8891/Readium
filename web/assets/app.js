@@ -301,11 +301,10 @@
       <header class="page-head"><h1>About ${esc(DATA.site.name)}</h1><p class="lede">Created by Sankul Suri</p></header>
       <div class="about band" style="padding-top:28px">
         <div class="about-text">
-          <p>I'm Sankul Suri, a voracious reader and a lifelong knowledge seeker. I built ${esc(DATA.site.name)} so that the best free, public writing in the world sits on one platform, open to everyone.</p>
-          <p>I hold an engineering degree in electronics and an MBA in marketing, and I have worked with multinational companies across the world. Engineering taught me how systems fit together. Marketing taught me what makes a person stop and read.</p>
-          <p>By temperament I'm an enigmatic observer with an analytical bent of mind, and one question keeps drawing me back: how do people find what is worth their time? I first answered it by hand in 2017, when I built the content library for an audio and text platform from publishers' public RSS feeds, long before AI tools were part of everyday work.</p>
-          <p>Since then I've spent almost five years in Canadian consumer lending. I started in underwriting and moved into fraud analysis, then quality assurance. Checking sources is second nature now, which is why this site has a public Sources page showing the health of every feed.</p>
-          <p>${esc(DATA.site.name)} is that 2017 idea, rebuilt for today. Every story links back to the publisher who wrote it.</p>
+          <p>I'm Sankul Suri, an aspiring Canadian essayist and an insatiably curious observer of the world around me. I'm drawn to human behaviour, to ideas that question conventional thinking, and to stories that help explain how the world works.</p>
+          <p>I hold an engineering degree in electronics and an MBA in marketing, and I have worked with multinational organizations in several industries. I've spent nearly five years in Canadian consumer lending. I started in underwriting and moved into fraud analysis, then quality assurance. That work taught me to scrutinize evidence and spot patterns other people miss.</p>
+          <p>${esc(DATA.site.name)} began in 2017, when I built a content library for an audio and text platform by hand, one public RSS feed at a time. This is that idea reimagined for a new era. The same instinct for verification lives on in the public Sources page, where anyone can check the status of every feed.</p>
+          <p>The principle is simple: make exceptional publicly available content easier to discover, and send every reader back to the publisher and the voices behind the words.</p>
         </div>
         <aside class="contact" aria-label="Contact">
           <h2>Let's collaborate</h2>
