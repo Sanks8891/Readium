@@ -1,6 +1,6 @@
 # Readium
 
-A free magazine built entirely from public feeds. Readium reads 139 RSS and Atom feeds and 15 podcast feeds, sorts them into 29 sections (from world news and fashion to beekeeping and paranormal research), finds a photo for every story, and republishes itself every 3 hours.
+A free magazine built entirely from public feeds. Readium reads 141 RSS and Atom feeds and 15 podcast feeds, sorts them into 29 sections (from world news and fashion to beekeeping and paranormal research), finds a photo for every story, and republishes itself every 3 hours.
 
 It has no server, no database and no monthly bill.
 
@@ -10,7 +10,7 @@ It has no server, no database and no monthly bill.
 
 ```mermaid
 flowchart LR
-  A[154 public feeds<br/>news, magazines, blogs, podcasts] --> B[GitHub Actions<br/>every 3 hours]
+  A[156 public feeds<br/>news, magazines, blogs, podcasts] --> B[GitHub Actions<br/>every 3 hours]
   B --> C[Clean text, find photos,<br/>drop duplicates, check health]
   C --> D[One edition file<br/>data/latest.json]
   D --> E[GitHub Pages<br/>free hosting]

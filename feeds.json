@@ -14,17 +14,18 @@
         { "name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
         { "name": "The Guardian", "url": "https://www.theguardian.com/world/rss" },
         { "name": "NPR", "url": "https://feeds.npr.org/1004/rss.xml" },
-        { "name": "CBC News", "url": "https://www.cbc.ca/webfeed/rss/rss-world" }
+        { "name": "CBC News", "url": "https://rss.cbc.ca/lineup/world.xml" }
       ]
     },
     {
       "slug": "canada", "name": "Canada", "color": "#d62839",
       "blurb": "News from coast to coast to coast.",
       "feeds": [
-        { "name": "CBC News", "url": "https://www.cbc.ca/webfeed/rss/rss-topstories" },
-        { "name": "CBC Canada", "url": "https://www.cbc.ca/webfeed/rss/rss-canada" },
-        { "name": "CBC Toronto", "url": "https://www.cbc.ca/webfeed/rss/rss-canada-toronto" },
-        { "name": "Global News", "url": "https://globalnews.ca/feed/" }
+        { "name": "CBC News", "url": "https://rss.cbc.ca/lineup/topstories.xml" },
+        { "name": "CBC Canada", "url": "https://rss.cbc.ca/lineup/canada.xml" },
+        { "name": "CBC Toronto", "url": "https://rss.cbc.ca/lineup/canada-toronto.xml" },
+        { "name": "Global News", "url": "https://globalnews.ca/feed/" },
+        { "name": "CityNews Toronto", "url": "https://toronto.citynews.ca/feed/" }
       ]
     },
     {
@@ -34,9 +35,9 @@
         { "name": "BBC Business", "url": "https://feeds.bbci.co.uk/news/business/rss.xml" },
         { "name": "The Guardian", "url": "https://www.theguardian.com/business/rss" },
         { "name": "CNBC", "url": "https://www.cnbc.com/id/10001147/device/rss/rss.html" },
-        { "name": "Financial Post", "url": "https://financialpost.com/feed/" },
+        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/" },
         { "name": "The Economist", "url": "https://www.economist.com/finance-and-economics/rss.xml" },
-        { "name": "CBC Business", "url": "https://www.cbc.ca/webfeed/rss/rss-business" }
+        { "name": "CBC Business", "url": "https://rss.cbc.ca/lineup/business.xml" }
       ]
     },
     {
@@ -47,7 +48,7 @@
         { "name": "NPR Politics", "url": "https://feeds.npr.org/1014/rss.xml" },
         { "name": "Politico", "url": "https://rss.politico.com/politics-news.xml" },
         { "name": "The Hill", "url": "https://thehill.com/homenews/feed/" },
-        { "name": "CBC Politics", "url": "https://www.cbc.ca/webfeed/rss/rss-politics" }
+        { "name": "CBC Politics", "url": "https://rss.cbc.ca/lineup/politics.xml" }
       ]
     },
     {
@@ -131,9 +132,10 @@
       "blurb": "Scores, trades and the stories behind the games.",
       "feeds": [
         { "name": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/rss.xml" },
-        { "name": "ESPN", "url": "https://www.espn.com/espn/rss/news" },
+        { "name": "Sky Sports", "url": "https://www.skysports.com/rss/12040" },
+        { "name": "CBS Sports", "url": "https://www.cbssports.com/rss/headlines/" },
         { "name": "The Guardian", "url": "https://www.theguardian.com/sport/rss" },
-        { "name": "CBC Sports", "url": "https://www.cbc.ca/webfeed/rss/rss-sports" },
+        { "name": "CBC Sports", "url": "https://rss.cbc.ca/lineup/sports.xml" },
         { "name": "Sportsnet", "url": "https://www.sportsnet.ca/feed/" }
       ]
     },
@@ -273,7 +275,7 @@
       "feeds": [
         { "name": "Car and Driver", "url": "https://www.caranddriver.com/rss/all.xml/" },
         { "name": "Electrek", "url": "https://electrek.co/feed/" },
-        { "name": "Autoblog", "url": "https://www.autoblog.com/rss.xml" },
+        { "name": "Road & Track", "url": "https://www.roadandtrack.com/rss/all.xml/" },
         { "name": "Motor1", "url": "https://www.motor1.com/rss/news/all/" }
       ]
     },

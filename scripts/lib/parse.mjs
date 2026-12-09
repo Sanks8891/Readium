@@ -14,7 +14,9 @@ const xml = new XMLParser({
   parseTagValue: false,
   parseAttributeValue: false,
   trimValues: true,
-  processEntities: true,
+  // Big news feeds use thousands of ordinary entities (&amp; and friends). Keep the
+  // parser's protection against entity bombs, but don't cap normal use.
+  processEntities: { enabled: true, maxTotalExpansions: 1e6, maxExpandedLength: 5e7 },
   htmlEntities: true,
   isArray: (name) => ARRAY_TAGS.has(name),
 });

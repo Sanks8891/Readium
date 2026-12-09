@@ -43,11 +43,11 @@ function decodeBody(buf, contentType) {
   try { return new TextDecoder(declared.toLowerCase()).decode(buf); } catch { return new TextDecoder('utf-8').decode(buf); }
 }
 
-async function get(url, { timeout = 20000, accept, maxBytes = 6e6 } = {}) {
+async function get(url, { timeout = 20000, accept, maxBytes = 4e7 } = {}) {
   let lastErr;
   for (let attempt = 0; attempt < 2; attempt++) {
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), timeout);
+    const timer = setTimeout(() => ctl.abort(), timeout * (attempt + 1)); // second try waits longer
     try {
       const res = await fetch(url, {
         signal: ctl.signal,
