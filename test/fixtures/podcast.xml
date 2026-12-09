@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>Planet Money</title><link>https://www.npr.org/planetmoney</link>
+<itunes:image href="https://media.npr.org/assets/img/pm-art.jpg"/>
+<item><title>When designing a game, what's in a name?</title><link>https://www.npr.org/2026/01/21/planet-money-game</link>
+<description>The team names its board game.</description><pubDate>Thu, 22 Jan 2026 03:48:46 +0000</pubDate>
+<enclosure url="https://chrt.fm/track/abc/play.podtrac.com/npr-510289/episode.mp3" length="0" type="audio/mpeg"/>
+<itunes:duration>00:32:10</itunes:duration></item>
+<item><title>Trailer</title><link>https://www.npr.org/trailer</link><pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
+<enclosure url="https://example.org/trailer.mp3" type="audio/mpeg"/><itunes:duration>95</itunes:duration></item>
+</channel></rss>
