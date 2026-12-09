@@ -4,7 +4,7 @@ A free magazine built entirely from public feeds. Readium reads 139 RSS and Atom
 
 It has no server, no database and no monthly bill.
 
-**Live site:** https://YOURUSERNAME.github.io/readium
+**Live site:** https://sanks8891.github.io/Readium/
 
 ## How it works
 
