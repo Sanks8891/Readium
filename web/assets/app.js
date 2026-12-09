@@ -311,7 +311,6 @@
           <h2>Let's collaborate</h2>
           <p>For partnerships, new sections, publisher questions or a conversation about ${esc(DATA.site.name)}, get in touch.</p>
           <a class="contact-row" href="mailto:${mail}"><span>Email</span><b>${mail}</b></a>
-          <a class="contact-row" href="tel:+14164508647"><span>Phone</span><b>416-450-8647</b></a>
         </aside>
         </div>
       </div>
