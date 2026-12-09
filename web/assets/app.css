@@ -342,5 +342,7 @@ body.has-player .foot { padding-bottom: 120px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; grid-column: 2; }
 .foot-links a { padding: 8px 0; font-weight: 600; border-bottom: 1px solid transparent; }
 .foot-links a:hover { border-color: currentColor; }
+.foot-by { grid-column: 2; margin: 0; font: italic 400 18px/1.3 var(--serif); }
+.foot-by a { border-bottom: 1px solid currentColor; }
 .foot-small { grid-column: 2; margin: 0; font-size: 13.5px; opacity: .65; }
-@media (max-width: 760px) { .foot-in { grid-template-columns: 1fr; } .foot-links, .foot-small { grid-column: auto; } }
+@media (max-width: 760px) { .foot-in { grid-template-columns: 1fr; } .foot-links, .foot-small, .foot-by { grid-column: auto; } }

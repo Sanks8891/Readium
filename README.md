@@ -1,6 +1,6 @@
 # Readium
 
-A free magazine built entirely from public feeds. Readium reads 137 RSS and Atom feeds and 15 podcast feeds, sorts them into 29 sections (from world news and fashion to beekeeping and paranormal research), finds a photo for every story, and republishes itself every 3 hours.
+A free magazine built entirely from public feeds, created by Sankul Suri. Readium reads 137 RSS and Atom feeds and 15 podcast feeds, sorts them into 29 sections (from world news and fashion to beekeeping and paranormal research), finds a photo for every story, and republishes itself every 3 hours.
 
 It has no server, no database and no monthly bill.
 

@@ -298,13 +298,14 @@
     setPage('about', 'About');
     const s = DATA.stats;
     view.innerHTML = `<div class="wrap">
-      <header class="page-head"><h1>About ${esc(DATA.site.name)}</h1></header>
+      <header class="page-head"><h1>About ${esc(DATA.site.name)}</h1><p class="lede">Created by Sankul Suri</p></header>
       <div class="about band" style="padding-top:28px">
         <div class="about-text">
-          <p>I first built something like this in 2017, before AI tools were part of everyday work. The job was to fill a new audio and text platform with everything people like to read. That meant fashion and football as well as beekeeping and ghost stories.</p>
-          <p>I searched the web for publishers' public RSS feeds and sorted them by topic. Our engineers then connected them to the site through Zapier and AWS. It took weeks.</p>
-          <p>Since then I've spent almost five years in Canadian consumer lending. I started in underwriting and moved into fraud analysis, then quality assurance. That work taught me to check sources carefully and to notice fast when something breaks. The Sources page is that habit in public: it shows which feeds answered in the latest run.</p>
-          <p>${esc(DATA.site.name)} is the 2017 idea rebuilt with free tools, so it costs nothing to run and every story still links back to the publisher who wrote it.</p>
+          <p>I'm Sankul Suri, a voracious reader and a lifelong knowledge seeker. I built ${esc(DATA.site.name)} so that the best free, public writing in the world sits on one platform, open to everyone.</p>
+          <p>I hold an engineering degree in electronics and an MBA in marketing, and I have worked with multinational companies across the world. Engineering taught me how systems fit together. Marketing taught me what makes a person stop and read.</p>
+          <p>By temperament I'm an enigmatic observer with an analytical bent of mind, and one question keeps drawing me back: how do people find what is worth their time? I first answered it by hand in 2017, when I built the content library for an audio and text platform from publishers' public RSS feeds, long before AI tools were part of everyday work.</p>
+          <p>Since then I've spent almost five years in Canadian consumer lending. I started in underwriting and moved into fraud analysis, then quality assurance. Checking sources is second nature now, which is why this site has a public Sources page showing the health of every feed.</p>
+          <p>${esc(DATA.site.name)} is that 2017 idea rebuilt with free tools. It costs nothing to run, asks nothing of its readers, and every story links back to the publisher who wrote it.</p>
         </div>
         <div>
           <h2 style="font-size:30px;margin-bottom:16px">How it works</h2>
