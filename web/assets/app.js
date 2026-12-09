@@ -296,7 +296,7 @@
   // ---------- about ----------
   function renderAbout() {
     setPage('about', 'About');
-    const s = DATA.stats;
+    const mail = ['surisankul7', 'gmail.com'].join('@'); // kept out of plain HTML to slow down spam bots
     view.innerHTML = `<div class="wrap">
       <header class="page-head"><h1>About ${esc(DATA.site.name)}</h1><p class="lede">Created by Sankul Suri</p></header>
       <div class="about band" style="padding-top:28px">
@@ -305,17 +305,14 @@
           <p>I hold an engineering degree in electronics and an MBA in marketing, and I have worked with multinational companies across the world. Engineering taught me how systems fit together. Marketing taught me what makes a person stop and read.</p>
           <p>By temperament I'm an enigmatic observer with an analytical bent of mind, and one question keeps drawing me back: how do people find what is worth their time? I first answered it by hand in 2017, when I built the content library for an audio and text platform from publishers' public RSS feeds, long before AI tools were part of everyday work.</p>
           <p>Since then I've spent almost five years in Canadian consumer lending. I started in underwriting and moved into fraud analysis, then quality assurance. Checking sources is second nature now, which is why this site has a public Sources page showing the health of every feed.</p>
-          <p>${esc(DATA.site.name)} is that 2017 idea rebuilt with free tools. It costs nothing to run, asks nothing of its readers, and every story links back to the publisher who wrote it.</p>
+          <p>${esc(DATA.site.name)} is that 2017 idea, rebuilt for today. Every story links back to the publisher who wrote it.</p>
         </div>
-        <div>
-          <h2 style="font-size:30px;margin-bottom:16px">How it works</h2>
-          <ol class="flow">
-            <li><b>${s.feeds} public feeds</b><span>RSS and Atom feeds that publishers and podcasters share openly, grouped into ${DATA.categories.length} sections.</span></li>
-            <li><b>A robot wakes up every ${esc(DATA.site.refreshHours)} hours</b><span>GitHub Actions reads every feed, cleans the text and finds a photo for each story. This edition took ${s.buildSeconds} seconds.</span></li>
-            <li><b>One edition file</b><span>${s.stories.toLocaleString('en-CA')} stories and ${DATA.podcasts.length} podcasts saved together. If a feed fails, its last good stories are kept.</span></li>
-            <li><b>Published free</b><span>GitHub Pages serves the site. Your browser does the rest, including search and the podcast player.</span></li>
-          </ol>
-          <div class="cost"><b>$0</b><span>a month to run. No servers to rent and no paid plugins.</span></div>
+        <aside class="contact" aria-label="Contact">
+          <h2>Let's collaborate</h2>
+          <p>For partnerships, new sections, publisher questions or a conversation about ${esc(DATA.site.name)}, get in touch.</p>
+          <a class="contact-row" href="mailto:${mail}"><span>Email</span><b>${mail}</b></a>
+          <a class="contact-row" href="tel:+14164508647"><span>Phone</span><b>416-450-8647</b></a>
+        </aside>
         </div>
       </div>
     </div>`;
