@@ -923,10 +923,6 @@
             {
               "name": "The Guardian",
               "url": "https://www.theguardian.com/lifeandstyle/pets/rss"
-            },
-            {
-              "name": "Modern Dog",
-              "url": "https://moderndogmagazine.com/rss.xml"
             }
           ]
         },
@@ -1049,10 +1045,6 @@
         {
           "name": "PetaPixel",
           "url": "https://petapixel.com/feed/"
-        },
-        {
-          "name": "DPReview",
-          "url": "https://www.dpreview.com/feeds/news.xml"
         },
         {
           "name": "Fstoppers",

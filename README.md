@@ -1,6 +1,6 @@
 # Readium
 
-A free magazine built entirely from public feeds, created by Sankul Suri. Readium reads 232 RSS and Atom feeds and 16 podcast feeds, sorts them into 36 sections and 31 sub-sections (from world news, Bollywood and six city pages to beekeeping and paranormal research), finds a photo for every story, and republishes itself every 3 hours.
+A free magazine built entirely from public feeds, created by Sankul Suri. Readium reads 230 RSS and Atom feeds and 15 podcast feeds, sorts them into 36 sections and 31 sub-sections (from world news, Bollywood and six city pages to beekeeping and paranormal research), finds a photo for every story, and republishes itself every 3 hours.
 
 It has no server, no database and no monthly bill.
 
@@ -10,7 +10,7 @@ It has no server, no database and no monthly bill.
 
 ```mermaid
 flowchart LR
-  A[248 public feeds<br/>news, magazines, blogs, podcasts] --> B[GitHub Actions<br/>every 3 hours]
+  A[245 public feeds<br/>news, magazines, blogs, podcasts] --> B[GitHub Actions<br/>every 3 hours]
   B --> C[Clean text, find photos,<br/>drop duplicates, check health]
   C --> D[Edition files<br/>a small index plus one file per section]
   D --> E[GitHub Pages<br/>free hosting]
