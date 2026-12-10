@@ -925,12 +925,8 @@
               "url": "https://www.theguardian.com/lifeandstyle/pets/rss"
             },
             {
-              "name": "Rover",
-              "url": "https://www.rover.com/blog/feed/"
-            },
-            {
-              "name": "American Kennel Club",
-              "url": "https://www.akc.org/feed/"
+              "name": "Modern Dog",
+              "url": "https://moderndogmagazine.com/rss.xml"
             }
           ]
         },
