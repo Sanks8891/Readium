@@ -1,6 +1,6 @@
 # Readium
 
-A free magazine built entirely from public feeds, created by Sankul Suri. Readium reads 137 RSS and Atom feeds and 15 podcast feeds, sorts them into 29 sections (from world news and fashion to beekeeping and paranormal research), finds a photo for every story, and republishes itself every 3 hours.
+A free magazine built entirely from public feeds, created by Sankul Suri. Readium reads 232 RSS and Atom feeds and 16 podcast feeds, sorts them into 36 sections and 31 sub-sections (from world news, Bollywood and six city pages to beekeeping and paranormal research), finds a photo for every story, and republishes itself every 3 hours.
 
 It has no server, no database and no monthly bill.
 
@@ -10,9 +10,9 @@ It has no server, no database and no monthly bill.
 
 ```mermaid
 flowchart LR
-  A[152 public feeds<br/>news, magazines, blogs, podcasts] --> B[GitHub Actions<br/>every 3 hours]
+  A[248 public feeds<br/>news, magazines, blogs, podcasts] --> B[GitHub Actions<br/>every 3 hours]
   B --> C[Clean text, find photos,<br/>drop duplicates, check health]
-  C --> D[One edition file<br/>data/latest.json]
+  C --> D[Edition files<br/>a small index plus one file per section]
   D --> E[GitHub Pages<br/>free hosting]
   E --> F[Your browser<br/>search, sections, podcast player]
 ```
@@ -27,7 +27,9 @@ flowchart LR
 
 - **Cover:** the home page is a fresh magazine cover each edition, with the lead story and three cover lines.
 - **The rack:** every section shown as a cover, with its newest photo.
-- **Section pages:** a lead story, a grid of the rest, and filters by publisher.
+- **Section pages:** a lead story, a grid of the rest, sub-section tabs (for example Sports: Hockey, Soccer, Cricket) and filters by publisher.
+- **Cities:** Toronto, New York City, London, Paris, Delhi and Mumbai, each with its own page.
+- **Fast on phones:** the home page loads a small index; each section's stories load only when someone opens it.
 - **Podcasts:** 15 shows with a player that keeps playing while you browse. Audio streams from each show's own host, so Readium stores nothing.
 - **Search:** instant, in the browser, across every story and episode. Press `/` to open it.
 - **Sources and feed health:** every feed, whether it answered this run, and how many stories it sent.

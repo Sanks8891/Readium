@@ -7,332 +7,1488 @@
   },
   "categories": [
     {
-      "slug": "world", "name": "World news", "color": "#b4233c",
+      "slug": "world",
+      "name": "World news",
+      "color": "#b4233c",
       "blurb": "The day's biggest stories from every continent.",
       "feeds": [
-        { "name": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml" },
-        { "name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/world/rss" },
-        { "name": "NPR", "url": "https://feeds.npr.org/1004/rss.xml" },
-        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/world/" }
+        {
+          "name": "BBC News",
+          "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/xml/rss/all.xml"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/rss"
+        },
+        {
+          "name": "NPR",
+          "url": "https://feeds.npr.org/1004/rss.xml"
+        },
+        {
+          "name": "The Globe and Mail",
+          "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/world/"
+        }
       ]
     },
     {
-      "slug": "canada", "name": "Canada", "color": "#d62839",
+      "slug": "canada",
+      "name": "Canada",
+      "color": "#d62839",
       "blurb": "News from coast to coast to coast.",
       "feeds": [
-        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/" },
-        { "name": "Globe Toronto", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/toronto/" },
-        { "name": "Global News", "url": "https://globalnews.ca/feed/" },
-        { "name": "CityNews Toronto", "url": "https://toronto.citynews.ca/feed/" }
+        {
+          "name": "The Globe and Mail",
+          "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/"
+        },
+        {
+          "name": "Global News",
+          "url": "https://globalnews.ca/feed/"
+        }
       ]
     },
     {
-      "slug": "business", "name": "Business & economy", "color": "#1d4e89",
+      "slug": "cities",
+      "name": "Cities",
+      "color": "#0b5f7a",
+      "blurb": "Local news, food and culture from six great cities.",
+      "subs": [
+        {
+          "slug": "toronto",
+          "name": "Toronto",
+          "feeds": [
+            {
+              "name": "Globe Toronto",
+              "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/toronto/"
+            },
+            {
+              "name": "CityNews Toronto",
+              "url": "https://toronto.citynews.ca/feed/"
+            },
+            {
+              "name": "Toronto Life",
+              "url": "https://torontolife.com/feed/"
+            },
+            {
+              "name": "NOW Toronto",
+              "url": "https://nowtoronto.com/feed/"
+            },
+            {
+              "name": "blogTO",
+              "url": "https://www.blogto.com/rss/blogto.xml"
+            }
+          ]
+        },
+        {
+          "slug": "new-york",
+          "name": "New York City",
+          "feeds": [
+            {
+              "name": "Gothamist",
+              "url": "https://gothamist.com/feed"
+            },
+            {
+              "name": "The New York Times",
+              "url": "https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml"
+            },
+            {
+              "name": "amNY",
+              "url": "https://www.amny.com/feed/"
+            },
+            {
+              "name": "Eater NY",
+              "url": "https://ny.eater.com/rss/index.xml"
+            }
+          ]
+        },
+        {
+          "slug": "london",
+          "name": "London",
+          "feeds": [
+            {
+              "name": "BBC London",
+              "url": "https://feeds.bbci.co.uk/news/england/london/rss.xml"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/uk/london/rss"
+            },
+            {
+              "name": "Evening Standard",
+              "url": "https://www.standard.co.uk/news/london/rss"
+            },
+            {
+              "name": "MyLondon",
+              "url": "https://www.mylondon.news/news/?service=rss"
+            }
+          ]
+        },
+        {
+          "slug": "paris",
+          "name": "Paris",
+          "feeds": [
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/france/rss"
+            },
+            {
+              "name": "Le Monde in English",
+              "url": "https://www.lemonde.fr/en/rss/une.xml"
+            },
+            {
+              "name": "The Local France",
+              "url": "https://www.thelocal.fr/feeds/rss.php"
+            },
+            {
+              "name": "HiP Paris",
+              "url": "https://hipparis.com/feed/"
+            },
+            {
+              "name": "Messy Nessy",
+              "url": "https://www.messynessychic.com/feed/"
+            }
+          ]
+        },
+        {
+          "slug": "delhi",
+          "name": "Delhi",
+          "feeds": [
+            {
+              "name": "Hindustan Times",
+              "url": "https://www.hindustantimes.com/feeds/rss/cities/delhi-news/rssfeed.xml"
+            },
+            {
+              "name": "The Indian Express",
+              "url": "https://indianexpress.com/section/cities/delhi/feed/"
+            },
+            {
+              "name": "The Times of India",
+              "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128839596.cms"
+            }
+          ]
+        },
+        {
+          "slug": "mumbai",
+          "name": "Mumbai",
+          "feeds": [
+            {
+              "name": "Hindustan Times",
+              "url": "https://www.hindustantimes.com/feeds/rss/cities/mumbai-news/rssfeed.xml"
+            },
+            {
+              "name": "The Indian Express",
+              "url": "https://indianexpress.com/section/cities/mumbai/feed/"
+            },
+            {
+              "name": "The Times of India",
+              "url": "https://timesofindia.indiatimes.com/rssfeeds/-2128838597.cms"
+            },
+            {
+              "name": "Free Press Journal",
+              "url": "https://www.freepressjournal.in/stories.rss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "business",
+      "name": "Business & economy",
+      "color": "#1d4e89",
       "blurb": "Markets, money and the companies moving them.",
-      "feeds": [
-        { "name": "BBC Business", "url": "https://feeds.bbci.co.uk/news/business/rss.xml" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/business/rss" },
-        { "name": "CNBC", "url": "https://www.cnbc.com/id/10001147/device/rss/rss.html" },
-        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/" },
-        { "name": "The Economist", "url": "https://www.economist.com/finance-and-economics/rss.xml" }
+      "subs": [
+        {
+          "slug": "economy",
+          "name": "Economy",
+          "feeds": [
+            {
+              "name": "BBC Business",
+              "url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/business/rss"
+            },
+            {
+              "name": "The Globe and Mail",
+              "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/"
+            },
+            {
+              "name": "The Economist",
+              "url": "https://www.economist.com/finance-and-economics/rss.xml"
+            }
+          ]
+        },
+        {
+          "slug": "markets",
+          "name": "Markets",
+          "feeds": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/id/10001147/device/rss/rss.html"
+            },
+            {
+              "name": "MarketWatch",
+              "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+            },
+            {
+              "name": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/news/rssindex"
+            }
+          ]
+        },
+        {
+          "slug": "personal-finance",
+          "name": "Personal finance",
+          "feeds": [
+            {
+              "name": "MoneySense",
+              "url": "https://www.moneysense.ca/feed/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/money/rss"
+            },
+            {
+              "name": "NerdWallet",
+              "url": "https://www.nerdwallet.com/blog/feed/"
+            }
+          ]
+        },
+        {
+          "slug": "startups",
+          "name": "Startups",
+          "feeds": [
+            {
+              "name": "TechCrunch Startups",
+              "url": "https://techcrunch.com/category/startups/feed/"
+            }
+          ]
+        },
+        {
+          "slug": "real-estate",
+          "name": "Real estate",
+          "feeds": [
+            {
+              "name": "Storeys",
+              "url": "https://storeys.com/feed/"
+            },
+            {
+              "name": "HousingWire",
+              "url": "https://www.housingwire.com/feed/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/money/property/rss"
+            }
+          ]
+        }
       ]
     },
     {
-      "slug": "politics", "name": "Politics", "color": "#3a3f8f",
+      "slug": "politics",
+      "name": "Politics",
+      "color": "#3a3f8f",
       "blurb": "Parliaments, elections and the people in charge.",
       "feeds": [
-        { "name": "The Guardian", "url": "https://www.theguardian.com/politics/rss" },
-        { "name": "NPR Politics", "url": "https://feeds.npr.org/1014/rss.xml" },
-        { "name": "Politico", "url": "https://rss.politico.com/politics-news.xml" },
-        { "name": "The Hill", "url": "https://thehill.com/homenews/feed/" },
-        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/politics/" }
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/politics/rss"
+        },
+        {
+          "name": "NPR Politics",
+          "url": "https://feeds.npr.org/1014/rss.xml"
+        },
+        {
+          "name": "Politico",
+          "url": "https://rss.politico.com/politics-news.xml"
+        },
+        {
+          "name": "The Hill",
+          "url": "https://thehill.com/homenews/feed/"
+        },
+        {
+          "name": "The Globe and Mail",
+          "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/politics/"
+        }
       ]
     },
     {
-      "slug": "law-military", "name": "Law & military", "color": "#44505c",
+      "slug": "law-military",
+      "name": "Law & military",
+      "color": "#44505c",
       "blurb": "Courts, rulings, defence and the armed forces.",
       "feeds": [
-        { "name": "SCOTUSblog", "url": "https://www.scotusblog.com/feed/" },
-        { "name": "Above the Law", "url": "https://abovethelaw.com/feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/law/rss" },
-        { "name": "Defense News", "url": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml" },
-        { "name": "Breaking Defense", "url": "https://breakingdefense.com/feed/" },
-        { "name": "Task & Purpose", "url": "https://taskandpurpose.com/feed/" }
+        {
+          "name": "SCOTUSblog",
+          "url": "https://www.scotusblog.com/feed/"
+        },
+        {
+          "name": "Above the Law",
+          "url": "https://abovethelaw.com/feed/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/law/rss"
+        },
+        {
+          "name": "Defense News",
+          "url": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml"
+        },
+        {
+          "name": "Breaking Defense",
+          "url": "https://breakingdefense.com/feed/"
+        },
+        {
+          "name": "Task & Purpose",
+          "url": "https://taskandpurpose.com/feed/"
+        }
       ]
     },
     {
-      "slug": "tech", "name": "Technology", "color": "#2459d6",
+      "slug": "tech",
+      "name": "Technology",
+      "color": "#2459d6",
       "blurb": "AI, apps, chips and the internet's next turn.",
-      "feeds": [
-        { "name": "The Verge", "url": "https://www.theverge.com/rss/index.xml" },
-        { "name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/index" },
-        { "name": "Wired", "url": "https://www.wired.com/feed/rss" },
-        { "name": "TechCrunch", "url": "https://techcrunch.com/feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/technology/rss" }
+      "subs": [
+        {
+          "slug": "news",
+          "name": "Tech news",
+          "feeds": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/rss/index.xml"
+            },
+            {
+              "name": "Ars Technica",
+              "url": "https://feeds.arstechnica.com/arstechnica/index"
+            },
+            {
+              "name": "Wired",
+              "url": "https://www.wired.com/feed/rss"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/feed/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/technology/rss"
+            }
+          ]
+        },
+        {
+          "slug": "ai",
+          "name": "AI",
+          "feeds": [
+            {
+              "name": "The Verge AI",
+              "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+            },
+            {
+              "name": "MIT Technology Review",
+              "url": "https://www.technologyreview.com/feed/"
+            },
+            {
+              "name": "VentureBeat",
+              "url": "https://venturebeat.com/category/ai/feed/"
+            }
+          ]
+        }
       ]
     },
     {
-      "slug": "gadgets", "name": "Gadgets & appliances", "color": "#0f7c8c",
+      "slug": "gadgets",
+      "name": "Gadgets & appliances",
+      "color": "#0f7c8c",
       "blurb": "Reviews and launches for the things in your home and pocket.",
       "feeds": [
-        { "name": "Engadget", "url": "https://www.engadget.com/rss.xml" },
-        { "name": "CNET", "url": "https://www.cnet.com/rss/news/" },
-        { "name": "Digital Trends", "url": "https://www.digitaltrends.com/feed/" },
-        { "name": "Gizmodo", "url": "https://gizmodo.com/feed" }
+        {
+          "name": "Engadget",
+          "url": "https://www.engadget.com/rss.xml"
+        },
+        {
+          "name": "CNET",
+          "url": "https://www.cnet.com/rss/news/"
+        },
+        {
+          "name": "Digital Trends",
+          "url": "https://www.digitaltrends.com/feed/"
+        },
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/feed"
+        }
       ]
     },
     {
-      "slug": "science", "name": "Science", "color": "#5b3cc4",
+      "slug": "science",
+      "name": "Science",
+      "color": "#5b3cc4",
       "blurb": "Discoveries, experiments and the people behind them.",
       "feeds": [
-        { "name": "New Scientist", "url": "https://www.newscientist.com/feed/home/" },
-        { "name": "Quanta", "url": "https://www.quantamagazine.org/feed/" },
-        { "name": "ScienceDaily", "url": "https://www.sciencedaily.com/rss/all.xml" },
-        { "name": "Smithsonian", "url": "https://www.smithsonianmag.com/rss/science-nature/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/science/rss" }
+        {
+          "name": "New Scientist",
+          "url": "https://www.newscientist.com/feed/home/"
+        },
+        {
+          "name": "Quanta",
+          "url": "https://www.quantamagazine.org/feed/"
+        },
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com/rss/all.xml"
+        },
+        {
+          "name": "Smithsonian",
+          "url": "https://www.smithsonianmag.com/rss/science-nature/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/science/rss"
+        }
       ]
     },
     {
-      "slug": "space", "name": "Space", "color": "#1b1f4b",
+      "slug": "space",
+      "name": "Space",
+      "color": "#1b1f4b",
       "blurb": "Launches, telescopes and the night sky.",
       "feeds": [
-        { "name": "NASA", "url": "https://www.nasa.gov/news-release/feed/" },
-        { "name": "Space.com", "url": "https://www.space.com/feeds.xml" },
-        { "name": "Universe Today", "url": "https://www.universetoday.com/feed/" },
-        { "name": "SpaceNews", "url": "https://spacenews.com/feed/" }
+        {
+          "name": "NASA",
+          "url": "https://www.nasa.gov/news-release/feed/"
+        },
+        {
+          "name": "Space.com",
+          "url": "https://www.space.com/feeds.xml"
+        },
+        {
+          "name": "Universe Today",
+          "url": "https://www.universetoday.com/feed/"
+        },
+        {
+          "name": "SpaceNews",
+          "url": "https://spacenews.com/feed/"
+        }
       ]
     },
     {
-      "slug": "health", "name": "Health & wellness", "color": "#0f8b6c",
+      "slug": "health",
+      "name": "Health & wellness",
+      "color": "#0f8b6c",
       "blurb": "Research, medicine and everyday wellbeing.",
       "feeds": [
-        { "name": "NPR Health", "url": "https://feeds.npr.org/1128/rss.xml" },
-        { "name": "Medical Xpress", "url": "https://medicalxpress.com/rss-feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/society/health/rss" },
-        { "name": "ScienceDaily Health", "url": "https://www.sciencedaily.com/rss/health_medicine.xml" }
+        {
+          "name": "NPR Health",
+          "url": "https://feeds.npr.org/1128/rss.xml"
+        },
+        {
+          "name": "Medical Xpress",
+          "url": "https://medicalxpress.com/rss-feed/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/society/health/rss"
+        },
+        {
+          "name": "ScienceDaily Health",
+          "url": "https://www.sciencedaily.com/rss/health_medicine.xml"
+        }
       ]
     },
     {
-      "slug": "fashion", "name": "Fashion", "color": "#d1135c",
+      "slug": "fashion",
+      "name": "Fashion",
+      "color": "#d1135c",
       "blurb": "Runways, designers and what people are wearing.",
       "feeds": [
-        { "name": "Vogue", "url": "https://www.vogue.com/feed/rss" },
-        { "name": "Harper's Bazaar", "url": "https://www.harpersbazaar.com/rss/all.xml/" },
-        { "name": "Fashionista", "url": "https://fashionista.com/.rss/full/" },
-        { "name": "WWD", "url": "https://wwd.com/feed/" },
-        { "name": "GQ", "url": "https://www.gq.com/feed/rss" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/fashion/rss" }
+        {
+          "name": "Vogue",
+          "url": "https://www.vogue.com/feed/rss"
+        },
+        {
+          "name": "Harper's Bazaar",
+          "url": "https://www.harpersbazaar.com/rss/all.xml/"
+        },
+        {
+          "name": "Fashionista",
+          "url": "https://fashionista.com/.rss/full/"
+        },
+        {
+          "name": "WWD",
+          "url": "https://wwd.com/feed/"
+        },
+        {
+          "name": "GQ",
+          "url": "https://www.gq.com/feed/rss"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/fashion/rss"
+        }
       ]
     },
     {
-      "slug": "sports", "name": "Sports", "color": "#e2581d",
+      "slug": "sports",
+      "name": "Sports",
+      "color": "#e2581d",
       "blurb": "Scores, trades and the stories behind the games.",
-      "feeds": [
-        { "name": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/rss.xml" },
-        { "name": "Sky Sports", "url": "https://www.skysports.com/rss/12040" },
-        { "name": "CBS Sports", "url": "https://www.cbssports.com/rss/headlines/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/sport/rss" },
-        { "name": "The Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/sports/" },
-        { "name": "Sportsnet", "url": "https://www.sportsnet.ca/feed/" }
+      "subs": [
+        {
+          "slug": "headlines",
+          "name": "Headlines",
+          "feeds": [
+            {
+              "name": "BBC Sport",
+              "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+            },
+            {
+              "name": "Sky Sports",
+              "url": "https://www.skysports.com/rss/12040"
+            },
+            {
+              "name": "CBS Sports",
+              "url": "https://www.cbssports.com/rss/headlines/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/sport/rss"
+            },
+            {
+              "name": "The Globe and Mail",
+              "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/sports/"
+            },
+            {
+              "name": "Sportsnet",
+              "url": "https://www.sportsnet.ca/feed/"
+            }
+          ]
+        },
+        {
+          "slug": "hockey",
+          "name": "Hockey",
+          "feeds": [
+            {
+              "name": "CBS Sports NHL",
+              "url": "https://www.cbssports.com/rss/headlines/nhl/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/sport/icehockey/rss"
+            }
+          ]
+        },
+        {
+          "slug": "soccer",
+          "name": "Soccer",
+          "feeds": [
+            {
+              "name": "BBC Football",
+              "url": "https://feeds.bbci.co.uk/sport/football/rss.xml"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/football/rss"
+            },
+            {
+              "name": "Sky Sports Football",
+              "url": "https://www.skysports.com/rss/11095"
+            }
+          ]
+        },
+        {
+          "slug": "basketball",
+          "name": "Basketball",
+          "feeds": [
+            {
+              "name": "CBS Sports NBA",
+              "url": "https://www.cbssports.com/rss/headlines/nba/"
+            },
+            {
+              "name": "BBC Basketball",
+              "url": "https://feeds.bbci.co.uk/sport/basketball/rss.xml"
+            }
+          ]
+        },
+        {
+          "slug": "cricket",
+          "name": "Cricket",
+          "feeds": [
+            {
+              "name": "BBC Cricket",
+              "url": "https://feeds.bbci.co.uk/sport/cricket/rss.xml"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/sport/cricket/rss"
+            },
+            {
+              "name": "ESPNcricinfo",
+              "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml"
+            }
+          ]
+        },
+        {
+          "slug": "formula-1",
+          "name": "Formula 1",
+          "feeds": [
+            {
+              "name": "BBC Formula 1",
+              "url": "https://feeds.bbci.co.uk/sport/formula1/rss.xml"
+            },
+            {
+              "name": "Formula1.com",
+              "url": "https://www.formula1.com/en/latest/all.xml"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/sport/formulaone/rss"
+            }
+          ]
+        },
+        {
+          "slug": "tennis",
+          "name": "Tennis",
+          "feeds": [
+            {
+              "name": "BBC Tennis",
+              "url": "https://feeds.bbci.co.uk/sport/tennis/rss.xml"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/sport/tennis/rss"
+            }
+          ]
+        }
       ]
     },
     {
-      "slug": "food", "name": "Food & drink", "color": "#c4471b",
+      "slug": "food",
+      "name": "Food & drink",
+      "color": "#c4471b",
       "blurb": "Recipes, restaurants, wine and cocktails.",
-      "feeds": [
-        { "name": "Bon Appétit", "url": "https://www.bonappetit.com/feed/rss" },
-        { "name": "Eater", "url": "https://www.eater.com/rss/index.xml" },
-        { "name": "Smitten Kitchen", "url": "https://smittenkitchen.com/feed/" },
-        { "name": "Punch", "url": "https://punchdrink.com/feed/" },
-        { "name": "VinePair", "url": "https://vinepair.com/feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/food/rss" }
+      "subs": [
+        {
+          "slug": "recipes",
+          "name": "Recipes",
+          "feeds": [
+            {
+              "name": "Bon Appétit",
+              "url": "https://www.bonappetit.com/feed/rss"
+            },
+            {
+              "name": "Smitten Kitchen",
+              "url": "https://smittenkitchen.com/feed/"
+            },
+            {
+              "name": "RecipeTin Eats",
+              "url": "https://www.recipetineats.com/feed/"
+            },
+            {
+              "name": "Love and Lemons",
+              "url": "https://www.loveandlemons.com/feed/"
+            },
+            {
+              "name": "Budget Bytes",
+              "url": "https://www.budgetbytes.com/feed/"
+            }
+          ]
+        },
+        {
+          "slug": "restaurants",
+          "name": "Restaurants",
+          "feeds": [
+            {
+              "name": "Eater",
+              "url": "https://www.eater.com/rss/index.xml"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/food/rss"
+            }
+          ]
+        },
+        {
+          "slug": "drinks",
+          "name": "Wine & cocktails",
+          "feeds": [
+            {
+              "name": "Punch",
+              "url": "https://punchdrink.com/feed/"
+            },
+            {
+              "name": "VinePair",
+              "url": "https://vinepair.com/feed/"
+            }
+          ]
+        }
       ]
     },
     {
-      "slug": "home", "name": "Home & decor", "color": "#a0673a",
+      "slug": "home",
+      "name": "Home & decor",
+      "color": "#a0673a",
       "blurb": "Interiors, makeovers and ideas for every room.",
       "feeds": [
-        { "name": "Apartment Therapy", "url": "https://www.apartmenttherapy.com/main.rss" },
-        { "name": "Architectural Digest", "url": "https://www.architecturaldigest.com/feed/rss" },
-        { "name": "House Beautiful", "url": "https://www.housebeautiful.com/rss/all.xml/" },
-        { "name": "Dezeen Interiors", "url": "https://www.dezeen.com/interiors/feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/lifeandstyle/homes/rss" }
+        {
+          "name": "Apartment Therapy",
+          "url": "https://www.apartmenttherapy.com/main.rss"
+        },
+        {
+          "name": "Architectural Digest",
+          "url": "https://www.architecturaldigest.com/feed/rss"
+        },
+        {
+          "name": "House Beautiful",
+          "url": "https://www.housebeautiful.com/rss/all.xml/"
+        },
+        {
+          "name": "Dezeen Interiors",
+          "url": "https://www.dezeen.com/interiors/feed/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/lifeandstyle/homes/rss"
+        }
       ]
     },
     {
-      "slug": "music", "name": "Music", "color": "#8e1f9e",
+      "slug": "music",
+      "name": "Music",
+      "color": "#8e1f9e",
       "blurb": "New releases, tours and the artists making noise.",
       "feeds": [
-        { "name": "Pitchfork", "url": "https://pitchfork.com/feed/feed-news/rss" },
-        { "name": "Rolling Stone", "url": "https://www.rollingstone.com/music/feed/" },
-        { "name": "Stereogum", "url": "https://www.stereogum.com/feed/" },
-        { "name": "Consequence", "url": "https://consequence.net/feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/music/rss" }
+        {
+          "name": "Pitchfork",
+          "url": "https://pitchfork.com/feed/feed-news/rss"
+        },
+        {
+          "name": "Rolling Stone",
+          "url": "https://www.rollingstone.com/music/feed/"
+        },
+        {
+          "name": "Stereogum",
+          "url": "https://www.stereogum.com/feed/"
+        },
+        {
+          "name": "Consequence",
+          "url": "https://consequence.net/feed/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/music/rss"
+        }
       ]
     },
     {
-      "slug": "film", "name": "Movies & TV", "color": "#6b1d3a",
-      "blurb": "Reviews, trailers and news from the screen.",
-      "feeds": [
-        { "name": "Variety", "url": "https://variety.com/feed/" },
-        { "name": "IndieWire", "url": "https://www.indiewire.com/feed/" },
-        { "name": "Deadline", "url": "https://deadline.com/feed/" },
-        { "name": "/Film", "url": "https://www.slashfilm.com/feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/film/rss" }
+      "slug": "film",
+      "name": "Movies & TV",
+      "color": "#6b1d3a",
+      "blurb": "Hollywood, Bollywood and the shows everyone is streaming.",
+      "subs": [
+        {
+          "slug": "hollywood",
+          "name": "Hollywood",
+          "feeds": [
+            {
+              "name": "Variety",
+              "url": "https://variety.com/feed/"
+            },
+            {
+              "name": "IndieWire",
+              "url": "https://www.indiewire.com/feed/"
+            },
+            {
+              "name": "Deadline",
+              "url": "https://deadline.com/feed/"
+            },
+            {
+              "name": "/Film",
+              "url": "https://www.slashfilm.com/feed/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/film/rss"
+            },
+            {
+              "name": "The Hollywood Reporter",
+              "url": "https://www.hollywoodreporter.com/feed/"
+            },
+            {
+              "name": "Collider",
+              "url": "https://collider.com/feed/"
+            }
+          ]
+        },
+        {
+          "slug": "bollywood",
+          "name": "Bollywood",
+          "feeds": [
+            {
+              "name": "Bollywood Hungama",
+              "url": "https://www.bollywoodhungama.com/rss/news.xml"
+            },
+            {
+              "name": "Hindustan Times",
+              "url": "https://www.hindustantimes.com/feeds/rss/entertainment/bollywood/rssfeed.xml"
+            },
+            {
+              "name": "The Indian Express",
+              "url": "https://indianexpress.com/section/entertainment/bollywood/feed/"
+            },
+            {
+              "name": "Koimoi",
+              "url": "https://www.koimoi.com/feed/"
+            },
+            {
+              "name": "Pinkvilla",
+              "url": "https://www.pinkvilla.com/rss.xml"
+            },
+            {
+              "name": "Filmfare",
+              "url": "https://www.filmfare.com/feeds/news.xml"
+            }
+          ]
+        },
+        {
+          "slug": "tv",
+          "name": "TV & streaming",
+          "feeds": [
+            {
+              "name": "TVLine",
+              "url": "https://tvline.com/feed/"
+            },
+            {
+              "name": "What's on Netflix",
+              "url": "https://www.whats-on-netflix.com/feed/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/tv-and-radio/rss"
+            }
+          ]
+        }
       ]
     },
     {
-      "slug": "lifestyle", "name": "Lifestyle", "color": "#c2366f",
+      "slug": "lifestyle",
+      "name": "Lifestyle",
+      "color": "#c2366f",
       "blurb": "Relationships, habits and the small stuff of life.",
-      "feeds": [
-        { "name": "The Guardian", "url": "https://www.theguardian.com/lifeandstyle/rss" },
-        { "name": "Lifehacker", "url": "https://lifehacker.com/feed/rss" },
-        { "name": "Mental Floss", "url": "https://www.mentalfloss.com/rss.xml" },
-        { "name": "Refinery29", "url": "https://www.refinery29.com/en-us/rss.xml" }
+      "subs": [
+        {
+          "slug": "living",
+          "name": "Living",
+          "feeds": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/lifeandstyle/rss"
+            },
+            {
+              "name": "Lifehacker",
+              "url": "https://lifehacker.com/feed/rss"
+            },
+            {
+              "name": "Mental Floss",
+              "url": "https://www.mentalfloss.com/rss.xml"
+            },
+            {
+              "name": "Refinery29",
+              "url": "https://www.refinery29.com/en-us/rss.xml"
+            }
+          ]
+        },
+        {
+          "slug": "parenting",
+          "name": "Parenting",
+          "feeds": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/lifeandstyle/family/rss"
+            },
+            {
+              "name": "Today's Parent",
+              "url": "https://www.todaysparent.com/feed/"
+            }
+          ]
+        },
+        {
+          "slug": "pets",
+          "name": "Pets",
+          "feeds": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/lifeandstyle/pets/rss"
+            },
+            {
+              "name": "Dogster",
+              "url": "https://www.dogster.com/feed/"
+            },
+            {
+              "name": "Catster",
+              "url": "https://www.catster.com/feed/"
+            }
+          ]
+        },
+        {
+          "slug": "fitness",
+          "name": "Fitness",
+          "feeds": [
+            {
+              "name": "Runner's World",
+              "url": "https://www.runnersworld.com/rss/all.xml/"
+            },
+            {
+              "name": "Men's Health",
+              "url": "https://www.menshealth.com/rss/all.xml/"
+            },
+            {
+              "name": "Women's Health",
+              "url": "https://www.womenshealthmag.com/rss/all.xml/"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/lifeandstyle/fitness/rss"
+            }
+          ]
+        },
+        {
+          "slug": "garden-diy",
+          "name": "Garden & DIY",
+          "feeds": [
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/lifeandstyle/gardens/rss"
+            },
+            {
+              "name": "Family Handyman",
+              "url": "https://www.familyhandyman.com/feed/"
+            },
+            {
+              "name": "Gardenista",
+              "url": "https://www.gardenista.com/feed/"
+            }
+          ]
+        }
       ]
     },
     {
-      "slug": "career", "name": "Career & work", "color": "#2f6b8f",
+      "slug": "career",
+      "name": "Career & work",
+      "color": "#2f6b8f",
       "blurb": "Workplace advice, leadership and getting hired.",
       "feeds": [
-        { "name": "Ask a Manager", "url": "https://www.askamanager.org/feed" },
-        { "name": "Fast Company", "url": "https://www.fastcompany.com/latest/rss" },
-        { "name": "Inc.", "url": "https://www.inc.com/rss/" }
+        {
+          "name": "Ask a Manager",
+          "url": "https://www.askamanager.org/feed"
+        },
+        {
+          "name": "Fast Company",
+          "url": "https://www.fastcompany.com/latest/rss"
+        },
+        {
+          "name": "Inc.",
+          "url": "https://www.inc.com/rss/"
+        }
       ]
     },
     {
-      "slug": "nature", "name": "Nature & environment", "color": "#2e7d32",
+      "slug": "nature",
+      "name": "Nature & environment",
+      "color": "#2e7d32",
       "blurb": "Climate, wildlife and the planet we share.",
       "feeds": [
-        { "name": "Mongabay", "url": "https://news.mongabay.com/feed/" },
-        { "name": "Grist", "url": "https://grist.org/feed/" },
-        { "name": "Inside Climate News", "url": "https://insideclimatenews.org/feed/" },
-        { "name": "Yale E360", "url": "https://e360.yale.edu/feed.xml" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/environment/rss" }
+        {
+          "name": "Mongabay",
+          "url": "https://news.mongabay.com/feed/"
+        },
+        {
+          "name": "Grist",
+          "url": "https://grist.org/feed/"
+        },
+        {
+          "name": "Inside Climate News",
+          "url": "https://insideclimatenews.org/feed/"
+        },
+        {
+          "name": "Yale E360",
+          "url": "https://e360.yale.edu/feed.xml"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/environment/rss"
+        }
       ]
     },
     {
-      "slug": "photography", "name": "Photography", "color": "#2b2f3a",
+      "slug": "outdoors",
+      "name": "Outdoors & hiking",
+      "color": "#3f6b2a",
+      "blurb": "Trails, gear and adventures in the wild.",
+      "feeds": [
+        {
+          "name": "Outside",
+          "url": "https://www.outsideonline.com/feed/"
+        },
+        {
+          "name": "Backpacker",
+          "url": "https://www.backpacker.com/feed/"
+        },
+        {
+          "name": "Adventure Journal",
+          "url": "https://www.adventure-journal.com/feed/"
+        }
+      ]
+    },
+    {
+      "slug": "photography",
+      "name": "Photography",
+      "color": "#2b2f3a",
       "blurb": "Cameras, technique and pictures worth a long look.",
       "feeds": [
-        { "name": "PetaPixel", "url": "https://petapixel.com/feed/" },
-        { "name": "DPReview", "url": "https://www.dpreview.com/feeds/news.xml" },
-        { "name": "Fstoppers", "url": "https://fstoppers.com/rss.xml" },
-        { "name": "Digital Photography School", "url": "https://digital-photography-school.com/feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/artanddesign/photography/rss" }
+        {
+          "name": "PetaPixel",
+          "url": "https://petapixel.com/feed/"
+        },
+        {
+          "name": "DPReview",
+          "url": "https://www.dpreview.com/feeds/news.xml"
+        },
+        {
+          "name": "Fstoppers",
+          "url": "https://fstoppers.com/rss.xml"
+        },
+        {
+          "name": "Digital Photography School",
+          "url": "https://digital-photography-school.com/feed/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/artanddesign/photography/rss"
+        }
       ]
     },
     {
-      "slug": "arts", "name": "Arts & culture", "color": "#b5371f",
+      "slug": "arts",
+      "name": "Arts & culture",
+      "color": "#b5371f",
       "blurb": "Galleries, artists and big ideas.",
       "feeds": [
-        { "name": "Colossal", "url": "https://www.thisiscolossal.com/feed/" },
-        { "name": "Artnet News", "url": "https://news.artnet.com/feed" },
-        { "name": "ARTnews", "url": "https://www.artnews.com/feed/" },
-        { "name": "Smithsonian", "url": "https://www.smithsonianmag.com/rss/arts-culture/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/artanddesign/rss" }
+        {
+          "name": "Colossal",
+          "url": "https://www.thisiscolossal.com/feed/"
+        },
+        {
+          "name": "Artnet News",
+          "url": "https://news.artnet.com/feed"
+        },
+        {
+          "name": "ARTnews",
+          "url": "https://www.artnews.com/feed/"
+        },
+        {
+          "name": "Smithsonian",
+          "url": "https://www.smithsonianmag.com/rss/arts-culture/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/artanddesign/rss"
+        }
       ]
     },
     {
-      "slug": "travel", "name": "Travel", "color": "#0a7ea4",
+      "slug": "travel",
+      "name": "Travel",
+      "color": "#0a7ea4",
       "blurb": "Places to go, ways to get there and points to spend.",
       "feeds": [
-        { "name": "Condé Nast Traveler", "url": "https://www.cntraveler.com/feed/rss" },
-        { "name": "Atlas Obscura", "url": "https://www.atlasobscura.com/feeds/latest" },
-        { "name": "The Points Guy", "url": "https://thepointsguy.com/feed/" },
-        { "name": "Nomadic Matt", "url": "https://www.nomadicmatt.com/travel-blog/feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/travel/rss" }
+        {
+          "name": "Condé Nast Traveler",
+          "url": "https://www.cntraveler.com/feed/rss"
+        },
+        {
+          "name": "Atlas Obscura",
+          "url": "https://www.atlasobscura.com/feeds/latest"
+        },
+        {
+          "name": "The Points Guy",
+          "url": "https://thepointsguy.com/feed/"
+        },
+        {
+          "name": "Nomadic Matt",
+          "url": "https://www.nomadicmatt.com/travel-blog/feed/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/travel/rss"
+        }
       ]
     },
     {
-      "slug": "books", "name": "Books", "color": "#7a4b2a",
+      "slug": "aviation",
+      "name": "Aviation",
+      "color": "#1f5f8b",
+      "blurb": "Airlines, aircraft and the business of flying.",
+      "feeds": [
+        {
+          "name": "Simple Flying",
+          "url": "https://simpleflying.com/feed/"
+        },
+        {
+          "name": "Airways",
+          "url": "https://airwaysmag.com/feed/"
+        },
+        {
+          "name": "AeroTime",
+          "url": "https://www.aerotime.aero/feed"
+        }
+      ]
+    },
+    {
+      "slug": "books",
+      "name": "Books",
+      "color": "#7a4b2a",
       "blurb": "New titles, authors and what to read next.",
       "feeds": [
-        { "name": "Literary Hub", "url": "https://lithub.com/feed/" },
-        { "name": "NPR Books", "url": "https://feeds.npr.org/1032/rss.xml" },
-        { "name": "Book Riot", "url": "https://bookriot.com/feed/" },
-        { "name": "Electric Literature", "url": "https://electricliterature.com/feed/" },
-        { "name": "The Guardian", "url": "https://www.theguardian.com/books/rss" }
+        {
+          "name": "Literary Hub",
+          "url": "https://lithub.com/feed/"
+        },
+        {
+          "name": "NPR Books",
+          "url": "https://feeds.npr.org/1032/rss.xml"
+        },
+        {
+          "name": "Book Riot",
+          "url": "https://bookriot.com/feed/"
+        },
+        {
+          "name": "Electric Literature",
+          "url": "https://electricliterature.com/feed/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/books/rss"
+        }
       ]
     },
     {
-      "slug": "gaming", "name": "Gaming", "color": "#6a2bd6",
+      "slug": "poetry",
+      "name": "Poetry",
+      "color": "#5c3d7a",
+      "blurb": "New poems, poets and the craft of verse.",
+      "feeds": [
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/books/poetry/rss"
+        },
+        {
+          "name": "Rattle",
+          "url": "https://www.rattle.com/feed/"
+        },
+        {
+          "name": "Poets.org",
+          "url": "https://poets.org/poem-a-day/feed"
+        }
+      ]
+    },
+    {
+      "slug": "comics",
+      "name": "Comics & anime",
+      "color": "#d14a1f",
+      "blurb": "Manga, anime, superheroes and graphic novels.",
+      "feeds": [
+        {
+          "name": "Anime News Network",
+          "url": "https://www.animenewsnetwork.com/all/rss.xml"
+        },
+        {
+          "name": "CBR",
+          "url": "https://www.cbr.com/feed/"
+        },
+        {
+          "name": "Bleeding Cool",
+          "url": "https://bleedingcool.com/feed/"
+        },
+        {
+          "name": "The Beat",
+          "url": "https://www.comicsbeat.com/feed/"
+        }
+      ]
+    },
+    {
+      "slug": "gaming",
+      "name": "Gaming",
+      "color": "#6a2bd6",
       "blurb": "Consoles, PC and the games everyone is playing.",
       "feeds": [
-        { "name": "Polygon", "url": "https://www.polygon.com/rss/index.xml" },
-        { "name": "PC Gamer", "url": "https://www.pcgamer.com/rss/" },
-        { "name": "Eurogamer", "url": "https://www.eurogamer.net/feed" },
-        { "name": "Rock Paper Shotgun", "url": "https://www.rockpapershotgun.com/feed" },
-        { "name": "Kotaku", "url": "https://kotaku.com/rss" }
+        {
+          "name": "Polygon",
+          "url": "https://www.polygon.com/rss/index.xml"
+        },
+        {
+          "name": "PC Gamer",
+          "url": "https://www.pcgamer.com/rss/"
+        },
+        {
+          "name": "Eurogamer",
+          "url": "https://www.eurogamer.net/feed"
+        },
+        {
+          "name": "Rock Paper Shotgun",
+          "url": "https://www.rockpapershotgun.com/feed"
+        },
+        {
+          "name": "Kotaku",
+          "url": "https://kotaku.com/rss"
+        }
       ]
     },
     {
-      "slug": "cars", "name": "Cars", "color": "#31373f",
+      "slug": "games",
+      "name": "Chess & board games",
+      "color": "#4a3b30",
+      "blurb": "Grandmasters, tabletop hits and game night ideas.",
+      "feeds": [
+        {
+          "name": "Chess.com",
+          "url": "https://www.chess.com/rss/news"
+        },
+        {
+          "name": "ChessBase",
+          "url": "https://en.chessbase.com/feed"
+        },
+        {
+          "name": "Dicebreaker",
+          "url": "https://www.dicebreaker.com/feed"
+        },
+        {
+          "name": "Shut Up & Sit Down",
+          "url": "https://www.shutupandsitdown.com/feed/"
+        }
+      ]
+    },
+    {
+      "slug": "languages",
+      "name": "Language learning",
+      "color": "#16807d",
+      "blurb": "Tips, research and stories about learning new languages.",
+      "feeds": [
+        {
+          "name": "Duolingo Blog",
+          "url": "https://blog.duolingo.com/rss/"
+        },
+        {
+          "name": "Fluent in 3 Months",
+          "url": "https://www.fluentin3months.com/feed/"
+        }
+      ]
+    },
+    {
+      "slug": "cars",
+      "name": "Cars",
+      "color": "#31373f",
       "blurb": "New models, EVs and road tests.",
       "feeds": [
-        { "name": "Car and Driver", "url": "https://www.caranddriver.com/rss/all.xml/" },
-        { "name": "Electrek", "url": "https://electrek.co/feed/" },
-        { "name": "Road & Track", "url": "https://www.roadandtrack.com/rss/all.xml/" },
-        { "name": "Motor1", "url": "https://www.motor1.com/rss/news/all/" }
+        {
+          "name": "Car and Driver",
+          "url": "https://www.caranddriver.com/rss/all.xml/"
+        },
+        {
+          "name": "Electrek",
+          "url": "https://electrek.co/feed/"
+        },
+        {
+          "name": "Road & Track",
+          "url": "https://www.roadandtrack.com/rss/all.xml/"
+        },
+        {
+          "name": "Motor1",
+          "url": "https://www.motor1.com/rss/news/all/"
+        }
       ]
     },
     {
-      "slug": "design", "name": "Design & architecture", "color": "#8a6d3b",
+      "slug": "design",
+      "name": "Design & architecture",
+      "color": "#8a6d3b",
       "blurb": "Buildings, objects and the people who shape them.",
       "feeds": [
-        { "name": "Dezeen", "url": "https://www.dezeen.com/feed/" },
-        { "name": "designboom", "url": "https://www.designboom.com/feed/" },
-        { "name": "ArchDaily", "url": "https://feeds.feedburner.com/Archdaily" },
-        { "name": "Design Milk", "url": "https://design-milk.com/feed/" }
+        {
+          "name": "Dezeen",
+          "url": "https://www.dezeen.com/feed/"
+        },
+        {
+          "name": "designboom",
+          "url": "https://www.designboom.com/feed/"
+        },
+        {
+          "name": "ArchDaily",
+          "url": "https://feeds.feedburner.com/Archdaily"
+        },
+        {
+          "name": "Design Milk",
+          "url": "https://design-milk.com/feed/"
+        }
       ]
     },
     {
-      "slug": "history", "name": "History", "color": "#7d5a2c",
+      "slug": "history",
+      "name": "History",
+      "color": "#7d5a2c",
       "blurb": "The past, dug up and explained.",
       "feeds": [
-        { "name": "Smithsonian", "url": "https://www.smithsonianmag.com/rss/history/" },
-        { "name": "History Today", "url": "https://www.historytoday.com/feed/rss.xml" },
-        { "name": "HistoryNet", "url": "https://www.historynet.com/feed/" },
-        { "name": "JSTOR Daily", "url": "https://daily.jstor.org/feed/" }
+        {
+          "name": "Smithsonian",
+          "url": "https://www.smithsonianmag.com/rss/history/"
+        },
+        {
+          "name": "History Today",
+          "url": "https://www.historytoday.com/feed/rss.xml"
+        },
+        {
+          "name": "HistoryNet",
+          "url": "https://www.historynet.com/feed/"
+        },
+        {
+          "name": "JSTOR Daily",
+          "url": "https://daily.jstor.org/feed/"
+        }
       ]
     },
     {
-      "slug": "beekeeping", "name": "Beekeeping", "color": "#c98a05",
+      "slug": "beekeeping",
+      "name": "Beekeeping",
+      "color": "#c98a05",
       "blurb": "Hives, honey and the science of bees.",
       "feeds": [
-        { "name": "Bee Culture", "url": "https://www.beeculture.com/feed/" },
-        { "name": "American Bee Journal", "url": "https://americanbeejournal.com/feed/" },
-        { "name": "The Apiarist", "url": "https://www.theapiarist.org/feed/" },
-        { "name": "Carolina Honeybees", "url": "https://www.carolinahoneybees.com/feed/" }
+        {
+          "name": "Bee Culture",
+          "url": "https://www.beeculture.com/feed/"
+        },
+        {
+          "name": "American Bee Journal",
+          "url": "https://americanbeejournal.com/feed/"
+        },
+        {
+          "name": "The Apiarist",
+          "url": "https://www.theapiarist.org/feed/"
+        },
+        {
+          "name": "Carolina Honeybees",
+          "url": "https://www.carolinahoneybees.com/feed/"
+        }
       ]
     },
     {
-      "slug": "paranormal", "name": "Paranormal & mysteries", "color": "#3c2a5e",
+      "slug": "paranormal",
+      "name": "Paranormal & mysteries",
+      "color": "#3c2a5e",
       "blurb": "UFO reports, ghost stories and the unexplained.",
       "feeds": [
-        { "name": "Mysterious Universe", "url": "https://feeds.mysteriousuniverse.org/feed" },
-        { "name": "Unexplained Mysteries", "url": "https://www.unexplained-mysteries.com/news/umnews.xml" },
-        { "name": "Higgypop", "url": "https://higgypop.com/feed.xml" },
-        { "name": "Open Minds", "url": "https://www.openminds.tv/feed" }
+        {
+          "name": "Mysterious Universe",
+          "url": "https://feeds.mysteriousuniverse.org/feed"
+        },
+        {
+          "name": "Unexplained Mysteries",
+          "url": "https://www.unexplained-mysteries.com/news/umnews.xml"
+        },
+        {
+          "name": "Higgypop",
+          "url": "https://higgypop.com/feed.xml"
+        },
+        {
+          "name": "Open Minds",
+          "url": "https://www.openminds.tv/feed"
+        }
       ]
     }
   ],
   "podcasts": [
-    { "name": "The Daily", "cat": "world", "url": "https://feeds.simplecast.com/54nAGcIl" },
-    { "name": "Global News Podcast", "cat": "world", "url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss" },
-    { "name": "Planet Money", "cat": "business", "url": "https://feeds.npr.org/510289/podcast.xml" },
-    { "name": "Freakonomics Radio", "cat": "business", "url": "https://feeds.simplecast.com/Y8lFbOT4" },
-    { "name": "Hidden Brain", "cat": "health", "url": "https://feeds.simplecast.com/kwWc0lhf" },
-    { "name": "Radiolab", "cat": "science", "url": "https://feeds.simplecast.com/EmVW7VGp" },
-    { "name": "Short Wave", "cat": "science", "url": "https://feeds.npr.org/510351/podcast.xml" },
-    { "name": "Houston We Have a Podcast", "cat": "space", "url": "https://www.nasa.gov/feeds/podcasts/houston-we-have-a-podcast" },
-    { "name": "99% Invisible", "cat": "design", "url": "https://feeds.simplecast.com/BqbsxVfO" },
-    { "name": "Fresh Air", "cat": "arts", "url": "https://feeds.npr.org/381444908/podcast.xml" },
-    { "name": "Pop Culture Happy Hour", "cat": "film", "url": "https://feeds.npr.org/510282/podcast.xml" },
-    { "name": "TED Radio Hour", "cat": "lifestyle", "url": "https://feeds.npr.org/510298/podcast.xml" },
-    { "name": "Life Kit", "cat": "lifestyle", "url": "https://feeds.npr.org/510338/podcast.xml" },
-    { "name": "In Our Time", "cat": "history", "url": "https://podcasts.files.bbci.co.uk/b006qykl.rss" },
-    { "name": "Throughline", "cat": "history", "url": "https://feeds.npr.org/510333/podcast.xml" }
+    {
+      "name": "The Daily",
+      "cat": "world",
+      "url": "https://feeds.simplecast.com/54nAGcIl"
+    },
+    {
+      "name": "Global News Podcast",
+      "cat": "world",
+      "url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss"
+    },
+    {
+      "name": "Planet Money",
+      "cat": "business",
+      "url": "https://feeds.npr.org/510289/podcast.xml"
+    },
+    {
+      "name": "Freakonomics Radio",
+      "cat": "business",
+      "url": "https://feeds.simplecast.com/Y8lFbOT4"
+    },
+    {
+      "name": "Hidden Brain",
+      "cat": "health",
+      "url": "https://feeds.simplecast.com/kwWc0lhf"
+    },
+    {
+      "name": "Radiolab",
+      "cat": "science",
+      "url": "https://feeds.simplecast.com/EmVW7VGp"
+    },
+    {
+      "name": "Short Wave",
+      "cat": "science",
+      "url": "https://feeds.npr.org/510351/podcast.xml"
+    },
+    {
+      "name": "Houston We Have a Podcast",
+      "cat": "space",
+      "url": "https://www.nasa.gov/feeds/podcasts/houston-we-have-a-podcast"
+    },
+    {
+      "name": "99% Invisible",
+      "cat": "design",
+      "url": "https://feeds.simplecast.com/BqbsxVfO"
+    },
+    {
+      "name": "Fresh Air",
+      "cat": "arts",
+      "url": "https://feeds.npr.org/381444908/podcast.xml"
+    },
+    {
+      "name": "Pop Culture Happy Hour",
+      "cat": "film",
+      "url": "https://feeds.npr.org/510282/podcast.xml"
+    },
+    {
+      "name": "TED Radio Hour",
+      "cat": "lifestyle",
+      "url": "https://feeds.npr.org/510298/podcast.xml"
+    },
+    {
+      "name": "Life Kit",
+      "cat": "lifestyle",
+      "url": "https://feeds.npr.org/510338/podcast.xml"
+    },
+    {
+      "name": "In Our Time",
+      "cat": "history",
+      "url": "https://podcasts.files.bbci.co.uk/b006qykl.rss"
+    },
+    {
+      "name": "Throughline",
+      "cat": "history",
+      "url": "https://feeds.npr.org/510333/podcast.xml"
+    },
+    {
+      "name": "The Big Picture",
+      "cat": "film",
+      "url": "https://feeds.megaphone.fm/the-big-picture"
+    }
   ]
 }

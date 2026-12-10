@@ -34,7 +34,7 @@ jobs:
         run: node scripts/build.mjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
-          PREV_URL: ${{ steps.pages.outputs.base_url }}/data/latest.json
+          PREV_BASE: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

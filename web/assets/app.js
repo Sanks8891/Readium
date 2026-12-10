@@ -7,8 +7,28 @@
 
   let DATA = null;
   const CATS = new Map();
-  const BYCAT = new Map();
   const PODS = new Map();
+
+  // Data is split: index.json first, then each section's stories only when opened.
+  const loaded = new Map();
+  function load(path) {
+    if (!loaded.has(path)) {
+      loaded.set(path, fetch(`data/${path}`, { cache: 'no-cache' }).then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      }).catch((e) => { loaded.delete(path); throw e; }));
+    }
+    return loaded.get(path);
+  }
+  const section = (slug) => load(`s/${slug}.json`).then((d) => d.items || []);
+  async function allPodcasts() {
+    const d = await load('podcasts.json');
+    for (const p of d.podcasts) PODS.set(p.id, p);
+    return d.podcasts;
+  }
+  let routeId = 0; // ignores slow answers for a page the reader already left
+  const loadingHtml = '<p class="loading-line">Loading stories</p>';
+  const failHtml = (e) => `<div class="empty"><strong>That didn't load.</strong>${esc(e.message)}. Check your connection and refresh the page.</div>`;
 
   // ---------- small helpers ----------
   function ago(iso) {
@@ -42,7 +62,7 @@
     img.remove();
   };
   function photo(item, cls = '', label) {
-    const color = CATS.get(item.cat)?.color || '#3a1840';
+    const color = item.color || CATS.get(item.cat)?.color || '#3a1840';
     const img = item.img
       ? `<img src="${esc(item.img)}"${item.img0 ? ` data-fb="${esc(item.img0)}"` : ''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="rdImg(this)">`
       : '';
@@ -79,6 +99,7 @@
     const ro = new ResizeObserver(sync); ro.observe(nav);
   }
   function markNav(h) {
+    h = h.split('/')[0];
     $$('#sections a').forEach((a) => {
       const on = a.dataset.h === h;
       if (on) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } else a.removeAttribute('aria-current');
@@ -102,30 +123,18 @@
   }
 
   // ---------- home ----------
-  const COVER_CATS = new Set(['world', 'canada', 'business', 'politics', 'tech', 'science', 'space', 'fashion', 'sports', 'film', 'music', 'travel', 'nature', 'arts', 'food']);
+  function tile(href, name, cover, count, color, line) {
+    const item = cover ? { ...cover } : { src: name };
+    const ph = photo({ ...item, cat: null, color }, '', ' ')
+      .replace(/<\/div>$/, `<span class="tile-name">${esc(name)}<span class="tile-count">${esc(count)}</span></span></div>`);
+    return `<article class="tile"><a href="#${esc(href)}">${ph}${line && cover ? `<p class="tile-line">${esc(cover.t)}</p>` : ''}</a></article>`;
+  }
+  const countLabel = (x) => (x.fresh ? `${x.fresh} new today` : plural(x.count, 'story', 'stories'));
 
   function renderHome() {
     setPage('home', '', true);
-    const items = DATA.items;
-    const dayAgo = Date.now() - 864e5;
-    const pool = items.filter((i) => i.img && COVER_CATS.has(i.cat) && i.d && Date.parse(i.d) > dayAgo);
-    const hero = pool.find((i) => (i.w || 0) >= 900) || pool[0] || firstWithPhoto(items) || items[0];
+    const { hero, lines, latest } = DATA.home;
     if (!hero) { view.innerHTML = '<div class="wrap empty"><strong>No stories yet.</strong>The first edition is still being gathered.</div>'; return; }
-
-    const used = new Set([hero.id]);
-    const usedCats = new Set([hero.cat]);
-    const lines = [];
-    for (const i of items) {
-      if (lines.length === 3) break;
-      if (COVER_CATS.has(i.cat) && !usedCats.has(i.cat)) { lines.push(i); usedCats.add(i.cat); used.add(i.id); }
-    }
-    const latest = [];
-    const perCat = new Map();
-    for (const i of items) {
-      if (latest.length === 9) break;
-      if (used.has(i.id) || !i.img || perCat.get(i.cat)) continue;
-      perCat.set(i.cat, 1); latest.push(i); used.add(i.id);
-    }
     const hc = CATS.get(hero.cat);
     const when = new Date(DATA.generatedAt);
     const issue = `${when.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' })} edition, updated ${ago(DATA.generatedAt).toLowerCase()}`;
@@ -133,17 +142,11 @@
       const c = CATS.get(i.cat);
       return `<li><a ${ext(i.u)}><span class="cl-cat" style="--c:${esc(c.color)}">${esc(c.name)}</span><strong>${esc(i.t)}</strong></a></li>`;
     };
-
-    // Each section is a magazine cover on the rack: its freshest big photo, its name on top.
-    const tiles = DATA.categories.map((c) => {
-      const list = BYCAT.get(c.slug) || [];
-      if (!list.length) return '';
-      const top = firstWithPhoto(list, 600) || list[0];
-      const fresh = list.filter((i) => i.d && Date.parse(i.d) > dayAgo).length;
-      const count = fresh ? `${fresh} new today` : plural(list.length, 'story', 'stories');
-      const ph = photo({ ...top, cat: c.slug }, '', ' ').replace(/<\/div>$/, `<span class="tile-name">${esc(c.name)}<span class="tile-count">${esc(count)}</span></span></div>`);
-      return `<article class="tile"><a href="#${esc(c.slug)}">${ph}<p class="tile-line">${esc(top.t)}</p></a></article>`;
-    }).join('');
+    const cities = CATS.get('cities');
+    const cityTiles = (cities?.subs || []).filter((x) => x.count)
+      .map((x) => tile(`cities/${x.slug}`, x.name, x.cover, countLabel(x), cities.color, false)).join('');
+    const tiles = DATA.categories.filter((c) => c.slug !== 'cities' && c.count)
+      .map((c) => tile(c.slug, c.name, c.cover, countLabel(c), c.color, true)).join('');
 
     view.innerHTML = `
       <section class="cover" aria-label="Cover story">
@@ -171,8 +174,13 @@
         <div class="grid">${latest.map((i) => card(i, { withCat: true })).join('')}</div>
       </div></section>
 
+      ${cityTiles ? `<section class="band" style="padding-top:0"><div class="wrap">
+        <div class="band-head"><div><h2>Cities</h2><p>Local news, food and culture from ${plural(cities.subs.length, 'city', 'cities')}.</p></div><a class="more" href="#cities">All city news</a></div>
+        <div class="rack city-rack">${cityTiles}</div>
+      </div></section>` : ''}
+
       <section class="band" style="padding-top:0"><div class="wrap">
-        <div class="band-head"><div><h2>Browse the rack</h2><p>${plural(DATA.categories.length, 'section', 'sections')}, from world news to beekeeping. Pick a cover.</p></div><a class="more" href="#sources">See all ${DATA.stats.feeds} sources</a></div>
+        <div class="band-head"><div><h2>Browse the rack</h2><p>${plural(DATA.stats.sections, 'section', 'sections')} and ${DATA.stats.subsections} sub-sections, from world news to beekeeping. Pick a cover.</p></div><a class="more" href="#sources">See all ${DATA.stats.feeds} sources</a></div>
         <div class="rack">${tiles}</div>
       </div></section>
 
@@ -213,84 +221,117 @@
   }
   function renderPodcasts() {
     setPage('podcasts', 'Podcasts');
-    const list = DATA.podcasts;
+    const id = routeId;
     view.innerHTML = `<div class="wrap">
       <header class="page-head"><h1>Podcasts</h1>
-        <p class="lede">${plural(list.length, 'show', 'shows')} with their newest episodes. Press play and keep reading; the player stays with you.</p></header>
-      <div class="shows band" style="padding-top:24px">${list.map((p, n) => showBlock(p, n === 0)).join('') || '<p class="empty">No podcast feeds answered this time. They will be checked again soon.</p>'}</div>
+        <p class="lede">${plural(DATA.podcasts.length, 'show', 'shows')} with their newest episodes. Press play and keep reading; the player stays with you.</p></header>
+      <div class="shows band" style="padding-top:24px" id="shows">${loadingHtml}</div>
     </div>`;
+    allPodcasts().then((list) => {
+      if (id !== routeId) return;
+      $('#shows').innerHTML = list.map((p, n) => showBlock(p, n === 0)).join('') || '<p class="empty">No podcast feeds answered this time. They will be checked again soon.</p>';
+      syncButtons();
+    }).catch((e) => { if (id === routeId) $('#shows').innerHTML = failHtml(e); });
   }
 
   // ---------- section page ----------
-  function renderCategory(slug) {
+  function renderCategory(slug, subSlug) {
     const c = CATS.get(slug);
-    const list = BYCAT.get(slug) || [];
-    setPage('section', c.name);
-    const sources = [...new Set(list.map((i) => i.src))];
-    const pods = DATA.podcasts.filter((p) => p.cat === slug);
+    const sub = c.subs?.find((x) => x.slug === subSlug) || null;
+    const id = routeId;
+    setPage('section', sub ? `${sub.name}, ${c.name}` : c.name);
+    const counts = sub || c;
+    const tabs = c.subs?.length ? `<nav class="subtabs" aria-label="${esc(c.name)} sub-sections">
+        <a href="#${esc(slug)}"${sub ? '' : ' aria-current="page"'}>All</a>
+        ${c.subs.map((x) => `<a href="#${esc(slug)}/${esc(x.slug)}"${sub === x ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`).join('')}
+      </nav>` : '';
     view.innerHTML = `
       <section class="sec-head" style="--c:${esc(c.color)}"><div class="wrap">
-        <h1>${esc(c.name)}</h1>
-        <p class="blurb">${esc(c.blurb)}</p>
-        <p class="count">${plural(list.length, 'story', 'stories')} from ${plural(sources.length, 'publisher', 'publishers')}, updated ${esc(ago(DATA.generatedAt).toLowerCase())}</p>
-        ${sources.length > 1 ? `<div class="chips" role="group" aria-label="Filter by publisher">
-          <button class="chip" aria-pressed="true" data-src="">All</button>
-          ${sources.map((s) => `<button class="chip" aria-pressed="false" data-src="${esc(s)}">${esc(s)}</button>`).join('')}
-        </div>` : ''}
+        ${sub ? `<p class="crumb"><a href="#${esc(slug)}">${esc(c.name)}</a></p>` : ''}
+        <h1>${esc(sub ? sub.name : c.name)}</h1>
+        ${sub ? '' : `<p class="blurb">${esc(c.blurb)}</p>`}
+        <p class="count">${plural(counts.count, 'story', 'stories')}, updated ${esc(ago(DATA.generatedAt).toLowerCase())}</p>
+        ${tabs}
+        <div class="chips" role="group" aria-label="Filter by publisher" id="chips"></div>
       </div></section>
-      <section class="band"><div class="wrap" id="secBody"></div></section>
-      ${pods.length ? `<section class="band" style="padding-top:0"><div class="wrap"><div class="band-head"><div><h2>Listen</h2><p>Podcasts about ${esc(c.name.toLowerCase())}.</p></div></div><div class="shows">${pods.map((p) => showBlock(p)).join('')}</div></div></section>` : ''}
+      <section class="band"><div class="wrap" id="secBody">${loadingHtml}</div></section>
+      <div id="secPods"></div>
     `;
+    $('.subtabs [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     const body = $('#secBody');
-    const draw = (src) => {
-      const shown = src ? list.filter((i) => i.src === src) : list;
-      if (!shown.length) {
-        body.innerHTML = `<div class="empty"><strong>Nothing here right now.</strong>This section's feeds didn't send stories in the latest edition. They are checked again every ${esc(DATA.site.refreshHours)} hours. <a href="#sources" style="border-bottom:2px solid var(--rouge)">See feed health</a></div>`;
-        return;
+    section(slug).then((all) => {
+      if (id !== routeId) return;
+      const list = sub ? all.filter((i) => i.sub === sub.slug) : all;
+      const sources = [...new Set(list.map((i) => i.src))];
+      const chips = $('#chips');
+      if (sources.length > 1) {
+        chips.innerHTML = `<button class="chip" aria-pressed="true" data-src="">All</button>${sources.map((s) => `<button class="chip" aria-pressed="false" data-src="${esc(s)}">${esc(s)}</button>`).join('')}`;
       }
-      const lead = firstWithPhoto(shown) || shown[0];
-      const rest = shown.filter((i) => i !== lead);
-      const side = rest.slice(0, 2);
-      const more = rest.slice(2);
-      body.innerHTML = `<div class="lead"><div class="lead-main">${card(lead, { cls: 'lead-main-card' })}</div>
-        <div class="lead-side">${side.map((i) => card(i, { summary: false })).join('')}</div></div>
-        <div class="grid">${more.map((i) => card(i)).join('')}</div>`;
-    };
-    draw('');
-    $$('.chip', view).forEach((b) => b.addEventListener('click', () => {
-      $$('.chip', view).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      draw(b.dataset.src);
-    }));
+      const draw = (src) => {
+        const shown = src ? list.filter((i) => i.src === src) : list;
+        if (!shown.length) {
+          body.innerHTML = `<div class="empty"><strong>Nothing here right now.</strong>These feeds didn't send stories in the latest edition. They are checked again every ${esc(DATA.site.refreshHours)} hours. <a href="#sources" style="border-bottom:2px solid var(--rouge)">See feed health</a></div>`;
+          return;
+        }
+        const lead = firstWithPhoto(shown) || shown[0];
+        const rest = shown.filter((i) => i !== lead);
+        body.innerHTML = `<div class="lead"><div class="lead-main">${card(lead, { cls: 'lead-main-card' })}</div>
+          <div class="lead-side">${rest.slice(0, 2).map((i) => card(i, { summary: false })).join('')}</div></div>
+          <div class="grid">${rest.slice(2).map((i) => card(i)).join('')}</div>`;
+      };
+      draw('');
+      $$('.chip', chips).forEach((b) => b.addEventListener('click', () => {
+        $$('.chip', chips).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        draw(b.dataset.src);
+      }));
+    }).catch((e) => { if (id === routeId) body.innerHTML = failHtml(e); });
+
+    if (!sub && DATA.podcasts.some((p) => p.cat === slug)) {
+      allPodcasts().then((list) => {
+        if (id !== routeId) return;
+        const pods = list.filter((p) => p.cat === slug);
+        $('#secPods').innerHTML = `<section class="band" style="padding-top:0"><div class="wrap"><div class="band-head"><div><h2>Listen</h2><p>Podcasts about ${esc(c.name.toLowerCase())}.</p></div></div><div class="shows">${pods.map((p) => showBlock(p)).join('')}</div></div></section>`;
+        syncButtons();
+      }).catch(() => {});
+    }
   }
 
   // ---------- sources ----------
   function renderSources() {
     setPage('sources', 'Sources');
-    const h = DATA.health;
-    const ok = h.filter((x) => x.ok).length;
-    const groups = [...DATA.categories.map((c) => [c.slug, c.name, c.color]), ['podcasts', 'Podcasts', '#3a1840']];
-    const status = (x) => (x.ok ? '<span class="status ok">Working</span>'
-      : x.n ? '<span class="status warn">Showing last good copy</span>' : '<span class="status bad">Not responding</span>');
+    const id = routeId;
+    const st = DATA.stats;
     view.innerHTML = `<div class="wrap">
       <header class="page-head"><h1>Sources and feed health</h1>
         <p class="lede">Every story on ${esc(DATA.site.name)} comes from a public feed a publisher chose to share. This page shows how each one did in the latest edition.</p>
         <div class="health-sum">
-          <div><b>${ok} of ${h.length}</b>feeds working</div>
-          <div><b>${DATA.stats.stories.toLocaleString('en-CA')}</b>stories in this edition</div>
-          <div><b>${Math.round((DATA.stats.withPhotos / Math.max(1, DATA.stats.stories)) * 100)}%</b>with a photo</div>
+          <div><b>${st.working} of ${st.feeds}</b>feeds working</div>
+          <div><b>${st.stories.toLocaleString('en-CA')}</b>stories in this edition</div>
+          <div><b>${Math.round((st.withPhotos / Math.max(1, st.stories)) * 100)}%</b>with a photo</div>
           <div><b>${esc(new Date(DATA.generatedAt).toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' }))}</b>last refreshed, ${esc(new Date(DATA.generatedAt).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' }))}</div>
         </div>
       </header>
-      ${groups.map(([slug, name, color]) => {
-        const rows = h.filter((x) => x.cat === slug);
-        if (!rows.length) return '';
-        return `<section class="src-group" style="--c:${esc(color)}"><h2>${esc(name)}</h2>
-          <table class="src-table"><thead><tr><th>Publisher</th><th>Status</th><th class="num">Stories</th><th>Feed</th></tr></thead><tbody>
-          ${rows.map((x) => `<tr><td class="c-name">${esc(x.name)}</td><td class="c-status">${status(x)}${x.error ? `<span class="err">${esc(x.error)}</span>` : ''}</td><td class="num">${x.n}</td><td class="c-feed"><a ${ext(x.url)}>${esc(new URL(x.url).hostname.replace(/^www\./, ''))}</a></td></tr>`).join('')}
-          </tbody></table></section>`;
-      }).join('')}
+      <div id="srcBody">${loadingHtml}</div>
       <div class="band"></div>
     </div>`;
+    const status = (x) => (x.ok ? '<span class="status ok">Working</span>'
+      : x.n ? '<span class="status warn">Showing last good copy</span>' : '<span class="status bad">Not responding</span>');
+    const table = (rows) => `<table class="src-table"><thead><tr><th>Publisher</th><th>Status</th><th class="num">Stories</th><th>Feed</th></tr></thead><tbody>
+      ${rows.map((x) => `<tr><td class="c-name">${esc(x.name)}</td><td class="c-status">${status(x)}${x.error ? `<span class="err">${esc(x.error)}</span>` : ''}</td><td class="num">${x.n}</td><td class="c-feed"><a ${ext(x.url)}>${esc(new URL(x.url).hostname.replace(/^www\./, ''))}</a></td></tr>`).join('')}
+      </tbody></table>`;
+    load('health.json').then(({ health }) => {
+      if (id !== routeId) return;
+      const groups = [...DATA.categories, { slug: 'podcasts', name: 'Podcasts', color: '#3a1840', subs: [] }];
+      $('#srcBody').innerHTML = groups.map((c) => {
+        const rows = health.filter((x) => x.cat === c.slug);
+        if (!rows.length) return '';
+        const parts = c.subs?.length
+          ? [rows.filter((x) => !x.sub), ...c.subs.map((sb) => rows.filter((x) => x.sub === sb.slug))]
+            .map((r, n) => (r.length ? `${n ? `<h3 class="src-sub">${esc(c.subs[n - 1].name)}</h3>` : ''}${table(r)}` : '')).join('')
+          : table(rows);
+        return `<section class="src-group" style="--c:${esc(c.color)}"><h2>${esc(c.name)}</h2>${parts}</section>`;
+      }).join('');
+    }).catch((e) => { if (id === routeId) $('#srcBody').innerHTML = failHtml(e); });
   }
 
   // ---------- about ----------
@@ -304,7 +345,7 @@
           <p>I'm Sankul Suri, an aspiring Canadian writer, an insatiably curious mind with an analytical bent, and a keen observer of the world around me. I'm fascinated by human behaviour, by ideas that question conventional thinking, and by stories that help explain how the world works.</p>
           <p>I hold an engineering degree in electronics and an MBA in marketing. Earlier in my career I held management roles at multinational organizations in customer success, client retention and pre-sales, where I also coached the teams around me.</p>
           <p>Since moving to Canada in 2021, I have made a name for myself in consumer lending through my work in fraud and quality assurance. I started out as an underwriter and was promoted to fraud analyst. Today I audit fraud and underwriting files on the quality assurance team. Each move sharpened my ability to scrutinize evidence and spot the patterns other people miss.</p>
-          <p>That instinct for verification carries into ${esc(DATA.site.name)}. Its public Sources page lets anyone check the status of every content feed. The idea itself goes back to 2017, when I built a content library for an audio and text platform by hand, one public RSS feed at a time. ${esc(DATA.site.name)} is that idea reimagined for a new era.</p>
+          <p>That instinct for verification carries into ${esc(DATA.site.name)}. Its public Sources page lets anyone check the status of every content feed. The idea itself goes back to 2017, when I built a content library for an audio and text platform from public RSS feeds and worked with engineers to automate it through Zapier and AWS. ${esc(DATA.site.name)} is that idea reimagined for a new era.</p>
           <p>Its principle is simple: make exceptional publicly available content easier to discover, and lead every reader back to the original publisher and the voices behind the words.</p>
         </div>
         <aside class="contact" aria-label="Contact">
@@ -321,10 +362,15 @@
   const dlg = $('#search');
   const q = $('#q');
   let lastFocus = null;
+  let SEARCH = null;
   function openSearch(text = '') {
     lastFocus = document.activeElement;
     dlg.hidden = false; q.value = text; runSearch(); q.focus();
     document.documentElement.style.overflow = 'hidden';
+    if (!SEARCH) {
+      Promise.all([load('search.json'), allPodcasts()]).then(([items]) => { SEARCH = items; runSearch(); })
+        .catch((e) => { $('#results').innerHTML = `<p class="hint">Search couldn't load (${esc(e.message)}).</p>`; });
+    }
   }
   function closeSearch() {
     dlg.hidden = true; document.documentElement.style.overflow = '';
@@ -337,16 +383,17 @@
   }
   function runSearch() {
     const box = $('#results');
-    if (!DATA) { box.innerHTML = '<p class="hint">Still loading the edition.</p>'; return; }
+    if (!DATA || !SEARCH) { box.innerHTML = '<p class="hint">Loading the search index</p>'; return; }
     const words = q.value.trim().toLowerCase().split(/\s+/).filter((w) => w.length > 1).map((w) => esc(w));
-    if (!words.length) { box.innerHTML = `<p class="hint">Search ${DATA.items.length.toLocaleString('en-CA')} stories and ${DATA.podcasts.length} podcasts by headline, summary or publisher.</p>`; return; }
+    if (!words.length) { box.innerHTML = `<p class="hint">Search ${SEARCH.length.toLocaleString('en-CA')} stories and ${DATA.podcasts.length} podcasts by headline, summary or publisher.</p>`; return; }
     const raw = q.value.trim().toLowerCase().split(/\s+/).filter((w) => w.length > 1);
     const hits = [];
-    for (const i of DATA.items) {
-      const hay = `${i.t} ${i.s || ''} ${i.src} ${CATS.get(i.cat)?.name || ''}`.toLowerCase();
+    for (const i of SEARCH) {
+      const c = CATS.get(i.cat);
+      const hay = `${i.t} ${i.src} ${c?.name || ''} ${c?.subs?.find((x) => x.slug === i.sub)?.name || ''}`.toLowerCase();
       if (raw.every((w) => hay.includes(w))) hits.push({ ...i, score: raw.reduce((a, w) => a + (i.t.toLowerCase().includes(w) ? 2 : 1), 0) });
     }
-    for (const p of DATA.podcasts) {
+    for (const p of PODS.values()) {
       p.eps.forEach((e, n) => {
         const hay = `${e.t} ${e.s || ''} ${p.name}`.toLowerCase();
         if (raw.every((w) => hay.includes(w))) hits.push({ pod: p, n, t: e.t, d: e.d, score: 1 });
@@ -356,7 +403,7 @@
     box.innerHTML = hits.length
       ? `<p class="hint">${plural(hits.length, 'result', 'results')}</p>${hits.slice(0, 60).map((h) => (h.pod
         ? `<div class="hit"><a href="#podcasts" data-play-link="${esc(h.pod.id)}:${h.n}">${podArt(h.pod)}<div><div class="meta"><span class="cat">Podcast</span><span class="src">${esc(h.pod.name)}</span><time>${esc(ago(h.d))}</time></div><h3>${mark(h.t, words)}</h3></div></a></div>`
-        : `<div class="hit"><a ${ext(h.u)}>${photo(h)}<div>${meta(h, true)}<h3>${mark(h.t, words)}</h3></div></a></div>`)).join('')}`
+        : `<div class="hit hit-text"><a ${ext(h.u)}><div>${meta(h, true)}<h3>${mark(h.t, words)}</h3></div></a></div>`)).join('')}`
       : `<p class="hint">Nothing matches "${esc(q.value.trim())}". Try fewer or different words.</p>`;
   }
   $('#searchBtn').addEventListener('click', () => openSearch());
@@ -424,13 +471,15 @@
   // ---------- router ----------
   function route() {
     if (!DATA) return;
+    routeId++;
     const h = decodeURIComponent(location.hash.slice(1));
-    markNav(CATS.has(h) || ['podcasts', 'sources', 'about'].includes(h) ? h : '');
+    const [top, sub] = h.split('/');
+    markNav(CATS.has(top) || ['podcasts', 'sources', 'about'].includes(top) ? top : '');
     if (!h) renderHome();
     else if (h === 'podcasts') renderPodcasts();
     else if (h === 'sources') renderSources();
     else if (h === 'about') renderAbout();
-    else if (CATS.has(h)) renderCategory(h);
+    else if (CATS.has(top) && (!sub || CATS.get(top).subs?.some((x) => x.slug === sub))) renderCategory(top, sub);
     else { location.replace('#'); return; }
     if (h) { coverObserver?.disconnect(); document.body.classList.remove('past-cover'); }
     window.scrollTo(0, 0);
@@ -439,14 +488,9 @@
   window.addEventListener('hashchange', route);
 
   // ---------- load ----------
-  const embedded = window.__READIUM__;
-  (embedded ? Promise.resolve(embedded) : fetch('data/latest.json', { cache: 'no-cache' }).then((r) => {
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return r.json();
-  })).then((data) => {
+  load('index.json').then((data) => {
     DATA = data;
-    for (const c of data.categories) { CATS.set(c.slug, c); BYCAT.set(c.slug, []); }
-    for (const i of data.items) BYCAT.get(i.cat)?.push(i);
+    for (const c of data.categories) CATS.set(c.slug, c);
     for (const p of data.podcasts) PODS.set(p.id, p);
     $('#footStamp').textContent = `Refreshed every ${data.site.refreshHours} hours. Latest edition ${new Date(data.generatedAt).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' })}, with ${data.stats.working} of ${data.stats.feeds} feeds answering.`;
     buildNav();

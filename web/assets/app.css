@@ -248,6 +248,21 @@ a:hover .ph img { transform: scale(1.03); }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
 .chip { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c, var(--ink)) 30%, var(--line)); background: var(--paper); cursor: pointer; font-size: 14px; font-weight: 500; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.subtabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 20px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 4px; }
+.subtabs::-webkit-scrollbar { display: none; }
+.subtabs a { flex: none; min-height: 42px; display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; background: color-mix(in srgb, var(--c) 14%, var(--paper)); color: color-mix(in srgb, var(--c) 80%, var(--ink)); }
+.subtabs a:hover { background: color-mix(in srgb, var(--c) 24%, var(--paper)); }
+.subtabs a[aria-current="page"] { background: color-mix(in srgb, var(--c) 85%, #000); color: #fff; }
+.crumb { margin: 0 0 6px; font-size: 14.5px; font-weight: 600; }
+.crumb a { color: color-mix(in srgb, var(--c) 80%, var(--ink)); border-bottom: 1px solid currentColor; }
+.chips:empty { display: none; }
+.loading-line { color: var(--muted); padding: 40px 0; margin: 0; }
+.loading-line::after { content: ""; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+.city-rack { grid-template-columns: repeat(auto-fill, minmax(min(46%, 170px), 1fr)); }
+.city-rack .tile .ph { aspect-ratio: 3 / 4; }
+.src-sub { font: 600 18px/1.2 var(--sans); margin: 18px 0 4px; color: var(--muted); }
+.hit-text a { display: block; }
 .empty { padding: 48px 0; color: var(--muted); max-width: 52ch; }
 .empty strong { display: block; color: var(--ink); font: 600 24px/1.2 var(--serif); margin-bottom: 8px; }
 

@@ -13,7 +13,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, '_site');
 const args = process.argv.slice(2);
 const FIXTURES = args.includes('--fixtures') ? args[args.indexOf('--fixtures') + 1] : null;
-const PREV_URL = process.env.PREV_URL || '';
+const PREV_BASE = (process.env.PREV_BASE || process.env.PREV_URL || '').replace(/\/data\/latest\.json$/, '').replace(/\/$/, '');
 const SITE_URL = process.env.SITE_URL || '';
 const UA = `Mozilla/5.0 (compatible; ReadiumBot/1.0${SITE_URL ? `; +${SITE_URL}` : ''}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36`;
 
@@ -79,15 +79,30 @@ async function loadFeed(url) {
   return readFile(file, 'utf8');
 }
 
+// The site that is live right now. Used to keep photos already found and to
+// carry stories from feeds that fail this run. Reads the split format, or the
+// older single-file format from before sections were split.
 async function loadPrevious() {
-  if (!PREV_URL || FIXTURES) return null;
+  if (!PREV_BASE || FIXTURES) return null;
+  const json = async (path) => JSON.parse(await get(`${PREV_BASE}/${path}`, { accept: 'application/json', timeout: 15000 }));
   try {
-    const data = JSON.parse(await get(PREV_URL, { accept: 'application/json', timeout: 15000 }));
-    console.log(`Loaded previous edition from ${data.generatedAt}`);
-    return data;
-  } catch (e) {
-    console.log(`No previous edition (${e.message}), starting fresh`);
-    return null;
+    const index = await json('data/index.json');
+    const parts = await pool(index.categories, 8, async (c) => {
+      try { return (await json(`data/s/${c.slug}.json`)).items || []; } catch { return []; }
+    });
+    let podcasts = [];
+    try { podcasts = (await json('data/podcasts.json')).podcasts || []; } catch { /* none yet */ }
+    console.log(`Loaded previous edition from ${index.generatedAt}`);
+    return { items: parts.flat(), podcasts };
+  } catch {
+    try {
+      const data = await json('data/latest.json');
+      console.log(`Loaded previous single-file edition from ${data.generatedAt}`);
+      return data;
+    } catch (e) {
+      console.log(`No previous edition (${e.message}), starting fresh`);
+      return null;
+    }
   }
 }
 
@@ -101,7 +116,10 @@ for (const i of previous?.items || []) {
 }
 
 // ---------- 1. read every article feed ----------
-const jobs = config.categories.flatMap((c) => c.feeds.map((f) => ({ ...f, cat: c.slug, id: feedId(f.url) })));
+const jobs = config.categories.flatMap((c) => [
+  ...(c.feeds || []).map((f) => ({ ...f, cat: c.slug, sub: null })),
+  ...(c.subs || []).flatMap((sb) => sb.feeds.map((f) => ({ ...f, cat: c.slug, sub: sb.slug }))),
+]).map((j) => ({ ...j, id: feedId(j.url) }));
 const health = [];
 const seen = new Set();
 let items = [];
@@ -116,19 +134,19 @@ await pool(jobs, 10, async (job, order) => {
     if (!fresh.length) throw new Error('Feed had no stories');
     for (const s of fresh) {
       items.push({
-        o: order, id: hash(s.link), f: job.id, cat: job.cat, src: job.name,
+        o: order, id: hash(s.link), f: job.id, cat: job.cat, sub: job.sub, src: job.name,
         t: s.title, u: s.link, d: s.date, s: s.summary,
         img: s.image, img0: s.imageFallback, w: s.imageWidth,
       });
     }
-    health.push({ id: job.id, name: job.name, cat: job.cat, url: job.url, ok: true, n: fresh.length, ms: Date.now() - t0 });
+    health.push({ id: job.id, name: job.name, cat: job.cat, sub: job.sub, url: job.url, ok: true, n: fresh.length, ms: Date.now() - t0 });
   } catch (e) {
     const fortnight = Date.now() - 14 * 864e5;
     const carried = (prevByFeed.get(job.id) || [])
       .filter((i) => !i.d || Date.parse(i.d) > fortnight)
-      .map((i) => ({ ...i, o: order, stale: true }));
+      .map((i) => ({ ...i, o: order, cat: job.cat, sub: job.sub, stale: true }));
     items.push(...carried);
-    health.push({ id: job.id, name: job.name, cat: job.cat, url: job.url, ok: false, n: carried.length, error: String(e.message || e).slice(0, 120), ms: Date.now() - t0 });
+    health.push({ id: job.id, name: job.name, cat: job.cat, sub: job.sub, url: job.url, ok: false, n: carried.length, error: String(e.message || e).slice(0, 120), ms: Date.now() - t0 });
   }
 });
 
@@ -175,25 +193,69 @@ podcasts.sort((a, b) => (b.eps[0]?.d || '').localeCompare(a.eps[0]?.d || ''));
 // ---------- 4. write the edition ----------
 items.sort((a, b) => (b.d || '').localeCompare(a.d || ''));
 const order = new Map(config.categories.map((c, i) => [c.slug, i]));
-health.sort((a, b) => (order.get(a.cat) ?? 99) - (order.get(b.cat) ?? 99) || a.name.localeCompare(b.name));
+health.sort((a, b) => (order.get(a.cat) ?? 99) - (order.get(b.cat) ?? 99) || (a.sub || '').localeCompare(b.sub || '') || a.name.localeCompare(b.name));
 
-const edition = {
+const clean = (o) => Object.fromEntries(Object.entries(o).filter(([k, v]) => k !== 'o' && v !== null && v !== undefined && v !== '' && v !== 0));
+const out = items.map(clean);
+const byCat = new Map(config.categories.map((c) => [c.slug, []]));
+for (const i of out) byCat.get(i.cat)?.push(i);
+
+const DAY = Date.now() - 864e5;
+const fresh = (list) => list.filter((i) => i.d && Date.parse(i.d) > DAY).length;
+const coverOf = (list) => list.find((i) => i.img && (i.w || 0) >= 600) || list.find((i) => i.img) || list[0] || null;
+const brief = (i) => i && clean({ id: i.id, cat: i.cat, sub: i.sub, src: i.src, t: i.t, u: i.u, d: i.d, s: i.s, img: i.img, img0: i.img0, w: i.w, stale: i.stale });
+
+// The home page is put together here, so a visitor downloads one small file first.
+const COVER_CATS = new Set(['world', 'canada', 'cities', 'business', 'politics', 'tech', 'science', 'space', 'fashion', 'sports', 'film', 'music', 'travel', 'nature', 'arts', 'food']);
+const withPhoto = out.filter((i) => i.img);
+const recent = withPhoto.filter((i) => COVER_CATS.has(i.cat) && i.d && Date.parse(i.d) > DAY);
+const hero = recent.find((i) => (i.w || 0) >= 900) || recent[0] || withPhoto[0] || out[0];
+const used = new Set([hero?.id]);
+const usedCats = new Set([hero?.cat]);
+const lines = [];
+for (const i of out) {
+  if (lines.length === 3) break;
+  if (COVER_CATS.has(i.cat) && !usedCats.has(i.cat)) { lines.push(i); usedCats.add(i.cat); used.add(i.id); }
+}
+const latest = [];
+const perCat = new Set();
+for (const i of withPhoto) {
+  if (latest.length === 9) break;
+  if (used.has(i.id) || perCat.has(i.cat)) continue;
+  perCat.add(i.cat); latest.push(i); used.add(i.id);
+}
+
+const generatedAt = new Date().toISOString();
+const stats = {
+  feeds: health.length,
+  working: health.filter((h) => h.ok).length,
+  stories: out.length,
+  withPhotos: out.filter((i) => i.img).length,
+  sections: config.categories.length,
+  subsections: config.categories.reduce((n, c) => n + (c.subs?.length || 0), 0),
+  buildSeconds: Math.round((Date.now() - started) / 1000),
+};
+const index = {
   site: config.site,
-  generatedAt: new Date().toISOString(),
-  stats: {
-    feeds: health.length,
-    working: health.filter((h) => h.ok).length,
-    stories: items.length,
-    withPhotos: items.filter((i) => i.img).length,
-    buildSeconds: Math.round((Date.now() - started) / 1000),
-  },
-  categories: config.categories.map(({ slug, name, color, blurb, feeds }) => ({ slug, name, color, blurb, sources: feeds.length })),
-  items: items.map(({ noimg, o, ...rest }) => Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== null && v !== undefined && v !== '' && v !== 0))),
-  podcasts,
-  health,
+  generatedAt,
+  stats,
+  categories: config.categories.map((c) => {
+    const list = byCat.get(c.slug);
+    return {
+      slug: c.slug, name: c.name, color: c.color, blurb: c.blurb,
+      count: list.length, fresh: fresh(list), cover: brief(coverOf(list)),
+      sources: (c.feeds?.length || 0) + (c.subs || []).reduce((n, sb) => n + sb.feeds.length, 0),
+      subs: (c.subs || []).map((sb) => {
+        const sl = list.filter((i) => i.sub === sb.slug);
+        return { slug: sb.slug, name: sb.name, count: sl.length, fresh: fresh(sl), cover: brief(coverOf(sl)) };
+      }),
+    };
+  }),
+  home: { hero: brief(hero), lines: lines.map(brief), latest: latest.map(brief) },
+  podcasts: podcasts.map((p) => ({ id: p.id, name: p.name, cat: p.cat, art: p.art, stale: p.stale, eps: p.eps.slice(0, 1) })),
 };
 
-await mkdir(join(OUT, 'data'), { recursive: true });
+await mkdir(join(OUT, 'data', 's'), { recursive: true });
 await cp(join(ROOT, 'web'), OUT, { recursive: true });
 for (const f of await readdir(OUT)) {
   if (!f.endsWith('.html')) continue;
@@ -203,12 +265,18 @@ for (const f of await readdir(OUT)) {
     .replaceAll('{{TAGLINE}}', config.site.tagline);
   await writeFile(p, html);
 }
-await writeFile(join(OUT, 'data', 'latest.json'), JSON.stringify(edition));
+const write = (path, data) => writeFile(join(OUT, 'data', path), JSON.stringify(data));
+await write('index.json', index);
+for (const [slug, list] of byCat) await write(`s/${slug}.json`, { slug, items: list });
+await write('podcasts.json', { generatedAt, podcasts });
+await write('health.json', { generatedAt, stats, health });
+await write('search.json', out.map((i) => clean({ t: i.t, u: i.u, src: i.src, cat: i.cat, sub: i.sub, d: i.d })));
 await writeFile(join(OUT, '.nojekyll'), '');
+const edition = { stats };
 
 const bad = health.filter((h) => !h.ok);
 console.log(`Feeds working: ${edition.stats.working}/${edition.stats.feeds}`);
-console.log(`Stories: ${items.length} (${edition.stats.withPhotos} with photos; ${fetched} photos found on article pages, ${reused} reused)`);
+console.log(`Stories: ${out.length} (${edition.stats.withPhotos} with photos; ${fetched} photos found on article pages, ${reused} reused)`);
 console.log(`Podcasts: ${podcasts.length}`);
 if (bad.length) {
   console.log('\nFeeds that failed this run (older stories kept where possible):');
