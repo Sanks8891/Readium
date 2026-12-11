@@ -194,7 +194,7 @@ let library = null;
 try { library = JSON.parse(await readFile(join(ROOT, 'web', 'stock', 'library.json'), 'utf8')); } catch { /* no library yet */ }
 const TODAY = Math.floor(Date.now() / 864e5);
 const stocked = assignStock(items, library, TODAY);
-addFallbacks(items, library);
+addFallbacks(items, library, TODAY);
 
 // ---------- 4. write the edition ----------
 const order = new Map(config.categories.map((c, i) => [c.slug, i]));

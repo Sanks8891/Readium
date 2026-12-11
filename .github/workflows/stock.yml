@@ -1,11 +1,11 @@
 name: Stock photos
 
 # Fills any section's stock photo set that is short of photos, from Pixabay.
-# Run it by hand after changing stock.json; it also tops up once a month.
+# Run it by hand (Actions > Stock photos > Run workflow) after changing
+# stock.json, then look over the new photos before they go live. It never
+# runs on its own, so no unreviewed photo reaches the site.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "23 7 3 * *"
 
 permissions:
   contents: write
@@ -13,7 +13,7 @@ permissions:
 jobs:
   stock:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -76,7 +76,7 @@ test('Big slots prefer a wide real photo, then unknown size, then stock', () => 
 test('One set per section or sub-section, sized by feed count', () => {
   const keys = poolKeys({ categories: [{ slug: 'aviation', feeds: [1, 2, 3, 4] }, { slug: 'sports', feeds: [], subs: [{ slug: 'hockey', feeds: [1, 2] }] }] });
   assert.deepEqual(keys, [{ key: 'aviation', feeds: 4 }, { key: 'sports/hockey', feeds: 2 }]);
-  assert.deepEqual([poolSize(1), poolSize(4), poolSize(9)], [5, 9, 10]);
+  assert.deepEqual([poolSize(1), poolSize(3), poolSize(4), poolSize(9)], [30, 30, 40, 40]);
 });
 
 test('Real photos get a stock fallback from their own section; stock and photo-less stories do not', () => {
@@ -85,7 +85,8 @@ test('Real photos get a stock fallback from their own section; stock and photo-l
   const none = story({});
   const other = story({ cat: 'poetry', img: 'https://pub.example/p.jpg', w: 800 });
   addFallbacks([real, stock, none, other], lib);
-  assert.match(real.fb, /^stock\/aviation\/\d-1080\.webp$/);
+  // photo 1 is on a story and photo 3 is today's tile photo, so the spare is photo 2
+  assert.equal(real.fb, 'stock/aviation/2-1080.webp');
   assert.equal(stock.fb, undefined);
   assert.equal(none.fb, undefined);
   assert.equal(other.fb, undefined);
@@ -106,4 +107,15 @@ test('Stories from feeds marked bigPhotos: false never take a big slot with thei
   assert.equal(pickBig([shot, wide]), wide);
   assert.equal(pickBig([shot, stock]), stock);
   assert.equal(pickBig([shot]), shot); // nothing else to show
+});
+
+test('Fallbacks never reuse a photo a story is showing, and differ from each other while spares last', () => {
+  const big = { pools: { aviation: [1, 2, 3, 4, 5, 6].map((id) => ({ id, src: `p${id}`, sm: `s${id}`, w: 1080 })) } };
+  const items = [story({}), story({ img: 'a', w: 800 }), story({ img: 'b', w: 800 }), story({ img: 'c', w: 800 })];
+  assignStock(items, big);
+  addFallbacks(items, big);
+  const tile = tilePhoto(big, 'aviation').src;
+  const fbs = items.slice(1).map((i) => i.fb);
+  assert.equal(new Set(fbs).size, 3);
+  for (const f of fbs) { assert.notEqual(f, items[0].img); assert.notEqual(f, tile); }
 });

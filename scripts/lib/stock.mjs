@@ -11,7 +11,8 @@ export function poolKeys(config) {
     ? c.subs.map((s) => ({ key: `${c.slug}/${s.slug}`, feeds: s.feeds.length }))
     : [{ key: c.slug, feeds: (c.feeds || []).length }]));
 }
-export const poolSize = (feeds) => Math.max(5, Math.min(10, 2 * feeds + 1));
+// 30 to 40 photos per set, so even a long page never shows the same photo twice.
+export const poolSize = (feeds) => (feeds >= 4 ? 40 : 30);
 export const poolDir = (key) => key.replace(/\//g, '_');
 export const poolOf = (item) => (item.sub ? `${item.cat}/${item.sub}` : item.cat);
 
@@ -46,15 +47,29 @@ export function clearStock(i) {
   for (const k of ['img', 'sm', 'w', 'st', 'cr', 'cu']) delete i[k];
 }
 
-const hashNum = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-
 // Gives each story with a real photo a stock photo to fall back on (fb), in
-// case the publisher's server refuses or loses the real one.
-export function addFallbacks(items, library) {
+// case the publisher's server refuses or loses the real one. Fallbacks come
+// from the photos no story in that set is using this edition (and never the
+// section's tile photo), handed out in order, so a swapped-in photo doesn't
+// repeat one already on the page.
+export function addFallbacks(items, library, day = 0) {
+  const spare = new Map();
+  const spareFor = (key) => {
+    if (spare.has(key)) return spare.get(key);
+    const pool = library?.pools?.[key] || [];
+    const inUse = new Set(items.filter((i) => i.st && poolOf(i) === key).map((i) => i.img));
+    const tile = tilePhoto(library, key, day)?.src;
+    const list = pool.map((_, n) => pool[(n + day) % pool.length]).filter((p) => !inUse.has(p.src) && p.src !== tile);
+    const entry = { list, next: 0 };
+    spare.set(key, entry);
+    return entry;
+  };
   for (const i of items) {
     if (!i.img || i.st) continue;
-    const pool = library?.pools?.[poolOf(i)];
-    if (pool?.length) i.fb = pool[hashNum(i.id) % pool.length].src;
+    const s = spareFor(poolOf(i));
+    if (!s.list.length) continue;
+    i.fb = s.list[s.next % s.list.length].src;
+    s.next++;
   }
 }
 

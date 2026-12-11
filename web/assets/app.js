@@ -58,15 +58,26 @@
   // ordinary request. If one fails or the publisher blocks it, a typeset cover shows.
   // A photo that won't load (the publisher blocked or lost it) is swapped for
   // the section's stock photo; if there is none, the typeset cover shows.
+  // A stock photo is never shown twice on one page: if the fallback is already
+  // on the page, a story card turns into a text card instead.
   window.rdImg = (img) => {
     const box = img.closest('.ph');
     const fb = img.getAttribute('data-fb');
-    if (fb) {
+    const onPage = fb && [...document.querySelectorAll('#view img')].some((x) => x !== img && x.getAttribute('src') === fb);
+    if (fb && !onPage) {
       img.removeAttribute('data-fb');
       img.removeAttribute('onload');
       box?.classList.remove('ph-fit');
       img.src = fb;
       if (box && !box.querySelector('.ph-stock')) box.insertAdjacentHTML('beforeend', '<span class="ph-stock">Stock photo</span>');
+      return;
+    }
+    const card = img.closest('.card');
+    if (card && box) {
+      const color = box.style.getPropertyValue('--c');
+      box.remove();
+      card.classList.add('card-text');
+      if (color) card.style.setProperty('--c', color);
       return;
     }
     box?.classList.add('ph-none');
