@@ -4346,7 +4346,7 @@
     "sm": "stock/politics/9983067-480.webp",
     "w": 1080,
     "h": 712,
-    "by": "Móricz",
+    "by": "M\u00f3ricz",
     "url": "https://pixabay.com/photos/hungarian-parliament-building-9983067/"
    },
    {
@@ -4836,7 +4836,7 @@
     "sm": "stock/tech_news/2160321-480.webp",
     "w": 1080,
     "h": 378,
-    "by": "Schäferle",
+    "by": "Sch\u00e4ferle",
     "url": "https://pixabay.com/photos/server-space-the-server-room-dark-2160321/"
    },
    {
@@ -6565,7 +6565,7 @@
     "sm": "stock/health/1584999-480.webp",
     "w": 1080,
     "h": 769,
-    "by": "JerzyGórecki",
+    "by": "JerzyG\u00f3recki",
     "url": "https://pixabay.com/photos/vegetables-water-droplets-fresh-1584999/"
    },
    {
@@ -13478,7 +13478,7 @@
     "sm": "stock/nature/10412381-480.webp",
     "w": 1080,
     "h": 720,
-    "by": "AyşegülAytören",
+    "by": "Ay\u015feg\u00fclAyt\u00f6ren",
     "url": "https://pixabay.com/photos/mountains-snow-capped-peak-nature-10412381/"
    },
    {
@@ -15135,7 +15135,7 @@
     "sm": "stock/aviation/7359232-480.webp",
     "w": 1080,
     "h": 656,
-    "by": "穿着拖鞋一路小跑",
+    "by": "\u7a7f\u7740\u62d6\u978b\u4e00\u8def\u5c0f\u8dd1",
     "url": "https://pixabay.com/photos/airplane-wait-apron-aviation-7359232/"
    },
    {
@@ -15378,7 +15378,7 @@
     "sm": "stock/aviation/6674689-480.webp",
     "w": 1080,
     "h": 720,
-    "by": "宅-KEN",
+    "by": "\u5b85-KEN",
     "url": "https://pixabay.com/photos/airplane-city-building-travel-6674689/"
    },
    {
@@ -20254,15 +20254,6 @@
     "url": "https://pixabay.com/photos/desert-sahara-dunes-sand-hot-6223778/"
    },
    {
-    "id": 1916882,
-    "src": "stock/cities_casablanca/1916882-1080.webp",
-    "sm": "stock/cities_casablanca/1916882-480.webp",
-    "w": 1080,
-    "h": 723,
-    "by": "Nasalune-FcK",
-    "url": "https://pixabay.com/photos/desert-sand-dunes-morocco-1916882/"
-   },
-   {
     "id": 4134934,
     "src": "stock/cities_casablanca/4134934-1080.webp",
     "sm": "stock/cities_casablanca/4134934-480.webp",
@@ -20279,51 +20270,6 @@
     "h": 720,
     "by": "kkortmulder",
     "url": "https://pixabay.com/photos/morocco-quranic-school-swimming-pool-484481/"
-   },
-   {
-    "id": 123978,
-    "src": "stock/cities_casablanca/123978-1080.webp",
-    "sm": "stock/cities_casablanca/123978-480.webp",
-    "w": 1080,
-    "h": 718,
-    "by": "makunin",
-    "url": "https://pixabay.com/photos/desert-sand-rally-dunes-landscape-123978/"
-   },
-   {
-    "id": 4179080,
-    "src": "stock/cities_casablanca/4179080-1080.webp",
-    "sm": "stock/cities_casablanca/4179080-480.webp",
-    "w": 1080,
-    "h": 720,
-    "by": "Wolfgang_Hasselmann",
-    "url": "https://pixabay.com/photos/sandstorm-desert-sand-landscape-4179080/"
-   },
-   {
-    "id": 6262547,
-    "src": "stock/cities_casablanca/6262547-1080.webp",
-    "sm": "stock/cities_casablanca/6262547-480.webp",
-    "w": 1080,
-    "h": 720,
-    "by": "Wolfgang_Hasselmann",
-    "url": "https://pixabay.com/photos/desert-sand-travel-dune-sand-dune-6262547/"
-   },
-   {
-    "id": 7840321,
-    "src": "stock/cities_casablanca/7840321-1080.webp",
-    "sm": "stock/cities_casablanca/7840321-480.webp",
-    "w": 1080,
-    "h": 717,
-    "by": "Anissbnh",
-    "url": "https://pixabay.com/photos/monkeys-primates-animals-wildlife-7840321/"
-   },
-   {
-    "id": 3757166,
-    "src": "stock/cities_casablanca/3757166-1080.webp",
-    "sm": "stock/cities_casablanca/3757166-480.webp",
-    "w": 1080,
-    "h": 720,
-    "by": "2427999",
-    "url": "https://pixabay.com/photos/morocco-essaouira-fish-food-market-3757166/"
    }
   ],
   "cities/islamabad": [
