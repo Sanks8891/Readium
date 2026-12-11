@@ -4,7 +4,7 @@
   "description": "A free magazine built from public RSS feeds, refreshed by GitHub Actions and hosted on GitHub Pages.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/parse.test.mjs",
+    "test": "node --test test/parse.test.mjs test/stock.test.mjs",
     "serve": "python3 -m http.server 8080 -d _site"
   },
   "license": "MIT",

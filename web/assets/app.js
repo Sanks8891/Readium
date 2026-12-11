@@ -57,14 +57,34 @@
   // Photos are the publisher's own feed image, loaded from the publisher as an
   // ordinary request. If one fails or the publisher blocks it, a typeset cover shows.
   window.rdImg = (img) => {
-    img.closest('.ph')?.classList.add('ph-none');
+    const box = img.closest('.ph');
+    box?.classList.add('ph-none');
+    box?.querySelector('.ph-stock')?.remove();
     img.remove();
+  };
+  // A feed photo that is much smaller than its frame, or a very different
+  // shape (a screenshot, a chart, a tall portrait), is shown whole on a blurred
+  // copy of itself instead of being cropped or stretched.
+  window.rdFit = (img) => {
+    const box = img.parentElement;
+    if (!box || !img.naturalWidth || !box.clientWidth) return;
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const frame = box.clientWidth / Math.max(1, box.clientHeight);
+    const small = img.naturalWidth < box.clientWidth * 0.7;
+    if (small || Math.abs(Math.log(ratio / frame)) > 0.4) {
+      box.style.setProperty('--bg', `url(${JSON.stringify(img.currentSrc || img.src)})`);
+      box.classList.add('ph-fit');
+    }
   };
   function photo(item, cls = '', label) {
     const color = item.color || CATS.get(item.cat)?.color || '#3a1840';
-    const img = item.img
-      ? `<img src="${esc(item.img)}" alt="" loading="lazy" decoding="async" onerror="rdImg(this)">`
-      : '';
+    let img = '';
+    if (item.img && item.st) {
+      // Stock photos are Readium's own copies, in two sizes.
+      img = `<img src="${esc(item.img)}"${item.sm ? ` srcset="${esc(item.sm)} 480w, ${esc(item.img)} 1080w" sizes="(max-width: 700px) 60vw, 50vw"` : ''} alt="" loading="lazy" decoding="async" onerror="rdImg(this)"><span class="ph-stock" title="${esc(item.cr ? `Photo by ${item.cr} on Pixabay` : 'Pixabay')}">Stock photo</span>`;
+    } else if (item.img) {
+      img = `<img src="${esc(item.img)}" alt="" loading="lazy" decoding="async" onload="rdFit(this)" onerror="rdImg(this)">`;
+    }
     return `<div class="ph ${item.img ? '' : 'ph-none'} ${cls}" style="--c:${esc(color)}"><span class="ph-src" aria-hidden="true">${esc(label || item.src)}</span>${img}</div>`;
   }
   // The writer's name, unless the feed only repeats the publisher's name.
@@ -79,10 +99,18 @@
     return `<div class="meta">${withCat && c ? `<span class="cat" style="--c:${esc(c.color)}">${esc(c.name)}</span>` : ''}<span class="src">${esc(item.src)}</span>${by ? `<span class="by">By ${esc(by)}</span>` : ''}<time datetime="${esc(item.d || '')}">${esc(ago(item.d))}</time>${item.stale ? '<span class="stale">From the last good copy</span>' : ''}</div>`;
   }
   function card(item, { withCat = false, summary = true, cls = '' } = {}) {
+    // A story with no photo at all is set as a text card in its section's colour.
+    if (!item.img) {
+      const color = CATS.get(item.cat)?.color || '#3a1840';
+      return `<article class="card card-text ${cls}" style="--c:${esc(color)}"><a ${ext(item.u)}>${meta(item, withCat)}<h3>${esc(item.t)}</h3>${item.s ? `<p>${esc(item.s)}</p>` : ''}</a></article>`;
+    }
     return `<article class="card ${cls}"><a ${ext(item.u)}>${photo(item)}${meta(item, withCat)}<h3>${esc(item.t)}</h3>${summary && item.s ? `<p>${esc(item.s)}</p>` : ''}</a></article>`;
   }
-  const firstWithPhoto = (list, minW = 0) => list.find((i) => i.img && (i.w || 0) >= minW) || list.find((i) => i.img);
-  const MIN_LEAD_W = 400; // the big lead slot prefers a feed photo at least this wide
+  // The big lead slot: a wide real photo, then a real photo of unknown size,
+  // then a stock photo, then any story.
+  const pickLead = (list) => list.find((i) => i.img && !i.st && i.w >= 600)
+    || list.find((i) => i.img && !i.st && !i.w)
+    || list.find((i) => i.img) || list[0];
 
   // ---------- navigation ----------
   function buildNav() {
@@ -280,7 +308,7 @@
           body.innerHTML = `<div class="empty"><strong>Nothing here right now.</strong>These feeds didn't send stories in the latest edition. They are checked again every ${esc(DATA.site.refreshHours)} hours. <a href="#sources" style="border-bottom:2px solid var(--rouge)">See feed health</a></div>`;
           return;
         }
-        const lead = firstWithPhoto(shown, MIN_LEAD_W) || shown[0];
+        const lead = pickLead(shown);
         const rest = shown.filter((i) => i !== lead);
         body.innerHTML = `<div class="lead"><div class="lead-main">${card(lead, { cls: 'lead-main-card' })}</div>
           <div class="lead-side">${rest.slice(0, 2).map((i) => card(i, { summary: false })).join('')}</div></div>

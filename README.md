@@ -1,6 +1,6 @@
 # Readium
 
-A free magazine built entirely from public feeds, created by Sankul Suri. Readium reads 230 RSS and Atom feeds and 15 podcast feeds, sorts them into 36 sections and 31 sub-sections (from world news, Bollywood and six city pages to beekeeping and paranormal research), shows the photo and writer's name each publisher includes in its feed, and republishes itself every 3 hours.
+A free magazine built entirely from public feeds, created by Sankul Suri. Readium reads 230 RSS and Atom feeds and 15 podcast feeds, sorts them into 36 sections and 31 sub-sections (from world news, Bollywood and six city pages to beekeeping and paranormal research), shows the photo and writer's name each publisher includes in its feed (with a labelled stock photo from Pixabay when a feed has none), and republishes itself every 3 hours.
 
 It has no server, no database and no monthly bill.
 
@@ -19,9 +19,10 @@ flowchart LR
 
 1. **Collect.** `scripts/build.mjs` downloads every feed listed in `feeds.json`, ten at a time.
 2. **Clean.** `scripts/lib/parse.mjs` understands RSS 2.0, Atom and RDF. It strips HTML and boilerplate, fixes dates and time zones, and trims summaries to a couple of sentences.
-3. **Use feed photos only.** If the publisher put more than one image in a feed item, Readium picks the largest and shows it exactly as offered, loaded from the publisher's own server. It never asks for a bigger copy and never opens the article page to look for one. A story whose feed has no photo, or whose photo the publisher blocks, gets a typeset cover in the section's colour. The writer's name is shown whenever the feed includes it.
-4. **Stay up when feeds fail.** Each run loads the previous edition. A feed that times out or blocks the robot keeps its last good stories (up to 14 days old) instead of leaving a hole, and the run refuses to publish if fewer than 30% of feeds answer.
-5. **Publish.** The workflow uploads `_site/` to GitHub Pages. A second workflow makes one small commit a month so GitHub never pauses the schedule.
+3. **Photos.** If the publisher put more than one image in a feed item, Readium picks the largest and shows it exactly as offered, loaded from the publisher's own server. It never asks for a bigger copy and never opens the article page to look for one. A feed photo that doesn't fit its frame (a screenshot, a small picture) is shown whole on a blurred copy of itself instead of being cropped. A story with no feed photo, or one narrower than 400 pixels, gets a stock photo from its section's set in `web/stock/`, marked "Stock photo". Each section's set is handed out in order, so no photo repeats on a page; if a set runs out, the story shows as a text card. The writer's name is shown whenever the feed includes it.
+4. **Stock photos.** `scripts/stock.mjs` fills each section's set from [Pixabay](https://pixabay.com/) using the search words in `stock.json`, skipping photos of people, illustrations and AI images. It downloads each photo once and keeps resized copies in `web/stock/`, because Pixabay doesn't allow permanent hotlinking. Run it from the **Stock photos** workflow; it needs a `PIXABAY_API_KEY` repository secret and only fetches what a section is missing.
+5. **Stay up when feeds fail.** Each run loads the previous edition. A feed that times out or blocks the robot keeps its last good stories (up to 14 days old) instead of leaving a hole, and the run refuses to publish if fewer than 30% of feeds answer.
+6. **Publish.** The workflow uploads `_site/` to GitHub Pages. A second workflow makes one small commit a month so GitHub never pauses the schedule.
 
 ## What's on the site
 
@@ -41,7 +42,7 @@ Requires Node 20 or newer.
 
 ```bash
 npm ci
-npm test          # parser tests for RSS, Atom, RDF, podcasts and photo rules
+npm test          # parser and stock-photo tests
 npm run build     # reads every live feed and writes _site/
 npm run serve     # open http://localhost:8080
 ```
@@ -69,7 +70,7 @@ A custom domain is optional and costs roughly US$8 to $12 a year for a `.ca`.
 
 ## Respecting publishers' work
 
-Readium shows only what publishers put in their public feeds: the headline, a summary trimmed to 200 characters, the feed's own photo and the writer's name when the feed gives one. Every story links to the original article, so readers finish it on the publisher's site. Photos load from the publisher's server exactly as the feed offers them, and Readium never visits article pages. Podcasts play from each show's own host, so the show's ads and download counts stay with the show. Readium is free and carries no ads. To remove a source, delete it from `feeds.json`.
+Readium shows only what publishers put in their public feeds: the headline, a summary trimmed to 200 characters, the feed's own photo and the writer's name when the feed gives one. Every story links to the original article, so readers finish it on the publisher's site. Photos load from the publisher's server exactly as the feed offers them, and Readium never visits article pages. Stock photos come from Pixabay under the [Pixabay Content License](https://pixabay.com/service/license-summary/), are labelled "Stock photo", and never show people. Podcasts play from each show's own host, so the show's ads and download counts stay with the show. Readium is free and carries no ads. To remove a source, delete it from `feeds.json`.
 
 ## Project layout
 
@@ -77,6 +78,10 @@ Readium shows only what publishers put in their public feeds: the headline, a su
 feeds.json                 sections, feeds and podcasts
 scripts/build.mjs          fetch, clean, write the edition
 scripts/lib/parse.mjs      feed parsing and photo rules (pure functions)
+scripts/lib/stock.mjs      handing out stock photos (pure functions)
+scripts/stock.mjs          fills the stock photo sets from Pixabay
+stock.json                 Pixabay search words for each section
+web/stock/                 the stock photos and library.json
 test/                      tests and sample feeds
 web/                       the site: index.html, assets/app.css, assets/app.js
 .github/workflows/         publish every 3 hours, monthly keepalive

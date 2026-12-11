@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFeed } from './lib/parse.mjs';
+import { assignStock, clearStock, pickBig } from './lib/stock.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, '_site');
@@ -113,6 +114,7 @@ const previous = await loadPrevious();
 // article pages or enlarged copies. Never carry those forward.
 for (const i of previous?.items || []) {
   delete i.img0;
+  clearStock(i); // stock photos are handed out afresh every edition
   if (!previous.feedPhotosOnly) { delete i.img; delete i.w; }
 }
 const prevByFeed = new Map();
@@ -185,8 +187,14 @@ await pool(config.podcasts, 6, async (p) => {
 });
 podcasts.sort((a, b) => (b.eps[0]?.d || '').localeCompare(a.eps[0]?.d || ''));
 
-// ---------- 3. write the edition ----------
+// ---------- 3. stock photos for stories without a usable feed photo ----------
+// The library lives in web/stock/ and is filled from Pixabay by scripts/stock.mjs.
 items.sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+let library = null;
+try { library = JSON.parse(await readFile(join(ROOT, 'web', 'stock', 'library.json'), 'utf8')); } catch { /* no library yet */ }
+const stocked = assignStock(items, library, Math.floor(Date.now() / 864e5));
+
+// ---------- 4. write the edition ----------
 const order = new Map(config.categories.map((c, i) => [c.slug, i]));
 health.sort((a, b) => (order.get(a.cat) ?? 99) - (order.get(b.cat) ?? 99) || (a.sub || '').localeCompare(b.sub || '') || a.name.localeCompare(b.name));
 
@@ -197,17 +205,15 @@ for (const i of out) byCat.get(i.cat)?.push(i);
 
 const DAY = Date.now() - 864e5;
 const fresh = (list) => list.filter((i) => i.d && Date.parse(i.d) > DAY).length;
-// Feed photos come in many sizes, so big spots go to the widest ones on offer.
-const widest = (list) => list.reduce((best, i) => ((i.w || 0) > (best?.w || 0) ? i : best), null);
-const coverOf = (list) => list.find((i) => i.img && (i.w || 0) >= 600) || widest(list.filter((i) => i.img && i.w)) || list.find((i) => i.img) || list[0] || null;
-const brief = (i) => i && clean({ id: i.id, cat: i.cat, sub: i.sub, src: i.src, by: i.by, t: i.t, u: i.u, d: i.d, s: i.s, img: i.img, w: i.w, stale: i.stale });
+// Big spots (section covers, the home cover) go to a wide real photo first.
+const coverOf = (list) => pickBig(list);
+const brief = (i) => i && clean({ id: i.id, cat: i.cat, sub: i.sub, src: i.src, by: i.by, t: i.t, u: i.u, d: i.d, s: i.s, img: i.img, sm: i.sm, w: i.w, st: i.st, cr: i.cr, cu: i.cu, stale: i.stale });
 
 // The home page is put together here, so a visitor downloads one small file first.
 const COVER_CATS = new Set(['world', 'canada', 'cities', 'business', 'politics', 'tech', 'science', 'space', 'fashion', 'sports', 'film', 'music', 'travel', 'nature', 'arts', 'food']);
 const withPhoto = out.filter((i) => i.img);
 const recent = withPhoto.filter((i) => COVER_CATS.has(i.cat) && i.d && Date.parse(i.d) > DAY);
-const hero = recent.find((i) => (i.w || 0) >= 900) || recent.find((i) => (i.w || 0) >= 600)
-  || widest(recent.filter((i) => i.w)) || recent[0] || withPhoto[0] || out[0];
+const hero = recent.find((i) => !i.st && i.w >= 900) || (recent.length ? pickBig(recent) : null) || withPhoto[0] || out[0];
 const used = new Set([hero?.id]);
 const usedCats = new Set([hero?.cat]);
 const lines = [];
@@ -229,6 +235,7 @@ const stats = {
   working: health.filter((h) => h.ok).length,
   stories: out.length,
   withPhotos: out.filter((i) => i.img).length,
+  withStock: stocked,
   sections: config.categories.length,
   subsections: config.categories.reduce((n, c) => n + (c.subs?.length || 0), 0),
   buildSeconds: Math.round((Date.now() - started) / 1000),
@@ -236,7 +243,7 @@ const stats = {
 const index = {
   site: config.site,
   generatedAt,
-  photos: 'feed', // every photo in this edition came from the publisher's own feed
+  photos: 'feed', // every news photo came from the publisher's own feed; the rest are marked stock (st)
   stats,
   categories: config.categories.map((c) => {
     const list = byCat.get(c.slug);
@@ -275,7 +282,7 @@ const edition = { stats };
 
 const bad = health.filter((h) => !h.ok);
 console.log(`Feeds working: ${edition.stats.working}/${edition.stats.feeds}`);
-console.log(`Stories: ${out.length} (${edition.stats.withPhotos} with a feed photo, ${out.filter((i) => i.by).length} with a writer's name)`);
+console.log(`Stories: ${out.length} (${edition.stats.withPhotos - stocked} with a feed photo, ${stocked} with a stock photo, ${out.length - edition.stats.withPhotos} with none, ${out.filter((i) => i.by).length} with a writer's name)`);
 console.log(`Podcasts: ${podcasts.length}`);
 if (bad.length) {
   console.log('\nFeeds that failed this run (older stories kept where possible):');

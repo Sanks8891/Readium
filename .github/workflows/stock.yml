@@ -1,0 +1,32 @@
+name: Stock photos
+
+# Fills any section's stock photo set that is short of photos, from Pixabay.
+# Run it by hand after changing stock.json; it also tops up once a month.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 3 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save sharp@0.33.5
+      - run: node scripts/stock.mjs
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/stock
+          git diff --cached --quiet || { git commit -m "Top up stock photos from Pixabay" && git push; }
