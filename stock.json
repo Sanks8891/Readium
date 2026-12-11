@@ -63,5 +63,10 @@
   "design": ["modern architecture", "interior design", "spiral staircase"],
   "history": ["ancient ruins", "castle", "old manuscript"],
   "beekeeping": ["bees honeycomb", "beehive", "honey jar"],
-  "paranormal": ["foggy forest", "abandoned house", "misty lake"]
+  "paranormal": ["foggy forest", "abandoned house", "misty lake"],
+  "cities/tokyo": ["tokyo skyline", "tokyo tower", "tokyo street night"],
+  "cities/sydney": ["sydney harbour", "sydney skyline", "sydney harbour bridge"],
+  "cities/rio": ["rio de janeiro skyline", "sugarloaf mountain", "copacabana"],
+  "cities/casablanca": ["casablanca morocco", "hassan ii mosque", "casablanca city"],
+  "cities/islamabad": ["islamabad", "faisal mosque", "margalla hills"]
 }

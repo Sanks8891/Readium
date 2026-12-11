@@ -99,3 +99,11 @@ test('Helpers', () => {
   const long = summarize('word '.repeat(100), 50);
   assert.ok(long.length <= 51 && long.endsWith('…'));
 });
+
+test('Several sizes on offer: the smallest that is at least 800px wide, else the largest', () => {
+  const sizes = (ws) => ({ 'media:content': ws.map((w) => ({ '@url': `https://x.org/${w}.jpg`, '@width': String(w), '@medium': 'image' })) });
+  assert.equal(pickImage(sizes([600, 1200, 2400]), 'https://x.org/').src, 'https://x.org/1200.jpg');
+  assert.equal(pickImage(sizes([140, 460]), 'https://x.org/').src, 'https://x.org/460.jpg');
+  const html = { description: '<img src="https://x.org/s.jpg" srcset="https://x.org/a.jpg 480w, https://x.org/b.jpg 960w, https://x.org/c.jpg 2048w">' };
+  assert.equal(pickImage(html, 'https://x.org/').src, 'https://x.org/b.jpg');
+});
