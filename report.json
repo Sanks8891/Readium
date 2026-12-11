@@ -1,0 +1,286 @@
+[
+  {
+    "site": "after",
+    "dev": "phone",
+    "name": "home",
+    "photos": 61,
+    "stock": 48,
+    "fitted": 1,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 6,
+    "repeatedStock": 0,
+    "more": {
+      "before": 55,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "phone",
+    "name": "cities",
+    "photos": 43,
+    "stock": 11,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 24,
+    "repeatedStock": 0,
+    "more": {
+      "before": 43,
+      "button": true,
+      "label": "Show more stories (392 more)",
+      "after": 83
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "phone",
+    "name": "tokyo",
+    "photos": 43,
+    "stock": 24,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 23,
+    "repeatedStock": 0,
+    "more": {
+      "before": 43,
+      "button": true,
+      "label": "Show more stories (7 more)",
+      "after": 50
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "phone",
+    "name": "sydney",
+    "photos": 38,
+    "stock": 10,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 33,
+    "repeatedStock": 0,
+    "more": {
+      "before": 38,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "phone",
+    "name": "rio",
+    "photos": 33,
+    "stock": 11,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 30,
+    "repeatedStock": 0,
+    "more": {
+      "before": 33,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "phone",
+    "name": "dubai",
+    "photos": 40,
+    "stock": 19,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 25,
+    "repeatedStock": 0,
+    "more": {
+      "before": 40,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "phone",
+    "name": "islamabad",
+    "photos": 30,
+    "stock": 10,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 30,
+    "repeatedStock": 0,
+    "more": {
+      "before": 30,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "phone",
+    "name": "sports",
+    "photos": 43,
+    "stock": 6,
+    "fitted": 1,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 32,
+    "repeatedStock": 0,
+    "more": {
+      "before": 43,
+      "button": true,
+      "label": "Show more stories (144 more)",
+      "after": 83
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "laptop",
+    "name": "home",
+    "photos": 63,
+    "stock": 48,
+    "fitted": 2,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 6,
+    "repeatedStock": 0,
+    "more": {
+      "before": 55,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "laptop",
+    "name": "cities",
+    "photos": 43,
+    "stock": 11,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 24,
+    "repeatedStock": 0,
+    "more": {
+      "before": 43,
+      "button": true,
+      "label": "Show more stories (392 more)",
+      "after": 83
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "laptop",
+    "name": "tokyo",
+    "photos": 43,
+    "stock": 24,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 23,
+    "repeatedStock": 0,
+    "more": {
+      "before": 43,
+      "button": true,
+      "label": "Show more stories (7 more)",
+      "after": 50
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "laptop",
+    "name": "sydney",
+    "photos": 38,
+    "stock": 10,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 33,
+    "repeatedStock": 0,
+    "more": {
+      "before": 38,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "laptop",
+    "name": "rio",
+    "photos": 33,
+    "stock": 11,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 30,
+    "repeatedStock": 0,
+    "more": {
+      "before": 33,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "laptop",
+    "name": "dubai",
+    "photos": 40,
+    "stock": 19,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 25,
+    "repeatedStock": 0,
+    "more": {
+      "before": 40,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "laptop",
+    "name": "islamabad",
+    "photos": 30,
+    "stock": 10,
+    "fitted": 0,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 30,
+    "repeatedStock": 0,
+    "more": {
+      "before": 30,
+      "button": false
+    },
+    "hero": "eager/high"
+  },
+  {
+    "site": "after",
+    "dev": "laptop",
+    "name": "sports",
+    "photos": 43,
+    "stock": 6,
+    "fitted": 1,
+    "emptyCovers": 0,
+    "textCards": 0,
+    "bylines": 32,
+    "repeatedStock": 0,
+    "more": {
+      "before": 43,
+      "button": true,
+      "label": "Show more stories (144 more)",
+      "after": 83
+    },
+    "hero": "eager/high"
+  }
+]

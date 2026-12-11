@@ -1,0 +1,9 @@
+Feeds working: 265/267
+Stories: 2388 (1806 with a feed photo, 582 with a stock photo, 0 with none, 1882 with a writer's name)
+Podcasts: 15
+
+Feeds that failed this run (older stories kept where possible):
+  - Khaleej Times [cities] https://www.khaleejtimes.com/arc/outboundfeeds/rss/?outputType=xml: HTTP 404
+  - What's On [cities] https://whatson.ae/feed: HTTP 403
+
+Done in 18s -> _site/
