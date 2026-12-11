@@ -4346,7 +4346,7 @@
     "sm": "stock/politics/9983067-480.webp",
     "w": 1080,
     "h": 712,
-    "by": "M\u00f3ricz",
+    "by": "Móricz",
     "url": "https://pixabay.com/photos/hungarian-parliament-building-9983067/"
    },
    {
@@ -4836,7 +4836,7 @@
     "sm": "stock/tech_news/2160321-480.webp",
     "w": 1080,
     "h": 378,
-    "by": "Sch\u00e4ferle",
+    "by": "Schäferle",
     "url": "https://pixabay.com/photos/server-space-the-server-room-dark-2160321/"
    },
    {
@@ -6565,7 +6565,7 @@
     "sm": "stock/health/1584999-480.webp",
     "w": 1080,
     "h": 769,
-    "by": "JerzyG\u00f3recki",
+    "by": "JerzyGórecki",
     "url": "https://pixabay.com/photos/vegetables-water-droplets-fresh-1584999/"
    },
    {
@@ -13478,7 +13478,7 @@
     "sm": "stock/nature/10412381-480.webp",
     "w": 1080,
     "h": 720,
-    "by": "Ay\u015feg\u00fclAyt\u00f6ren",
+    "by": "AyşegülAytören",
     "url": "https://pixabay.com/photos/mountains-snow-capped-peak-nature-10412381/"
    },
    {
@@ -15135,7 +15135,7 @@
     "sm": "stock/aviation/7359232-480.webp",
     "w": 1080,
     "h": 656,
-    "by": "\u7a7f\u7740\u62d6\u978b\u4e00\u8def\u5c0f\u8dd1",
+    "by": "穿着拖鞋一路小跑",
     "url": "https://pixabay.com/photos/airplane-wait-apron-aviation-7359232/"
    },
    {
@@ -15378,7 +15378,7 @@
     "sm": "stock/aviation/6674689-480.webp",
     "w": 1080,
     "h": 720,
-    "by": "\u5b85-KEN",
+    "by": "宅-KEN",
     "url": "https://pixabay.com/photos/airplane-city-building-travel-6674689/"
    },
    {
@@ -20289,7 +20289,369 @@
     "by": "Abdullah_Shakoor",
     "url": "https://pixabay.com/photos/tree-lake-pakistan-nature-2366659/"
    }
+  ],
+  "cities/dubai": [
+   {
+    "id": 4792152,
+    "src": "stock/cities_dubai/4792152-1080.webp",
+    "sm": "stock/cities_dubai/4792152-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "analogicus",
+    "url": "https://pixabay.com/photos/ferris-wheel-landscape-dubai-u-a-e-4792152/"
+   },
+   {
+    "id": 7237750,
+    "src": "stock/cities_dubai/7237750-1080.webp",
+    "sm": "stock/cities_dubai/7237750-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "solomonikvik",
+    "url": "https://pixabay.com/photos/dubai-skyscraper-architecture-urban-7237750/"
+   },
+   {
+    "id": 1767540,
+    "src": "stock/cities_dubai/1767540-1080.webp",
+    "sm": "stock/cities_dubai/1767540-480.webp",
+    "w": 1080,
+    "h": 721,
+    "by": "bulletrain743",
+    "url": "https://pixabay.com/photos/dubai-skyscraper-city-lights-1767540/"
+   },
+   {
+    "id": 7767575,
+    "src": "stock/cities_dubai/7767575-1080.webp",
+    "sm": "stock/cities_dubai/7767575-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "SalvadorNavarroMaldonad",
+    "url": "https://pixabay.com/photos/boat-river-tour-city-travel-islam-7767575/"
+   },
+   {
+    "id": 1839647,
+    "src": "stock/cities_dubai/1839647-1080.webp",
+    "sm": "stock/cities_dubai/1839647-480.webp",
+    "w": 1080,
+    "h": 721,
+    "by": "Pexels",
+    "url": "https://pixabay.com/photos/buildings-city-lake-city-lights-1839647/"
+   },
+   {
+    "id": 4642470,
+    "src": "stock/cities_dubai/4642470-1080.webp",
+    "sm": "stock/cities_dubai/4642470-480.webp",
+    "w": 1080,
+    "h": 360,
+    "by": "mufaddalap",
+    "url": "https://pixabay.com/photos/creek-abra-cityscape-deira-boat-4642470/"
+   },
+   {
+    "id": 5575251,
+    "src": "stock/cities_dubai/5575251-1080.webp",
+    "sm": "stock/cities_dubai/5575251-480.webp",
+    "w": 1080,
+    "h": 721,
+    "by": "MagicTV",
+    "url": "https://pixabay.com/photos/skyline-skyscrapers-buildings-5575251/"
+   },
+   {
+    "id": 7385169,
+    "src": "stock/cities_dubai/7385169-1080.webp",
+    "sm": "stock/cities_dubai/7385169-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Squirrel_photos",
+    "url": "https://pixabay.com/photos/dubai-skyline-creek-buildings-7385169/"
+   },
+   {
+    "id": 5740306,
+    "src": "stock/cities_dubai/5740306-1080.webp",
+    "sm": "stock/cities_dubai/5740306-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "nextvoyage",
+    "url": "https://pixabay.com/photos/dubai-city-buildings-skyline-5740306/"
+   },
+   {
+    "id": 2650374,
+    "src": "stock/cities_dubai/2650374-1080.webp",
+    "sm": "stock/cities_dubai/2650374-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "marla66",
+    "url": "https://pixabay.com/photos/dubai-creek-flow-taxi-boat-2650374/"
+   },
+   {
+    "id": 1839726,
+    "src": "stock/cities_dubai/1839726-1080.webp",
+    "sm": "stock/cities_dubai/1839726-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Pexels",
+    "url": "https://pixabay.com/photos/buildings-illuminated-water-1839726/"
+   },
+   {
+    "id": 256585,
+    "src": "stock/cities_dubai/256585-1080.webp",
+    "sm": "stock/cities_dubai/256585-480.webp",
+    "w": 1080,
+    "h": 674,
+    "by": "elenajonesinbox",
+    "url": "https://pixabay.com/photos/dubai-skyscrapers-high-rises-256585/"
+   },
+   {
+    "id": 1867301,
+    "src": "stock/cities_dubai/1867301-1080.webp",
+    "sm": "stock/cities_dubai/1867301-480.webp",
+    "w": 1080,
+    "h": 463,
+    "by": "Pexels",
+    "url": "https://pixabay.com/photos/architecture-buildings-city-1867301/"
+   },
+   {
+    "id": 1351569,
+    "src": "stock/cities_dubai/1351569-1080.webp",
+    "sm": "stock/cities_dubai/1351569-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Ameia-Ka",
+    "url": "https://pixabay.com/photos/dubai-city-architecture-skyscrapers-1351569/"
+   },
+   {
+    "id": 4602838,
+    "src": "stock/cities_dubai/4602838-1080.webp",
+    "sm": "stock/cities_dubai/4602838-480.webp",
+    "w": 1080,
+    "h": 666,
+    "by": "sherryalmas",
+    "url": "https://pixabay.com/photos/dubai-creek-city-water-deira-dubai-4602838/"
+   },
+   {
+    "id": 2367021,
+    "src": "stock/cities_dubai/2367021-1080.webp",
+    "sm": "stock/cities_dubai/2367021-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "3473838",
+    "url": "https://pixabay.com/photos/dubai-skyscrapers-sunset-summer-2367021/"
+   },
+   {
+    "id": 8414844,
+    "src": "stock/cities_dubai/8414844-1080.webp",
+    "sm": "stock/cities_dubai/8414844-480.webp",
+    "w": 1080,
+    "h": 646,
+    "by": "dubaioffplan_",
+    "url": "https://pixabay.com/photos/futuristic-city-buildings-8414844/"
+   },
+   {
+    "id": 1283778,
+    "src": "stock/cities_dubai/1283778-1080.webp",
+    "sm": "stock/cities_dubai/1283778-480.webp",
+    "w": 1080,
+    "h": 540,
+    "by": "Pexels",
+    "url": "https://pixabay.com/photos/city-creek-lg-dubai-balconies-1283778/"
+   },
+   {
+    "id": 9000167,
+    "src": "stock/cities_dubai/9000167-1080.webp",
+    "sm": "stock/cities_dubai/9000167-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "katetrysh",
+    "url": "https://pixabay.com/photos/jumeirah-lake-towers-dubai-city-uae-9000167/"
+   },
+   {
+    "id": 3161105,
+    "src": "stock/cities_dubai/3161105-1080.webp",
+    "sm": "stock/cities_dubai/3161105-480.webp",
+    "w": 1080,
+    "h": 608,
+    "by": "kamzyw",
+    "url": "https://pixabay.com/photos/city-the-skyscraper-architecture-3161105/"
+   },
+   {
+    "id": 1283779,
+    "src": "stock/cities_dubai/1283779-1080.webp",
+    "sm": "stock/cities_dubai/1283779-480.webp",
+    "w": 1080,
+    "h": 540,
+    "by": "Pexels",
+    "url": "https://pixabay.com/photos/city-creek-lg-dubai-balconies-1283779/"
+   },
+   {
+    "id": 4748776,
+    "src": "stock/cities_dubai/4748776-1080.webp",
+    "sm": "stock/cities_dubai/4748776-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "analogicus",
+    "url": "https://pixabay.com/photos/dubai-marina-u-a-e-landscape-4748776/"
+   },
+   {
+    "id": 5436276,
+    "src": "stock/cities_dubai/5436276-1080.webp",
+    "sm": "stock/cities_dubai/5436276-480.webp",
+    "w": 1080,
+    "h": 810,
+    "by": "8268513",
+    "url": "https://pixabay.com/photos/boat-buildings-river-architecture-5436276/"
+   },
+   {
+    "id": 1283781,
+    "src": "stock/cities_dubai/1283781-1080.webp",
+    "sm": "stock/cities_dubai/1283781-480.webp",
+    "w": 1080,
+    "h": 469,
+    "by": "Pexels",
+    "url": "https://pixabay.com/photos/city-creek-dubai-balconies-bank-1283781/"
+   },
+   {
+    "id": 4778651,
+    "src": "stock/cities_dubai/4778651-1080.webp",
+    "sm": "stock/cities_dubai/4778651-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "werbeguru",
+    "url": "https://pixabay.com/photos/dubai-skyscrapers-skyline-port-4778651/"
+   },
+   {
+    "id": 106213,
+    "src": "stock/cities_dubai/106213-1080.webp",
+    "sm": "stock/cities_dubai/106213-480.webp",
+    "w": 1080,
+    "h": 810,
+    "by": "31774",
+    "url": "https://pixabay.com/photos/dubai-uae-emirates-emirate-desert-106213/"
+   },
+   {
+    "id": 7427200,
+    "src": "stock/cities_dubai/7427200-1080.webp",
+    "sm": "stock/cities_dubai/7427200-480.webp",
+    "w": 1080,
+    "h": 719,
+    "by": "Danor",
+    "url": "https://pixabay.com/photos/dubai-uae-emirates-magnificent-7427200/"
+   },
+   {
+    "id": 2254502,
+    "src": "stock/cities_dubai/2254502-1080.webp",
+    "sm": "stock/cities_dubai/2254502-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "The_Double_A",
+    "url": "https://pixabay.com/photos/river-sea-boat-emirates-arabs-2254502/"
+   },
+   {
+    "id": 1514540,
+    "src": "stock/cities_dubai/1514540-1080.webp",
+    "sm": "stock/cities_dubai/1514540-480.webp",
+    "w": 1080,
+    "h": 608,
+    "by": "ianwatts",
+    "url": "https://pixabay.com/photos/dubai-marina-arab-united-emirates-1514540/"
+   },
+   {
+    "id": 173883,
+    "src": "stock/cities_dubai/173883-1080.webp",
+    "sm": "stock/cities_dubai/173883-480.webp",
+    "w": 1080,
+    "h": 810,
+    "by": "Fitze",
+    "url": "https://pixabay.com/photos/dubai-historic-center-lighting-173883/"
+   },
+   {
+    "id": 4429393,
+    "src": "stock/cities_dubai/4429393-1080.webp",
+    "sm": "stock/cities_dubai/4429393-480.webp",
+    "w": 1080,
+    "h": 810,
+    "by": "MoustafaHorizon",
+    "url": "https://pixabay.com/photos/uae-dubai-emirates-city-night-4429393/"
+   },
+   {
+    "id": 2459678,
+    "src": "stock/cities_dubai/2459678-1080.webp",
+    "sm": "stock/cities_dubai/2459678-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "rival381978",
+    "url": "https://pixabay.com/photos/boat-dubai-travel-brown-boat-2459678/"
+   },
+   {
+    "id": 1120373,
+    "src": "stock/cities_dubai/1120373-1080.webp",
+    "sm": "stock/cities_dubai/1120373-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "judithscharnowski",
+    "url": "https://pixabay.com/photos/dubai-view-architecture-1120373/"
+   },
+   {
+    "id": 2588215,
+    "src": "stock/cities_dubai/2588215-1080.webp",
+    "sm": "stock/cities_dubai/2588215-480.webp",
+    "w": 1080,
+    "h": 653,
+    "by": "StockSnap",
+    "url": "https://pixabay.com/photos/water-sea-ocean-dubai-creek-deep-2588215/"
+   },
+   {
+    "id": 4748783,
+    "src": "stock/cities_dubai/4748783-1080.webp",
+    "sm": "stock/cities_dubai/4748783-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "analogicus",
+    "url": "https://pixabay.com/photos/dubai-marina-u-a-e-landscape-4748783/"
+   },
+   {
+    "id": 1213026,
+    "src": "stock/cities_dubai/1213026-1080.webp",
+    "sm": "stock/cities_dubai/1213026-480.webp",
+    "w": 1080,
+    "h": 825,
+    "by": "27707",
+    "url": "https://pixabay.com/photos/harbor-city-skyline-sunlight-1213026/"
+   },
+   {
+    "id": 9629133,
+    "src": "stock/cities_dubai/9629133-1080.webp",
+    "sm": "stock/cities_dubai/9629133-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "DubaiParasailing",
+    "url": "https://pixabay.com/photos/dubai-parasailing-9629133/"
+   },
+   {
+    "id": 4748856,
+    "src": "stock/cities_dubai/4748856-1080.webp",
+    "sm": "stock/cities_dubai/4748856-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "analogicus",
+    "url": "https://pixabay.com/photos/dubai-marina-u-a-e-landscape-4748856/"
+   },
+   {
+    "id": 1085058,
+    "src": "stock/cities_dubai/1085058-1080.webp",
+    "sm": "stock/cities_dubai/1085058-480.webp",
+    "w": 1080,
+    "h": 608,
+    "by": "monikawl999",
+    "url": "https://pixabay.com/photos/dubai-burj-khalifa-skyscraper-night-1085058/"
+   },
+   {
+    "id": 1227538,
+    "src": "stock/cities_dubai/1227538-1080.webp",
+    "sm": "stock/cities_dubai/1227538-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "muneebfarman",
+    "url": "https://pixabay.com/photos/dubai-dubai-marina-emirates-gulf-1227538/"
+   }
   ]
  },
- "updatedAt": "2026-12-11T06:09:24.580Z"
+ "updatedAt": "2026-12-11T06:19:10.075Z"
 }
