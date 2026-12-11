@@ -41,14 +41,15 @@ for (const [key, list] of Object.entries(lib.pools)) {
 }
 const used = new Set([...Object.values(lib.pools).flat().map((p) => p.id), ...exclude]);
 
-async function search(q) {
+async function search(q, page = 1) {
   const u = new URL('https://pixabay.com/api/');
   u.search = new URLSearchParams({
     key: KEY, q, image_type: 'photo', orientation: 'horizontal', safesearch: 'true',
-    order: 'popular', min_width: '1280', per_page: '80',
+    order: 'popular', min_width: '1280', per_page: '200', page: String(page),
   });
   const res = await fetch(u);
-  if (res.status === 429) { await sleep(65000); return search(q); }
+  if (res.status === 429) { await sleep(65000); return search(q, page); }
+  if (res.status === 400 && page > 1) return []; // asked past the last page
   if (!res.ok) throw new Error(`Pixabay answered ${res.status} for "${q}"`);
   return (await res.json()).hits || [];
 }
@@ -77,16 +78,19 @@ for (const { key, feeds } of poolKeys(config)) {
   const have = lib.pools[key] || [];
   if (have.length >= want) continue;
   const queries = [].concat(words[key] || key.split('/').pop().replace(/-/g, ' '));
-  const lists = [];
-  for (const q of queries) { lists.push(await search(q)); await sleep(1500); }
-  // Take from each search in turn so a section mixes its subjects.
+  // Take from each search in turn so a section mixes its subjects. If the
+  // first page of results doesn't hold enough suitable photos, read the next.
   const picks = [];
-  for (let i = 0; picks.length < want - have.length && lists.some((l) => i < l.length); i++) {
-    for (const l of lists) {
-      const h = l[i];
-      if (!h || used.has(h.id) || PEOPLE.test(h.tags) || NOT_PHOTO.test(h.tags)) continue;
-      if (picks.length >= want - have.length) break;
-      used.add(h.id); picks.push(h);
+  for (let page = 1; page <= 2 && picks.length < want - have.length; page++) {
+    const lists = [];
+    for (const q of queries) { lists.push(await search(q, page)); await sleep(1500); }
+    for (let i = 0; picks.length < want - have.length && lists.some((l) => i < l.length); i++) {
+      for (const l of lists) {
+        const h = l[i];
+        if (!h || used.has(h.id) || PEOPLE.test(h.tags) || NOT_PHOTO.test(h.tags)) continue;
+        if (picks.length >= want - have.length) break;
+        used.add(h.id); picks.push(h);
+      }
     }
   }
   const saved = [];
