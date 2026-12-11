@@ -4346,7 +4346,7 @@
     "sm": "stock/politics/9983067-480.webp",
     "w": 1080,
     "h": 712,
-    "by": "Móricz",
+    "by": "M\u00f3ricz",
     "url": "https://pixabay.com/photos/hungarian-parliament-building-9983067/"
    },
    {
@@ -4836,7 +4836,7 @@
     "sm": "stock/tech_news/2160321-480.webp",
     "w": 1080,
     "h": 378,
-    "by": "Schäferle",
+    "by": "Sch\u00e4ferle",
     "url": "https://pixabay.com/photos/server-space-the-server-room-dark-2160321/"
    },
    {
@@ -6565,7 +6565,7 @@
     "sm": "stock/health/1584999-480.webp",
     "w": 1080,
     "h": 769,
-    "by": "JerzyGórecki",
+    "by": "JerzyG\u00f3recki",
     "url": "https://pixabay.com/photos/vegetables-water-droplets-fresh-1584999/"
    },
    {
@@ -13478,7 +13478,7 @@
     "sm": "stock/nature/10412381-480.webp",
     "w": 1080,
     "h": 720,
-    "by": "AyşegülAytören",
+    "by": "Ay\u015feg\u00fclAyt\u00f6ren",
     "url": "https://pixabay.com/photos/mountains-snow-capped-peak-nature-10412381/"
    },
    {
@@ -15135,7 +15135,7 @@
     "sm": "stock/aviation/7359232-480.webp",
     "w": 1080,
     "h": 656,
-    "by": "穿着拖鞋一路小跑",
+    "by": "\u7a7f\u7740\u62d6\u978b\u4e00\u8def\u5c0f\u8dd1",
     "url": "https://pixabay.com/photos/airplane-wait-apron-aviation-7359232/"
    },
    {
@@ -15378,7 +15378,7 @@
     "sm": "stock/aviation/6674689-480.webp",
     "w": 1080,
     "h": 720,
-    "by": "宅-KEN",
+    "by": "\u5b85-KEN",
     "url": "https://pixabay.com/photos/airplane-city-building-travel-6674689/"
    },
    {
@@ -20382,15 +20382,6 @@
     "url": "https://pixabay.com/photos/pakistan-mountains-sand-desert-10389998/"
    },
    {
-    "id": 961208,
-    "src": "stock/cities_islamabad/961208-1080.webp",
-    "sm": "stock/cities_islamabad/961208-480.webp",
-    "w": 1080,
-    "h": 720,
-    "by": "Samina_Kousar",
-    "url": "https://pixabay.com/photos/bridge-village-morning-khanpur-961208/"
-   },
-   {
     "id": 1663543,
     "src": "stock/cities_islamabad/1663543-1080.webp",
     "sm": "stock/cities_islamabad/1663543-480.webp",
@@ -20454,33 +20445,6 @@
     "url": "https://pixabay.com/photos/mountain-river-valley-snow-cloud-10402258/"
    },
    {
-    "id": 10405736,
-    "src": "stock/cities_islamabad/10405736-1080.webp",
-    "sm": "stock/cities_islamabad/10405736-480.webp",
-    "w": 1080,
-    "h": 720,
-    "by": "Makalu",
-    "url": "https://pixabay.com/photos/mountains-snow-nature-sky-clouds-10405736/"
-   },
-   {
-    "id": 6858626,
-    "src": "stock/cities_islamabad/6858626-1080.webp",
-    "sm": "stock/cities_islamabad/6858626-480.webp",
-    "w": 1080,
-    "h": 720,
-    "by": "BuyMeACoffee",
-    "url": "https://pixabay.com/photos/park-sunset-twilight-nature-6858626/"
-   },
-   {
-    "id": 2409990,
-    "src": "stock/cities_islamabad/2409990-1080.webp",
-    "sm": "stock/cities_islamabad/2409990-480.webp",
-    "w": 1080,
-    "h": 608,
-    "by": "sherazuldinkhan",
-    "url": "https://pixabay.com/photos/pakistan-minar-e-pakistan-2409990/"
-   },
-   {
     "id": 2363340,
     "src": "stock/cities_islamabad/2363340-1080.webp",
     "sm": "stock/cities_islamabad/2363340-480.webp",
@@ -20526,15 +20490,6 @@
     "url": "https://pixabay.com/photos/mountains-village-nature-snow-10400627/"
    },
    {
-    "id": 10400630,
-    "src": "stock/cities_islamabad/10400630-1080.webp",
-    "sm": "stock/cities_islamabad/10400630-480.webp",
-    "w": 1080,
-    "h": 720,
-    "by": "Makalu",
-    "url": "https://pixabay.com/photos/mountains-pakistan-landscape-snow-10400630/"
-   },
-   {
     "id": 10405709,
     "src": "stock/cities_islamabad/10405709-1080.webp",
     "sm": "stock/cities_islamabad/10405709-480.webp",
@@ -20551,15 +20506,6 @@
     "h": 720,
     "by": "Makalu",
     "url": "https://pixabay.com/photos/suspension-bridge-river-mountains-10394875/"
-   },
-   {
-    "id": 10394869,
-    "src": "stock/cities_islamabad/10394869-1080.webp",
-    "sm": "stock/cities_islamabad/10394869-480.webp",
-    "w": 1080,
-    "h": 720,
-    "by": "Makalu",
-    "url": "https://pixabay.com/photos/pakistani-kyrgyz-shyok-river-10394869/"
    },
    {
     "id": 999536,
@@ -20580,24 +20526,6 @@
     "url": "https://pixabay.com/photos/pakistan-gilgit-baltistan-shigar-10408454/"
    },
    {
-    "id": 10022821,
-    "src": "stock/cities_islamabad/10022821-1080.webp",
-    "sm": "stock/cities_islamabad/10022821-480.webp",
-    "w": 1080,
-    "h": 732,
-    "by": "SkyBlue_777",
-    "url": "https://pixabay.com/photos/mosque-architecture-islam-arabic-10022821/"
-   },
-   {
-    "id": 4191991,
-    "src": "stock/cities_islamabad/4191991-1080.webp",
-    "sm": "stock/cities_islamabad/4191991-480.webp",
-    "w": 1080,
-    "h": 790,
-    "by": "julhen1981",
-    "url": "https://pixabay.com/photos/landscape-architecture-building-4191991/"
-   },
-   {
     "id": 10404306,
     "src": "stock/cities_islamabad/10404306-1080.webp",
     "sm": "stock/cities_islamabad/10404306-480.webp",
@@ -20605,15 +20533,6 @@
     "h": 720,
     "by": "Makalu",
     "url": "https://pixabay.com/photos/nature-carved-mountains-indus-10404306/"
-   },
-   {
-    "id": 6835469,
-    "src": "stock/cities_islamabad/6835469-1080.webp",
-    "sm": "stock/cities_islamabad/6835469-480.webp",
-    "w": 1080,
-    "h": 720,
-    "by": "Ben_Kerckx",
-    "url": "https://pixabay.com/photos/mosque-building-islam-religion-6835469/"
    },
    {
     "id": 1908460,
@@ -20643,15 +20562,6 @@
     "url": "https://pixabay.com/photos/hill-valley-hillside-countryside-178567/"
    },
    {
-    "id": 4500910,
-    "src": "stock/cities_islamabad/4500910-1080.webp",
-    "sm": "stock/cities_islamabad/4500910-480.webp",
-    "w": 1080,
-    "h": 719,
-    "by": "A_Different_Perspective",
-    "url": "https://pixabay.com/photos/marrakech-marketplace-morocco-4500910/"
-   },
-   {
     "id": 2366659,
     "src": "stock/cities_islamabad/2366659-1080.webp",
     "sm": "stock/cities_islamabad/2366659-480.webp",
@@ -20659,15 +20569,6 @@
     "h": 720,
     "by": "Abdullah_Shakoor",
     "url": "https://pixabay.com/photos/tree-lake-pakistan-nature-2366659/"
-   },
-   {
-    "id": 4572094,
-    "src": "stock/cities_islamabad/4572094-1080.webp",
-    "sm": "stock/cities_islamabad/4572094-480.webp",
-    "w": 1080,
-    "h": 723,
-    "by": "laurentgraphiste",
-    "url": "https://pixabay.com/photos/mezquita-cordoba-andalusia-spain-4572094/"
    }
   ]
  },
