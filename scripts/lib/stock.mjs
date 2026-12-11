@@ -41,8 +41,29 @@ export function assignStock(items, library, day = 0) {
 // Removes stock photo fields, so a story carried over from the last edition
 // is assigned afresh.
 export function clearStock(i) {
+  delete i.fb;
   if (!i.st) return;
   for (const k of ['img', 'sm', 'w', 'st', 'cr', 'cu']) delete i[k];
+}
+
+const hashNum = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+
+// Gives each story with a real photo a stock photo to fall back on (fb), in
+// case the publisher's server refuses or loses the real one.
+export function addFallbacks(items, library) {
+  for (const i of items) {
+    if (!i.img || i.st) continue;
+    const pool = library?.pools?.[poolOf(i)];
+    if (pool?.length) i.fb = pool[hashNum(i.id) % pool.length].src;
+  }
+}
+
+// The photo for a section's tile in the rack: the section's own stock photo.
+// It takes the last photo in today's order, the one least likely to be on a
+// story card already.
+export function tilePhoto(library, key, day = 0) {
+  const pool = library?.pools?.[key];
+  return pool?.length ? pool[(day + pool.length - 1) % pool.length] : null;
 }
 
 // The story to put in a big slot: a real photo that is wide enough, then a real

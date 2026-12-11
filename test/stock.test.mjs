@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assignStock, clearStock, pickBig, poolKeys, poolSize, poolOf, MIN_FEED_W } from '../scripts/lib/stock.mjs';
+import { assignStock, clearStock, pickBig, poolKeys, poolSize, poolOf, addFallbacks, tilePhoto, MIN_FEED_W } from '../scripts/lib/stock.mjs';
 
 const lib = {
   pools: {
@@ -77,4 +77,24 @@ test('One set per section or sub-section, sized by feed count', () => {
   const keys = poolKeys({ categories: [{ slug: 'aviation', feeds: [1, 2, 3, 4] }, { slug: 'sports', feeds: [], subs: [{ slug: 'hockey', feeds: [1, 2] }] }] });
   assert.deepEqual(keys, [{ key: 'aviation', feeds: 4 }, { key: 'sports/hockey', feeds: 2 }]);
   assert.deepEqual([poolSize(1), poolSize(4), poolSize(9)], [5, 9, 10]);
+});
+
+test('Real photos get a stock fallback from their own section; stock and photo-less stories do not', () => {
+  const real = story({ img: 'https://pub.example/a.jpg', w: 800 });
+  const stock = story({ img: 'stock/aviation/1-1080.webp', st: 1 });
+  const none = story({});
+  const other = story({ cat: 'poetry', img: 'https://pub.example/p.jpg', w: 800 });
+  addFallbacks([real, stock, none, other], lib);
+  assert.match(real.fb, /^stock\/aviation\/\d-1080\.webp$/);
+  assert.equal(stock.fb, undefined);
+  assert.equal(none.fb, undefined);
+  assert.equal(other.fb, undefined);
+  clearStock(real);
+  assert.equal(real.fb, undefined);
+});
+
+test('A section tile uses the last photo in today\'s order', () => {
+  assert.equal(tilePhoto(lib, 'aviation', 0).id, 3);
+  assert.equal(tilePhoto(lib, 'aviation', 1).id, 1);
+  assert.equal(tilePhoto(lib, 'poetry'), null);
 });

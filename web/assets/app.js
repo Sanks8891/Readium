@@ -56,22 +56,33 @@
 
   // Photos are the publisher's own feed image, loaded from the publisher as an
   // ordinary request. If one fails or the publisher blocks it, a typeset cover shows.
+  // A photo that won't load (the publisher blocked or lost it) is swapped for
+  // the section's stock photo; if there is none, the typeset cover shows.
   window.rdImg = (img) => {
     const box = img.closest('.ph');
+    const fb = img.getAttribute('data-fb');
+    if (fb) {
+      img.removeAttribute('data-fb');
+      img.removeAttribute('onload');
+      box?.classList.remove('ph-fit');
+      img.src = fb;
+      if (box && !box.querySelector('.ph-stock')) box.insertAdjacentHTML('beforeend', '<span class="ph-stock">Stock photo</span>');
+      return;
+    }
     box?.classList.add('ph-none');
     box?.querySelector('.ph-stock')?.remove();
     img.remove();
   };
-  // A feed photo that is much smaller than its frame, or a very different
-  // shape (a screenshot, a chart, a tall portrait), is shown whole on a blurred
-  // copy of itself instead of being cropped or stretched.
+  // A feed photo of an odd shape (a banner, a wide screenshot, a tall portrait),
+  // or one much smaller than a large frame, is shown whole on a blurred copy of
+  // itself. Ordinary photos fill their frame as usual.
   window.rdFit = (img) => {
     const box = img.parentElement;
     if (!box || !img.naturalWidth || !box.clientWidth) return;
     const ratio = img.naturalWidth / img.naturalHeight;
-    const frame = box.clientWidth / Math.max(1, box.clientHeight);
-    const small = img.naturalWidth < box.clientWidth * 0.7;
-    if (small || Math.abs(Math.log(ratio / frame)) > 0.4) {
+    const odd = ratio > 2.2 || ratio < 0.72;
+    const small = box.clientWidth > 160 && img.naturalWidth < box.clientWidth * 0.6;
+    if (odd || small) {
       box.style.setProperty('--bg', `url(${JSON.stringify(img.currentSrc || img.src)})`);
       box.classList.add('ph-fit');
     }
@@ -83,7 +94,7 @@
       // Stock photos are Readium's own copies, in two sizes.
       img = `<img src="${esc(item.img)}"${item.sm ? ` srcset="${esc(item.sm)} 480w, ${esc(item.img)} 1080w" sizes="(max-width: 700px) 60vw, 50vw"` : ''} alt="" loading="lazy" decoding="async" onerror="rdImg(this)"><span class="ph-stock" title="${esc(item.cr ? `Photo by ${item.cr} on Pixabay` : 'Pixabay')}">Stock photo</span>`;
     } else if (item.img) {
-      img = `<img src="${esc(item.img)}" alt="" loading="lazy" decoding="async" onload="rdFit(this)" onerror="rdImg(this)">`;
+      img = `<img src="${esc(item.img)}"${item.fb ? ` data-fb="${esc(item.fb)}"` : ''} alt="" loading="lazy" decoding="async" onload="rdFit(this)" onerror="rdImg(this)">`;
     }
     return `<div class="ph ${item.img ? '' : 'ph-none'} ${cls}" style="--c:${esc(color)}"><span class="ph-src" aria-hidden="true">${esc(label || item.src)}</span>${img}</div>`;
   }

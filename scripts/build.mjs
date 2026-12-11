@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFeed } from './lib/parse.mjs';
-import { assignStock, clearStock, pickBig } from './lib/stock.mjs';
+import { assignStock, clearStock, pickBig, addFallbacks, tilePhoto } from './lib/stock.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, '_site');
@@ -192,7 +192,9 @@ podcasts.sort((a, b) => (b.eps[0]?.d || '').localeCompare(a.eps[0]?.d || ''));
 items.sort((a, b) => (b.d || '').localeCompare(a.d || ''));
 let library = null;
 try { library = JSON.parse(await readFile(join(ROOT, 'web', 'stock', 'library.json'), 'utf8')); } catch { /* no library yet */ }
-const stocked = assignStock(items, library, Math.floor(Date.now() / 864e5));
+const TODAY = Math.floor(Date.now() / 864e5);
+const stocked = assignStock(items, library, TODAY);
+addFallbacks(items, library);
 
 // ---------- 4. write the edition ----------
 const order = new Map(config.categories.map((c, i) => [c.slug, i]));
@@ -205,9 +207,16 @@ for (const i of out) byCat.get(i.cat)?.push(i);
 
 const DAY = Date.now() - 864e5;
 const fresh = (list) => list.filter((i) => i.d && Date.parse(i.d) > DAY).length;
-// Big spots (section covers, the home cover) go to a wide real photo first.
+// Big spots (the home cover) go to a wide real photo first.
 const coverOf = (list) => pickBig(list);
-const brief = (i) => i && clean({ id: i.id, cat: i.cat, sub: i.sub, src: i.src, by: i.by, t: i.t, u: i.u, d: i.d, s: i.s, img: i.img, sm: i.sm, w: i.w, st: i.st, cr: i.cr, cu: i.cu, stale: i.stale });
+const brief = (i) => i && clean({ id: i.id, cat: i.cat, sub: i.sub, src: i.src, by: i.by, t: i.t, u: i.u, d: i.d, s: i.s, img: i.img, sm: i.sm, w: i.w, st: i.st, cr: i.cr, cu: i.cu, fb: i.fb, stale: i.stale });
+// A tile in the rack shows its section's own stock photo, so the rack always
+// looks consistent; the line under it is still the section's newest story.
+const tileOf = (list, key) => {
+  const p = tilePhoto(library, key, TODAY);
+  if (!p || !list[0]) return brief(coverOf(list));
+  return brief({ ...list[0], img: p.src, sm: p.sm, w: p.w, st: 1, cr: p.by, cu: p.url, fb: null });
+};
 
 // The home page is put together here, so a visitor downloads one small file first.
 const COVER_CATS = new Set(['world', 'canada', 'cities', 'business', 'politics', 'tech', 'science', 'space', 'fashion', 'sports', 'film', 'music', 'travel', 'nature', 'arts', 'food']);
@@ -249,11 +258,12 @@ const index = {
     const list = byCat.get(c.slug);
     return {
       slug: c.slug, name: c.name, color: c.color, blurb: c.blurb,
-      count: list.length, fresh: fresh(list), cover: brief(coverOf(list)),
+      count: list.length, fresh: fresh(list),
+      cover: tileOf(list, c.subs?.length ? `${c.slug}/${list[0]?.sub || c.subs[0].slug}` : c.slug),
       sources: (c.feeds?.length || 0) + (c.subs || []).reduce((n, sb) => n + sb.feeds.length, 0),
       subs: (c.subs || []).map((sb) => {
         const sl = list.filter((i) => i.sub === sb.slug);
-        return { slug: sb.slug, name: sb.name, count: sl.length, fresh: fresh(sl), cover: brief(coverOf(sl)) };
+        return { slug: sb.slug, name: sb.name, count: sl.length, fresh: fresh(sl), cover: tileOf(sl, `${c.slug}/${sb.slug}`) };
       }),
     };
   }),

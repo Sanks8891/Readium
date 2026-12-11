@@ -6,7 +6,7 @@
 // downloaded once, resized, and kept in web/stock/ so the site serves its own
 // copies (Pixabay doesn't allow permanent hotlinking). Photos already in the
 // library are kept, so each run only fetches what a section is missing.
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -25,10 +25,21 @@ try { lib = JSON.parse(await readFile(LIB, 'utf8')); } catch { /* first run */ }
 
 // Scenes and objects only. A photo of a person next to a headline reads as
 // "this is the person in the story", so any photo tagged with people is skipped.
-const PEOPLE = /\b(people|person|persons|man|men|woman|women|girl|girls|boy|boys|child|children|kid|kids|baby|toddler|portrait|face|faces|model|couple|family|crowd|selfie|lady|guy|human|player|athlete|bride|groom|soldier|police)\b/i;
-const NOT_PHOTO = /\b(ai generated|ai-generated|generated|generative|artificial intelligence|illustration|digital art|render|rendering|3d|cgi|fantasy|wallpaper|logo|brand)\b/i;
+const PEOPLE = /\b(people|person|persons|man|men|woman|women|girl|girls|boy|boys|child|children|kid|kids|baby|toddler|portrait|face|faces|model|couple|family|crowd|selfie|lady|guy|human|female|male|adult|player|players|athlete|bride|groom|soldier|police|scientist|researcher|doctor|nurse|chef|cook|worker|businessman|businesswoman|student|teacher|rider|jockey|cowboy|rodeo|boxer|boxing|fighter|musician|guitarist|violinist|singer|dancer|monk|tourist|traveler|shopper|shopping|cyclist|biker|motocross|volleyball)\b/i;
+const NOT_PHOTO = /\b(ai generated|ai-generated|generated|generative|artificial intelligence|illustration|digital art|render|rendering|3d|cgi|fantasy|wallpaper|logo|brand|emblem|nike|adidas|apple|iphone|netflix|samsung|starbucks|coca|pepsi|celebrity|famous|figurine|frog|frogs)\b/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const used = new Set(Object.values(lib.pools).flat().map((p) => p.id));
+
+// Photos removed by hand after review: delete them and never pick them again.
+const exclude = new Set((words._exclude || []).map(Number));
+for (const [key, list] of Object.entries(lib.pools)) {
+  for (const p of list.filter((x) => exclude.has(x.id))) {
+    await rm(join(ROOT, 'web', p.src), { force: true });
+    await rm(join(ROOT, 'web', p.sm), { force: true });
+    console.log(`${key}: removed ${p.id}`);
+  }
+  lib.pools[key] = list.filter((x) => !exclude.has(x.id));
+}
+const used = new Set([...Object.values(lib.pools).flat().map((p) => p.id), ...exclude]);
 
 async function search(q) {
   const u = new URL('https://pixabay.com/api/');
