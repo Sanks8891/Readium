@@ -67,10 +67,12 @@ export function tilePhoto(library, key, day = 0) {
 }
 
 // The story to put in a big slot: a real photo that is wide enough, then a real
-// photo of unknown size, then a stock photo, then anything.
+// photo of unknown size, then a stock photo, then anything. Feeds marked
+// "bigPhotos": false in feeds.json (blogs that mostly post screenshots and
+// charts) never take a big slot with their own photo.
 export function pickBig(list, minW = 600) {
-  return list.find((i) => i.img && !i.st && i.w >= minW)
-    || list.find((i) => i.img && !i.st && !i.w)
+  return list.find((i) => i.img && !i.st && !i.nb && i.w >= minW)
+    || list.find((i) => i.img && !i.st && !i.nb && !i.w)
     || list.find((i) => i.img && i.st)
     || list.find((i) => i.img)
     || list[0] || null;

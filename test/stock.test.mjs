@@ -98,3 +98,12 @@ test('A section tile uses the last photo in today\'s order', () => {
   assert.equal(tilePhoto(lib, 'aviation', 1).id, 1);
   assert.equal(tilePhoto(lib, 'poetry'), null);
 });
+
+test('Stories from feeds marked bigPhotos: false never take a big slot with their own photo', () => {
+  const shot = story({ img: 'screenshot', w: 1200, nb: 1 });
+  const wide = story({ img: 'w', w: 900 });
+  const stock = story({ img: 's', w: 1080, st: 1 });
+  assert.equal(pickBig([shot, wide]), wide);
+  assert.equal(pickBig([shot, stock]), stock);
+  assert.equal(pickBig([shot]), shot); // nothing else to show
+});

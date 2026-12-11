@@ -143,7 +143,7 @@ await pool(jobs, 10, async (job, order) => {
     for (const s of fresh) {
       items.push({
         o: order, id: hash(s.link), f: job.id, cat: job.cat, sub: job.sub, src: job.name,
-        t: s.title, u: s.link, d: s.date, s: s.summary, by: s.author,
+        t: s.title, u: s.link, d: s.date, s: s.summary, by: s.author, nb: job.bigPhotos === false ? 1 : 0,
         img: s.image, w: s.imageWidth,
       });
     }
@@ -152,7 +152,7 @@ await pool(jobs, 10, async (job, order) => {
     const fortnight = Date.now() - 14 * 864e5;
     const carried = (prevByFeed.get(job.id) || [])
       .filter((i) => !i.d || Date.parse(i.d) > fortnight)
-      .map((i) => ({ ...i, o: order, cat: job.cat, sub: job.sub, stale: true }));
+      .map((i) => ({ ...i, o: order, cat: job.cat, sub: job.sub, nb: job.bigPhotos === false ? 1 : 0, stale: true }));
     items.push(...carried);
     health.push({ id: job.id, name: job.name, cat: job.cat, sub: job.sub, url: job.url, ok: false, n: carried.length, error: String(e.message || e).slice(0, 120), ms: Date.now() - t0 });
   }
@@ -209,7 +209,7 @@ const DAY = Date.now() - 864e5;
 const fresh = (list) => list.filter((i) => i.d && Date.parse(i.d) > DAY).length;
 // Big spots (the home cover) go to a wide real photo first.
 const coverOf = (list) => pickBig(list);
-const brief = (i) => i && clean({ id: i.id, cat: i.cat, sub: i.sub, src: i.src, by: i.by, t: i.t, u: i.u, d: i.d, s: i.s, img: i.img, sm: i.sm, w: i.w, st: i.st, cr: i.cr, cu: i.cu, fb: i.fb, stale: i.stale });
+const brief = (i) => i && clean({ id: i.id, cat: i.cat, sub: i.sub, src: i.src, by: i.by, t: i.t, u: i.u, d: i.d, s: i.s, img: i.img, sm: i.sm, w: i.w, st: i.st, cr: i.cr, cu: i.cu, fb: i.fb, nb: i.nb, stale: i.stale });
 // A tile in the rack shows its section's own stock photo, so the rack always
 // looks consistent; the line under it is still the section's newest story.
 const tileOf = (list, key) => {

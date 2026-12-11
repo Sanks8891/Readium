@@ -118,9 +118,10 @@
     return `<article class="card ${cls}"><a ${ext(item.u)}>${photo(item)}${meta(item, withCat)}<h3>${esc(item.t)}</h3>${summary && item.s ? `<p>${esc(item.s)}</p>` : ''}</a></article>`;
   }
   // The big lead slot: a wide real photo, then a real photo of unknown size,
-  // then a stock photo, then any story.
-  const pickLead = (list) => list.find((i) => i.img && !i.st && i.w >= 600)
-    || list.find((i) => i.img && !i.st && !i.w)
+  // then a stock photo, then any story. Stories marked nb come from feeds whose
+  // photos are mostly screenshots, so they never lead with their own photo.
+  const pickLead = (list) => list.find((i) => i.img && !i.st && !i.nb && i.w >= 600)
+    || list.find((i) => i.img && !i.st && !i.nb && !i.w)
     || list.find((i) => i.img) || list[0];
 
   // ---------- navigation ----------
