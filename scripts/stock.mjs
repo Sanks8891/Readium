@@ -26,7 +26,7 @@ try { lib = JSON.parse(await readFile(LIB, 'utf8')); } catch { /* first run */ }
 // Scenes and objects only. A photo of a person next to a headline reads as
 // "this is the person in the story", so any photo tagged with people is skipped.
 const PEOPLE = /\b(people|person|persons|man|men|woman|women|girl|girls|boy|boys|child|children|kid|kids|baby|toddler|portrait|face|faces|model|couple|family|crowd|selfie|lady|guy|human|female|male|adult|player|players|athlete|bride|groom|soldier|police|scientist|researcher|doctor|nurse|chef|cook|worker|businessman|businesswoman|student|teacher|rider|jockey|cowboy|rodeo|boxer|boxing|fighter|musician|guitarist|violinist|singer|dancer|monk|tourist|traveler|shopper|shopping|cyclist|biker|motocross|volleyball)\b/i;
-const NOT_PHOTO = /\b(ai generated|ai-generated|generated|generative|artificial intelligence|illustration|digital art|render|rendering|3d|cgi|fantasy|wallpaper|logo|brand|emblem|nike|adidas|apple|iphone|netflix|samsung|starbucks|coca|pepsi|celebrity|famous|figurine|frog|frogs)\b/i;
+const NOT_PHOTO = /\b(ai generated|ai-generated|generated|generative|artificial intelligence|illustration|digital art|render|rendering|3d|cgi|fantasy|wallpaper|logo|brand|emblem|nike|adidas|apple|iphone|netflix|samsung|starbucks|coca|pepsi|celebrity|famous|figurine|frog|frogs|redeemer|corcovado|christ)\b/i; // the Christ the Redeemer statue carries image rights
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Photos removed by hand after review: delete them and never pick them again.

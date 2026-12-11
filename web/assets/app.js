@@ -52,6 +52,7 @@
   };
   const mins = (sec) => (sec ? `${Math.max(1, Math.round(sec / 60))} min` : '');
   const ext = (u) => `href="${esc(u)}" target="_blank" rel="noopener"`;
+  const PAGE_STEP = 40;
   const plural = (n, one, many) => `${n.toLocaleString('en-CA')} ${n === 1 ? one : many}`;
 
   // Photos are the publisher's own feed image, loaded from the publisher as an
@@ -98,14 +99,16 @@
       box.classList.add('ph-fit');
     }
   };
-  function photo(item, cls = '', label) {
+  // eager: the photo is the first thing on screen, so it loads first.
+  function photo(item, cls = '', label, eager = false) {
+    const load = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
     const color = item.color || CATS.get(item.cat)?.color || '#3a1840';
     let img = '';
     if (item.img && item.st) {
       // Stock photos are Readium's own copies, in two sizes.
-      img = `<img src="${esc(item.img)}"${item.sm ? ` srcset="${esc(item.sm)} 480w, ${esc(item.img)} 1080w" sizes="(max-width: 700px) 60vw, 50vw"` : ''} alt="" loading="lazy" decoding="async" onerror="rdImg(this)"><span class="ph-stock" title="${esc(item.cr ? `Photo by ${item.cr} on Pixabay` : 'Pixabay')}">Stock photo</span>`;
+      img = `<img src="${esc(item.img)}"${item.sm ? ` srcset="${esc(item.sm)} 480w, ${esc(item.img)} 1080w" sizes="(max-width: 700px) 60vw, 50vw"` : ''} alt="" ${load} decoding="async" onerror="rdImg(this)"><span class="ph-stock" title="${esc(item.cr ? `Photo by ${item.cr} on Pixabay` : 'Pixabay')}">Stock photo</span>`;
     } else if (item.img) {
-      img = `<img src="${esc(item.img)}"${item.fb ? ` data-fb="${esc(item.fb)}"` : ''} alt="" loading="lazy" decoding="async" onload="rdFit(this)" onerror="rdImg(this)">`;
+      img = `<img src="${esc(item.img)}"${item.fb ? ` data-fb="${esc(item.fb)}"` : ''} alt="" ${load} decoding="async" onload="rdFit(this)" onerror="rdImg(this)">`;
     }
     return `<div class="ph ${item.img ? '' : 'ph-none'} ${cls}" style="--c:${esc(color)}"><span class="ph-src" aria-hidden="true">${esc(label || item.src)}</span>${img}</div>`;
   }
@@ -120,13 +123,13 @@
     const by = byline(item);
     return `<div class="meta">${withCat && c ? `<span class="cat" style="--c:${esc(c.color)}">${esc(c.name)}</span>` : ''}<span class="src">${esc(item.src)}</span>${by ? `<span class="by">By ${esc(by)}</span>` : ''}<time datetime="${esc(item.d || '')}">${esc(ago(item.d))}</time>${item.stale ? '<span class="stale">From the last good copy</span>' : ''}</div>`;
   }
-  function card(item, { withCat = false, summary = true, cls = '' } = {}) {
+  function card(item, { withCat = false, summary = true, cls = '', eager = false } = {}) {
     // A story with no photo at all is set as a text card in its section's colour.
     if (!item.img) {
       const color = CATS.get(item.cat)?.color || '#3a1840';
       return `<article class="card card-text ${cls}" style="--c:${esc(color)}"><a ${ext(item.u)}>${meta(item, withCat)}<h3>${esc(item.t)}</h3>${item.s ? `<p>${esc(item.s)}</p>` : ''}</a></article>`;
     }
-    return `<article class="card ${cls}"><a ${ext(item.u)}>${photo(item)}${meta(item, withCat)}<h3>${esc(item.t)}</h3>${summary && item.s ? `<p>${esc(item.s)}</p>` : ''}</a></article>`;
+    return `<article class="card ${cls}"><a ${ext(item.u)}>${photo(item, '', '', eager)}${meta(item, withCat)}<h3>${esc(item.t)}</h3>${summary && item.s ? `<p>${esc(item.s)}</p>` : ''}</a></article>`;
   }
   // The big lead slot: a wide real photo, then a real photo of unknown size,
   // then a stock photo, then any story. Stories marked nb come from feeds whose
@@ -208,7 +211,7 @@
 
     view.innerHTML = `
       <section class="cover" aria-label="Cover story">
-        <div class="cover-ph">${photo(hero, '', hc?.name)}</div>
+        <div class="cover-ph">${photo(hero, '', hc?.name, true)}</div>
         <header class="cover-top">
           <p class="issue">${esc(issue)}</p>
           <h1 class="nameplate">${esc(DATA.site.name)}</h1>
@@ -333,9 +336,26 @@
         }
         const lead = pickLead(shown);
         const rest = shown.filter((i) => i !== lead);
-        body.innerHTML = `<div class="lead"><div class="lead-main">${card(lead, { cls: 'lead-main-card' })}</div>
+        const more = rest.slice(2);
+        // Long pages draw 40 stories at a time, so phones are not asked to lay
+        // out 180 cards at once.
+        let drawn = Math.min(PAGE_STEP, more.length);
+        const moreBtn = () => drawn < more.length
+          ? `<div class="more-wrap"><button class="more-btn" type="button">Show more stories <span>(${plural(more.length - drawn, 'more', 'more')})</span></button></div>` : '';
+        body.innerHTML = `<div class="lead"><div class="lead-main">${card(lead, { cls: 'lead-main-card', eager: true })}</div>
           <div class="lead-side">${rest.slice(0, 2).map((i) => card(i, { summary: false })).join('')}</div></div>
-          <div class="grid">${rest.slice(2).map((i) => card(i)).join('')}</div>`;
+          <div class="grid">${more.slice(0, drawn).map((i) => card(i)).join('')}</div>${moreBtn()}`;
+        // One handler per draw (a publisher chip redraws the page and replaces it).
+        body.onclick = (e) => {
+          const btn = e.target.closest('.more-btn');
+          if (!btn) return;
+          const next = more.slice(drawn, drawn + PAGE_STEP);
+          drawn += next.length;
+          $('.grid', body).insertAdjacentHTML('beforeend', next.map((i) => card(i)).join(''));
+          const wrap = btn.closest('.more-wrap');
+          if (drawn < more.length) btn.querySelector('span').textContent = `(${plural(more.length - drawn, 'more', 'more')})`;
+          else wrap.remove();
+        };
       };
       draw('');
       $$('.chip', chips).forEach((b) => b.addEventListener('click', () => {

@@ -54,7 +54,7 @@
       "slug": "cities",
       "name": "Cities",
       "color": "#0b5f7a",
-      "blurb": "Local news, food and culture from six great cities.",
+      "blurb": "Local news, food and culture from eleven great cities.",
       "subs": [
         {
           "slug": "toronto",
@@ -189,6 +189,116 @@
             {
               "name": "Free Press Journal",
               "url": "https://www.freepressjournal.in/stories.rss"
+            }
+          ]
+        },
+        {
+          "slug": "tokyo",
+          "name": "Tokyo",
+          "feeds": [
+            {
+              "name": "Japan Today",
+              "url": "https://japantoday.com/feed"
+            },
+            {
+              "name": "The Japan Times",
+              "url": "https://www.japantimes.co.jp/feed/"
+            },
+            {
+              "name": "South China Morning Post",
+              "url": "https://www.scmp.com/rss/519512/feed"
+            },
+            {
+              "name": "Tokyo Weekender",
+              "url": "https://www.tokyoweekender.com/feed/"
+            },
+            {
+              "name": "SoraNews24",
+              "url": "https://soranews24.com/feed/"
+            }
+          ]
+        },
+        {
+          "slug": "sydney",
+          "name": "Sydney",
+          "feeds": [
+            {
+              "name": "The Sydney Morning Herald",
+              "url": "https://www.smh.com.au/rss/feed.xml"
+            },
+            {
+              "name": "SMH New South Wales",
+              "url": "https://www.smh.com.au/rss/national/nsw.xml"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/australia-news/rss"
+            },
+            {
+              "name": "Concrete Playground",
+              "url": "https://concreteplayground.com/sydney/feed"
+            }
+          ]
+        },
+        {
+          "slug": "rio",
+          "name": "Rio de Janeiro",
+          "feeds": [
+            {
+              "name": "The Rio Times",
+              "url": "https://www.riotimesonline.com/feed/"
+            },
+            {
+              "name": "RioOnWatch",
+              "url": "https://rioonwatch.org/?feed=rss2"
+            },
+            {
+              "name": "The Guardian",
+              "url": "https://www.theguardian.com/world/brazil/rss"
+            },
+            {
+              "name": "Ara in English",
+              "url": "https://en.ara.cat/rss/category/tag/1131789/"
+            }
+          ]
+        },
+        {
+          "slug": "dubai",
+          "name": "Dubai",
+          "feeds": [
+            {
+              "name": "Gulf News",
+              "url": "https://gulfnews.com/feed"
+            },
+            {
+              "name": "The National",
+              "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/uae/?outputType=xml"
+            },
+            {
+              "name": "Gulf Today",
+              "url": "https://www.gulftoday.ae/rssFeed/0"
+            },
+            {
+              "name": "Dubai Chronicle",
+              "url": "https://dubaichronicle.com/feed"
+            }
+          ]
+        },
+        {
+          "slug": "islamabad",
+          "name": "Islamabad",
+          "feeds": [
+            {
+              "name": "Dawn",
+              "url": "https://www.dawn.com/feeds/home"
+            },
+            {
+              "name": "Aaj English",
+              "url": "https://english.aaj.tv/feeds/pakistan/"
+            },
+            {
+              "name": "The Express Tribune",
+              "url": "https://tribune.com.pk/feed/pakistan"
             }
           ]
         }

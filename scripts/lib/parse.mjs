@@ -115,9 +115,11 @@ function firstImgInHtml(html) {
     let w = parseInt(pick('width'), 10) || 0;
     const srcset = pick('srcset') || pick('data-srcset');
     if (srcset) {
-      const best = srcset.split(',').map((p) => p.trim().split(/\s+/))
-        .map(([u, sw]) => ({ u, w: parseInt(sw, 10) || 0 }))
-        .sort((a, b) => b.w - a.w)[0];
+      const list = srcset.split(',').map((p) => p.trim().split(/\s+/))
+        .map(([u, sw]) => ({ u, w: parseInt(sw, 10) || 0 })).filter((x) => x.u);
+      // The smallest listed size that is still 800px wide keeps pages fast.
+      const best = list.filter((x) => x.w >= 800).sort((a, b) => a.w - b.w)[0]
+        || list.sort((a, b) => b.w - a.w)[0];
       if (best?.u && best.w >= 400) { src = best.u; w = best.w; }
     }
     if (!src || src.startsWith('data:') || JUNK_IMG.test(src)) continue;
@@ -150,7 +152,7 @@ function mediaCandidates(node, out) {
   for (const g of node['media:group'] || []) mediaCandidates(g, out);
 }
 
-// Photo rule: use only an image the publisher put in this feed item, at the
+// Photo rule: use only an image the publisher put in this feed item, at an
 // address and size they gave. Readium never rewrites the address to ask for a
 // bigger copy and never takes pictures from the article page itself.
 export function pickImage(item, base) {
@@ -174,8 +176,12 @@ export function pickImage(item, base) {
     .map((c) => ({ ...c, url: absolute(c.url, base) }))
     .filter((c) => c.url && /^https?:/i.test(c.url) && !JUNK_IMG.test(c.url));
   if (!usable.length) return null;
-  usable.sort((a, b) => (b.w - a.w) || (b.rank - a.rank));
-  return { src: usable[0].url, w: usable[0].w || 0 };
+  // When the publisher offers several sizes, take the smallest that is still
+  // at least 800px wide (sharp on phones and in cards, light to download);
+  // otherwise the largest on offer.
+  const best = usable.filter((c) => c.w >= 800).sort((a, b) => a.w - b.w)[0]
+    || usable.sort((a, b) => (b.w - a.w) || (b.rank - a.rank))[0];
+  return { src: best.url, w: best.w || 0 };
 }
 
 // The writer's name, when the feed gives one. RSS <author> is usually
