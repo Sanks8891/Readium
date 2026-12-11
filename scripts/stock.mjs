@@ -74,7 +74,7 @@ async function save(hit, key) {
 
 let added = 0;
 for (const { key, feeds } of poolKeys(config)) {
-  const want = poolSize(feeds);
+  const want = words._size?.[key] ?? poolSize(feeds);
   const have = lib.pools[key] || [];
   if (have.length >= want) continue;
   const queries = [].concat(words[key] || key.split('/').pop().replace(/-/g, ' '));
