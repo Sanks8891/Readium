@@ -102,6 +102,8 @@ function looksLikeImage(url, type, medium) {
   return IMG_EXT.test(url) || /\/(img|image|images|photos?|media)\//i.test(url);
 }
 
+// The first real picture inside the feed item's own HTML. When the publisher
+// lists several sizes in srcset, the largest one they listed is used.
 function firstImgInHtml(html) {
   if (!html) return null;
   const re = /<img\b[^>]*>/gi;
@@ -110,17 +112,17 @@ function firstImgInHtml(html) {
     const tag = m[0];
     const pick = (name) => (tag.match(new RegExp(`\\s${name}\\s*=\\s*["']([^"']+)["']`, 'i')) || [])[1];
     let src = pick('data-src') || pick('src');
+    let w = parseInt(pick('width'), 10) || 0;
     const srcset = pick('srcset') || pick('data-srcset');
     if (srcset) {
       const best = srcset.split(',').map((p) => p.trim().split(/\s+/))
-        .map(([u, w]) => ({ u, w: parseInt(w, 10) || 0 }))
+        .map(([u, sw]) => ({ u, w: parseInt(sw, 10) || 0 }))
         .sort((a, b) => b.w - a.w)[0];
-      if (best?.u && best.w >= 400) src = best.u;
+      if (best?.u && best.w >= 400) { src = best.u; w = best.w; }
     }
-    const w = parseInt(pick('width'), 10);
     if (!src || src.startsWith('data:') || JUNK_IMG.test(src)) continue;
     if (w && w < 80) continue;
-    return decodeEntities(src);
+    return { url: decodeEntities(src), w };
   }
   return null;
 }
@@ -128,46 +130,6 @@ function firstImgInHtml(html) {
 function absolute(url, base) {
   if (!url) return null;
   try { return new URL(decodeEntities(url.trim()), base).href; } catch { return null; }
-}
-
-// Ask publisher CDNs for a larger rendition. The original stays as a fallback,
-// so a guess that misses never leaves a broken picture on the page.
-export function upgradeImage(url) {
-  if (!url) return { src: null };
-  let m;
-  // BBC: ichef.bbci.co.uk/ace/standard/240/...  -> 976
-  if ((m = url.match(/^(https?:\/\/ichef\.bbci\.co\.uk\/(?:ace\/(?:standard|ws)|news))\/(\d+)\/(.*)$/)) && +m[2] < 976) {
-    return { src: `${m[1]}/976/${m[3]}`, fallback: url, w: 976 };
-  }
-  // Guardian: i.guim.co.uk/img/media/<id>/<crop>/master/<w>.jpg?width=460...  -> media.guim.co.uk/<id>/<crop>/1000.jpg
-  if ((m = url.match(/^https?:\/\/i\.guim\.co\.uk\/img\/media\/([0-9a-f]+)\/([^/]+)\/master\/\d+\.(jpe?g|png)/i))) {
-    return { src: `https://media.guim.co.uk/${m[1]}/${m[2]}/1000.${m[3]}`, fallback: url, w: 1000 };
-  }
-  // Conde Nast (Vogue, GQ, AD, Bon Appetit, Traveler): /w_320,c_limit/
-  if ((m = url.match(/\/w_(\d+)(,|\/)/)) && +m[1] < 1000) {
-    return { src: url.replace(/\/w_\d+(,|\/)/, '/w_1280$1'), fallback: url, w: 1280 };
-  }
-  // WordPress resized copies: photo-300x200.jpg
-  if ((m = url.match(/-(\d{2,4})x(\d{2,4})\.(jpe?g|png|webp)(\?.*)?$/i)) && +m[1] < 700) {
-    return { src: url.replace(/-(\d{2,4})x(\d{2,4})(\.(?:jpe?g|png|webp))/i, '$3'), fallback: url, w: 1200 };
-  }
-  // Query-string sizing (Jetpack, Hearst, generic ?w=)
-  try {
-    const u = new URL(url);
-    const w = +u.searchParams.get('w') || +u.searchParams.get('width');
-    if (w && w < 700) {
-      if (u.searchParams.has('w')) u.searchParams.set('w', '1200');
-      if (u.searchParams.has('width')) u.searchParams.set('width', '1200');
-      u.searchParams.delete('h'); u.searchParams.delete('height');
-      return { src: u.href, fallback: url, w: 1200 };
-    }
-    const r = u.searchParams.get('resize');
-    if (r && /^\d{2,3}[:,]/.test(r)) {
-      u.searchParams.set('resize', '1200:*');
-      return { src: u.href, fallback: url, w: 1200 };
-    }
-  } catch { /* not a URL we can rewrite */ }
-  return { src: url };
 }
 
 function mediaCandidates(node, out) {
@@ -188,6 +150,9 @@ function mediaCandidates(node, out) {
   for (const g of node['media:group'] || []) mediaCandidates(g, out);
 }
 
+// Photo rule: use only an image the publisher put in this feed item, at the
+// address and size they gave. Readium never rewrites the address to ask for a
+// bigger copy and never takes pictures from the article page itself.
 export function pickImage(item, base) {
   const cands = [];
   mediaCandidates(item, cands);
@@ -203,16 +168,39 @@ export function pickImage(item, base) {
   }
   const html = text(item['content:encoded']) + ' ' + text(item.content) + ' ' + text(item.description) + ' ' + text(item.summary);
   const inHtml = firstImgInHtml(html);
-  if (inHtml) cands.push({ url: inHtml, w: 0, rank: 1 });
+  if (inHtml) cands.push({ url: inHtml.url, w: inHtml.w, rank: 1 });
 
   const usable = cands
     .map((c) => ({ ...c, url: absolute(c.url, base) }))
     .filter((c) => c.url && /^https?:/i.test(c.url) && !JUNK_IMG.test(c.url));
   if (!usable.length) return null;
   usable.sort((a, b) => (b.w - a.w) || (b.rank - a.rank));
-  const best = usable[0];
-  const up = upgradeImage(best.url);
-  return { src: up.src, fallback: up.fallback, w: up.w || best.w || 0 };
+  return { src: usable[0].url, w: usable[0].w || 0 };
+}
+
+// The writer's name, when the feed gives one. RSS <author> is usually
+// "email (Name)"; Atom nests it in <author><name>; podcasts use itunes:author.
+const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/;
+function cleanAuthor(v) {
+  let s = stripHtml(text(v));
+  const inBrackets = s.match(/\(([^)]+)\)\s*$/);
+  if (EMAIL.test(s) && inBrackets) s = inBrackets[1];
+  return s.replace(new RegExp(EMAIL.source, 'g'), '').replace(/^\s*by\s+/i, '').replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+}
+export function authorOf(item) {
+  const names = [];
+  const add = (v) => {
+    for (const x of Array.isArray(v) ? v : [v]) {
+      if (x == null) continue;
+      const raw = typeof x === 'object' && x.name !== undefined ? x.name : x;
+      const s = cleanAuthor(raw);
+      if (s && s.length <= 80 && !names.some((n) => n.toLowerCase() === s.toLowerCase())) names.push(s);
+    }
+  };
+  add(item['dc:creator']);
+  if (!names.length) add(item.author);
+  if (!names.length) add(item['itunes:author']);
+  return names.length ? names.slice(0, 3).join(', ') : null;
 }
 
 function atomLink(links) {
@@ -284,8 +272,8 @@ export function parseFeed(xmlText, feedUrl) {
       link,
       date: date ? date.toISOString() : null,
       summary: summarize(body),
+      author: authorOf(it),
       image: img?.src || null,
-      imageFallback: img?.fallback || null,
       imageWidth: img?.w || 0,
     };
     const audio = audioOf(it);
@@ -301,23 +289,4 @@ export function parseFeed(xmlText, feedUrl) {
     art: art ? absolute(art, siteLink) : null,
     items: out,
   };
-}
-
-// Finds og:image / twitter:image in an article page.
-export function findShareImage(html, pageUrl) {
-  const metas = html.match(/<meta\b[^>]*>/gi) || [];
-  const wanted = ['og:image:secure_url', 'og:image', 'og:image:url', 'twitter:image', 'twitter:image:src'];
-  const found = {};
-  for (const tag of metas) {
-    const key = (tag.match(/\b(?:property|name)\s*=\s*["']([^"']+)["']/i) || [])[1]?.toLowerCase();
-    const val = (tag.match(/\bcontent\s*=\s*["']([^"']+)["']/i) || [])[1];
-    if (key && val && wanted.includes(key) && !found[key]) found[key] = val;
-  }
-  for (const k of wanted) {
-    if (found[k]) {
-      const u = absolute(found[k], pageUrl);
-      if (u && /^https?:/i.test(u) && !JUNK_IMG.test(u) && !/logo|default[-_]?(og|share|image)|placeholder/i.test(u)) return u;
-    }
-  }
-  return null;
 }
