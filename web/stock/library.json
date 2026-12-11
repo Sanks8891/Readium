@@ -4346,7 +4346,7 @@
     "sm": "stock/politics/9983067-480.webp",
     "w": 1080,
     "h": 712,
-    "by": "M\u00f3ricz",
+    "by": "Móricz",
     "url": "https://pixabay.com/photos/hungarian-parliament-building-9983067/"
    },
    {
@@ -4836,7 +4836,7 @@
     "sm": "stock/tech_news/2160321-480.webp",
     "w": 1080,
     "h": 378,
-    "by": "Sch\u00e4ferle",
+    "by": "Schäferle",
     "url": "https://pixabay.com/photos/server-space-the-server-room-dark-2160321/"
    },
    {
@@ -6565,7 +6565,7 @@
     "sm": "stock/health/1584999-480.webp",
     "w": 1080,
     "h": 769,
-    "by": "JerzyG\u00f3recki",
+    "by": "JerzyGórecki",
     "url": "https://pixabay.com/photos/vegetables-water-droplets-fresh-1584999/"
    },
    {
@@ -13478,7 +13478,7 @@
     "sm": "stock/nature/10412381-480.webp",
     "w": 1080,
     "h": 720,
-    "by": "Ay\u015feg\u00fclAyt\u00f6ren",
+    "by": "AyşegülAytören",
     "url": "https://pixabay.com/photos/mountains-snow-capped-peak-nature-10412381/"
    },
    {
@@ -15135,7 +15135,7 @@
     "sm": "stock/aviation/7359232-480.webp",
     "w": 1080,
     "h": 656,
-    "by": "\u7a7f\u7740\u62d6\u978b\u4e00\u8def\u5c0f\u8dd1",
+    "by": "穿着拖鞋一路小跑",
     "url": "https://pixabay.com/photos/airplane-wait-apron-aviation-7359232/"
    },
    {
@@ -15378,7 +15378,7 @@
     "sm": "stock/aviation/6674689-480.webp",
     "w": 1080,
     "h": 720,
-    "by": "\u5b85-KEN",
+    "by": "宅-KEN",
     "url": "https://pixabay.com/photos/airplane-city-building-travel-6674689/"
    },
    {
@@ -20353,8 +20353,323 @@
     "h": 720,
     "by": "Konevi",
     "url": "https://pixabay.com/photos/faisal-mosque-mosque-mosqu%C3%A9e-2821020/"
+   },
+   {
+    "id": 4305430,
+    "src": "stock/cities_islamabad/4305430-1080.webp",
+    "sm": "stock/cities_islamabad/4305430-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "areeban360",
+    "url": "https://pixabay.com/photos/pakistan-mountains-sunset-nature-4305430/"
+   },
+   {
+    "id": 5407779,
+    "src": "stock/cities_islamabad/5407779-1080.webp",
+    "sm": "stock/cities_islamabad/5407779-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "shamsherniazi",
+    "url": "https://pixabay.com/photos/birds-religion-islam-5407779/"
+   },
+   {
+    "id": 10389998,
+    "src": "stock/cities_islamabad/10389998-1080.webp",
+    "sm": "stock/cities_islamabad/10389998-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/pakistan-mountains-sand-desert-10389998/"
+   },
+   {
+    "id": 961208,
+    "src": "stock/cities_islamabad/961208-1080.webp",
+    "sm": "stock/cities_islamabad/961208-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Samina_Kousar",
+    "url": "https://pixabay.com/photos/bridge-village-morning-khanpur-961208/"
+   },
+   {
+    "id": 1663543,
+    "src": "stock/cities_islamabad/1663543-1080.webp",
+    "sm": "stock/cities_islamabad/1663543-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Tubbn",
+    "url": "https://pixabay.com/photos/babusar-pass-babusar-top-1663543/"
+   },
+   {
+    "id": 4432476,
+    "src": "stock/cities_islamabad/4432476-1080.webp",
+    "sm": "stock/cities_islamabad/4432476-480.webp",
+    "w": 1080,
+    "h": 957,
+    "by": "ismanoor",
+    "url": "https://pixabay.com/photos/mosque-scenery-sunset-landscape-4432476/"
+   },
+   {
+    "id": 2363348,
+    "src": "stock/cities_islamabad/2363348-1080.webp",
+    "sm": "stock/cities_islamabad/2363348-480.webp",
+    "w": 1080,
+    "h": 698,
+    "by": "Abdullah_Shakoor",
+    "url": "https://pixabay.com/photos/tree-lake-pakistan-nature-2363348/"
+   },
+   {
+    "id": 10405734,
+    "src": "stock/cities_islamabad/10405734-1080.webp",
+    "sm": "stock/cities_islamabad/10405734-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountains-snow-landscape-10405734/"
+   },
+   {
+    "id": 10400631,
+    "src": "stock/cities_islamabad/10400631-1080.webp",
+    "sm": "stock/cities_islamabad/10400631-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountain-mountains-snow-nature-10400631/"
+   },
+   {
+    "id": 10410311,
+    "src": "stock/cities_islamabad/10410311-1080.webp",
+    "sm": "stock/cities_islamabad/10410311-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountains-nature-pakistan-glaciers-10410311/"
+   },
+   {
+    "id": 10402258,
+    "src": "stock/cities_islamabad/10402258-1080.webp",
+    "sm": "stock/cities_islamabad/10402258-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountain-river-valley-snow-cloud-10402258/"
+   },
+   {
+    "id": 10405736,
+    "src": "stock/cities_islamabad/10405736-1080.webp",
+    "sm": "stock/cities_islamabad/10405736-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountains-snow-nature-sky-clouds-10405736/"
+   },
+   {
+    "id": 6858626,
+    "src": "stock/cities_islamabad/6858626-1080.webp",
+    "sm": "stock/cities_islamabad/6858626-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "BuyMeACoffee",
+    "url": "https://pixabay.com/photos/park-sunset-twilight-nature-6858626/"
+   },
+   {
+    "id": 2409990,
+    "src": "stock/cities_islamabad/2409990-1080.webp",
+    "sm": "stock/cities_islamabad/2409990-480.webp",
+    "w": 1080,
+    "h": 608,
+    "by": "sherazuldinkhan",
+    "url": "https://pixabay.com/photos/pakistan-minar-e-pakistan-2409990/"
+   },
+   {
+    "id": 2363340,
+    "src": "stock/cities_islamabad/2363340-1080.webp",
+    "sm": "stock/cities_islamabad/2363340-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Abdullah_Shakoor",
+    "url": "https://pixabay.com/photos/tree-lake-pakistan-nature-2363340/"
+   },
+   {
+    "id": 10404256,
+    "src": "stock/cities_islamabad/10404256-1080.webp",
+    "sm": "stock/cities_islamabad/10404256-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountains-karakoram-snow-10404256/"
+   },
+   {
+    "id": 10394868,
+    "src": "stock/cities_islamabad/10394868-1080.webp",
+    "sm": "stock/cities_islamabad/10394868-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountain-snow-pakistan-10394868/"
+   },
+   {
+    "id": 2366663,
+    "src": "stock/cities_islamabad/2366663-1080.webp",
+    "sm": "stock/cities_islamabad/2366663-480.webp",
+    "w": 1080,
+    "h": 690,
+    "by": "Abdullah_Shakoor",
+    "url": "https://pixabay.com/photos/tree-lake-pakistan-nature-2366663/"
+   },
+   {
+    "id": 10400627,
+    "src": "stock/cities_islamabad/10400627-1080.webp",
+    "sm": "stock/cities_islamabad/10400627-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountains-village-nature-snow-10400627/"
+   },
+   {
+    "id": 10400630,
+    "src": "stock/cities_islamabad/10400630-1080.webp",
+    "sm": "stock/cities_islamabad/10400630-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountains-pakistan-landscape-snow-10400630/"
+   },
+   {
+    "id": 10405709,
+    "src": "stock/cities_islamabad/10405709-1080.webp",
+    "sm": "stock/cities_islamabad/10405709-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountains-river-bridge-snow-nature-10405709/"
+   },
+   {
+    "id": 10394875,
+    "src": "stock/cities_islamabad/10394875-1080.webp",
+    "sm": "stock/cities_islamabad/10394875-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/suspension-bridge-river-mountains-10394875/"
+   },
+   {
+    "id": 10394869,
+    "src": "stock/cities_islamabad/10394869-1080.webp",
+    "sm": "stock/cities_islamabad/10394869-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/pakistani-kyrgyz-shyok-river-10394869/"
+   },
+   {
+    "id": 999536,
+    "src": "stock/cities_islamabad/999536-1080.webp",
+    "sm": "stock/cities_islamabad/999536-480.webp",
+    "w": 1080,
+    "h": 810,
+    "by": "ziatee",
+    "url": "https://pixabay.com/photos/lake-snow-nature-landscape-sky-999536/"
+   },
+   {
+    "id": 10408454,
+    "src": "stock/cities_islamabad/10408454-1080.webp",
+    "sm": "stock/cities_islamabad/10408454-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/pakistan-gilgit-baltistan-shigar-10408454/"
+   },
+   {
+    "id": 10022821,
+    "src": "stock/cities_islamabad/10022821-1080.webp",
+    "sm": "stock/cities_islamabad/10022821-480.webp",
+    "w": 1080,
+    "h": 732,
+    "by": "SkyBlue_777",
+    "url": "https://pixabay.com/photos/mosque-architecture-islam-arabic-10022821/"
+   },
+   {
+    "id": 4191991,
+    "src": "stock/cities_islamabad/4191991-1080.webp",
+    "sm": "stock/cities_islamabad/4191991-480.webp",
+    "w": 1080,
+    "h": 790,
+    "by": "julhen1981",
+    "url": "https://pixabay.com/photos/landscape-architecture-building-4191991/"
+   },
+   {
+    "id": 10404306,
+    "src": "stock/cities_islamabad/10404306-1080.webp",
+    "sm": "stock/cities_islamabad/10404306-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/nature-carved-mountains-indus-10404306/"
+   },
+   {
+    "id": 6835469,
+    "src": "stock/cities_islamabad/6835469-1080.webp",
+    "sm": "stock/cities_islamabad/6835469-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Ben_Kerckx",
+    "url": "https://pixabay.com/photos/mosque-building-islam-religion-6835469/"
+   },
+   {
+    "id": 1908460,
+    "src": "stock/cities_islamabad/1908460-1080.webp",
+    "sm": "stock/cities_islamabad/1908460-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "12019",
+    "url": "https://pixabay.com/photos/pakistan-sunset-dusk-landscape-1908460/"
+   },
+   {
+    "id": 10410310,
+    "src": "stock/cities_islamabad/10410310-1080.webp",
+    "sm": "stock/cities_islamabad/10410310-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Makalu",
+    "url": "https://pixabay.com/photos/mountains-sky-river-glacier-10410310/"
+   },
+   {
+    "id": 178567,
+    "src": "stock/cities_islamabad/178567-1080.webp",
+    "sm": "stock/cities_islamabad/178567-480.webp",
+    "w": 1080,
+    "h": 607,
+    "by": "AllauddinYousafzai",
+    "url": "https://pixabay.com/photos/hill-valley-hillside-countryside-178567/"
+   },
+   {
+    "id": 4500910,
+    "src": "stock/cities_islamabad/4500910-1080.webp",
+    "sm": "stock/cities_islamabad/4500910-480.webp",
+    "w": 1080,
+    "h": 719,
+    "by": "A_Different_Perspective",
+    "url": "https://pixabay.com/photos/marrakech-marketplace-morocco-4500910/"
+   },
+   {
+    "id": 2366659,
+    "src": "stock/cities_islamabad/2366659-1080.webp",
+    "sm": "stock/cities_islamabad/2366659-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Abdullah_Shakoor",
+    "url": "https://pixabay.com/photos/tree-lake-pakistan-nature-2366659/"
+   },
+   {
+    "id": 4572094,
+    "src": "stock/cities_islamabad/4572094-1080.webp",
+    "sm": "stock/cities_islamabad/4572094-480.webp",
+    "w": 1080,
+    "h": 723,
+    "by": "laurentgraphiste",
+    "url": "https://pixabay.com/photos/mezquita-cordoba-andalusia-spain-4572094/"
    }
   ]
  },
- "updatedAt": "2026-12-11T05:54:39.402Z"
+ "updatedAt": "2026-12-11T06:01:16.668Z"
 }
