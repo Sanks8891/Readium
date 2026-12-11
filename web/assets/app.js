@@ -54,28 +54,35 @@
   const ext = (u) => `href="${esc(u)}" target="_blank" rel="noopener"`;
   const plural = (n, one, many) => `${n.toLocaleString('en-CA')} ${n === 1 ? one : many}`;
 
-  // A photo that falls back to a larger-guess original, then to a typeset cover.
+  // Photos are the publisher's own feed image, loaded from the publisher as an
+  // ordinary request. If one fails or the publisher blocks it, a typeset cover shows.
   window.rdImg = (img) => {
-    const fb = img.getAttribute('data-fb');
-    if (fb) { img.removeAttribute('data-fb'); img.src = fb; return; }
     img.closest('.ph')?.classList.add('ph-none');
     img.remove();
   };
   function photo(item, cls = '', label) {
     const color = item.color || CATS.get(item.cat)?.color || '#3a1840';
     const img = item.img
-      ? `<img src="${esc(item.img)}"${item.img0 ? ` data-fb="${esc(item.img0)}"` : ''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="rdImg(this)">`
+      ? `<img src="${esc(item.img)}" alt="" loading="lazy" decoding="async" onerror="rdImg(this)">`
       : '';
     return `<div class="ph ${item.img ? '' : 'ph-none'} ${cls}" style="--c:${esc(color)}"><span class="ph-src" aria-hidden="true">${esc(label || item.src)}</span>${img}</div>`;
   }
+  // The writer's name, unless the feed only repeats the publisher's name.
+  const byline = (item) => {
+    const by = (item.by || '').trim();
+    const src = (item.src || '').toLowerCase();
+    return by && !src.includes(by.toLowerCase()) ? by : '';
+  };
   function meta(item, withCat) {
     const c = CATS.get(item.cat);
-    return `<div class="meta">${withCat && c ? `<span class="cat" style="--c:${esc(c.color)}">${esc(c.name)}</span>` : ''}<span class="src">${esc(item.src)}</span><time datetime="${esc(item.d || '')}">${esc(ago(item.d))}</time>${item.stale ? '<span class="stale">From the last good copy</span>' : ''}</div>`;
+    const by = byline(item);
+    return `<div class="meta">${withCat && c ? `<span class="cat" style="--c:${esc(c.color)}">${esc(c.name)}</span>` : ''}<span class="src">${esc(item.src)}</span>${by ? `<span class="by">By ${esc(by)}</span>` : ''}<time datetime="${esc(item.d || '')}">${esc(ago(item.d))}</time>${item.stale ? '<span class="stale">From the last good copy</span>' : ''}</div>`;
   }
   function card(item, { withCat = false, summary = true, cls = '' } = {}) {
     return `<article class="card ${cls}"><a ${ext(item.u)}>${photo(item)}${meta(item, withCat)}<h3>${esc(item.t)}</h3>${summary && item.s ? `<p>${esc(item.s)}</p>` : ''}</a></article>`;
   }
   const firstWithPhoto = (list, minW = 0) => list.find((i) => i.img && (i.w || 0) >= minW) || list.find((i) => i.img);
+  const MIN_LEAD_W = 400; // the big lead slot prefers a feed photo at least this wide
 
   // ---------- navigation ----------
   function buildNav() {
@@ -162,7 +169,7 @@
             <span class="kicker">${esc(hc?.name || 'Top story')}</span>
             <h2>${esc(hero.t)}</h2>
             ${hero.s ? `<p>${esc(hero.s)}</p>` : ''}
-            <span class="cover-by">${esc(hero.src)}, ${esc(ago(hero.d).toLowerCase())}</span>
+            <span class="cover-by">${byline(hero) ? `By ${esc(byline(hero))}, ` : ''}${esc(hero.src)}, ${esc(ago(hero.d).toLowerCase())}</span>
           </a>
           <ul class="cover-lines">${lines.map(lineHtml).join('')}</ul>
         </div>
@@ -192,7 +199,7 @@
   // ---------- podcasts ----------
   const PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
   function podArt(p) {
-    return `<div class="ph ${p.art ? '' : 'ph-none'}" style="--c:${esc(CATS.get(p.cat)?.color || '#3a1840')};aspect-ratio:1;border-radius:6px"><span class="ph-src" aria-hidden="true">${esc(p.name)}</span>${p.art ? `<img src="${esc(p.art)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="rdImg(this)">` : ''}</div>`;
+    return `<div class="ph ${p.art ? '' : 'ph-none'}" style="--c:${esc(CATS.get(p.cat)?.color || '#3a1840')};aspect-ratio:1;border-radius:6px"><span class="ph-src" aria-hidden="true">${esc(p.name)}</span>${p.art ? `<img src="${esc(p.art)}" alt="" loading="lazy" onerror="rdImg(this)">` : ''}</div>`;
   }
   function podShelf(list, title, sub) {
     if (!list?.length) return '';
@@ -273,7 +280,7 @@
           body.innerHTML = `<div class="empty"><strong>Nothing here right now.</strong>These feeds didn't send stories in the latest edition. They are checked again every ${esc(DATA.site.refreshHours)} hours. <a href="#sources" style="border-bottom:2px solid var(--rouge)">See feed health</a></div>`;
           return;
         }
-        const lead = firstWithPhoto(shown) || shown[0];
+        const lead = firstWithPhoto(shown, MIN_LEAD_W) || shown[0];
         const rest = shown.filter((i) => i !== lead);
         body.innerHTML = `<div class="lead"><div class="lead-main">${card(lead, { cls: 'lead-main-card' })}</div>
           <div class="lead-side">${rest.slice(0, 2).map((i) => card(i, { summary: false })).join('')}</div></div>
