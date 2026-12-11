@@ -263,24 +263,32 @@
           ]
         },
         {
-          "slug": "casablanca",
-          "name": "Casablanca",
+          "slug": "dubai",
+          "name": "Dubai",
           "feeds": [
             {
-              "name": "Hespress English",
-              "url": "https://en.hespress.com/feed"
+              "name": "Gulf News",
+              "url": "https://gulfnews.com/feed"
             },
             {
-              "name": "North Africa Post",
-              "url": "https://northafricapost.com/feed"
+              "name": "Khaleej Times",
+              "url": "https://www.khaleejtimes.com/arc/outboundfeeds/rss/?outputType=xml"
             },
             {
-              "name": "The Guardian",
-              "url": "https://www.theguardian.com/world/morocco/rss"
+              "name": "The National",
+              "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/uae/?outputType=xml"
             },
             {
-              "name": "Ara Balears in English",
-              "url": "https://en.arabalears.cat/rss/category/tag/1138816/"
+              "name": "What's On",
+              "url": "https://whatson.ae/feed"
+            },
+            {
+              "name": "Gulf Today",
+              "url": "https://www.gulftoday.ae/rssFeed/0"
+            },
+            {
+              "name": "Dubai Chronicle",
+              "url": "https://dubaichronicle.com/feed"
             }
           ]
         },

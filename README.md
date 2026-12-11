@@ -30,7 +30,7 @@ flowchart LR
 - **Cover:** the home page is a fresh magazine cover each edition, with the lead story and three cover lines.
 - **The rack:** every section shown as a cover, with its newest photo.
 - **Section pages:** a lead story, a grid of the rest, sub-section tabs (for example Sports: Hockey, Soccer, Cricket) and filters by publisher.
-- **Cities:** Toronto, New York City, London, Paris, Delhi, Mumbai, Tokyo, Sydney, Rio de Janeiro, Casablanca and Islamabad, each with its own page.
+- **Cities:** Toronto, New York City, London, Paris, Delhi, Mumbai, Tokyo, Sydney, Rio de Janeiro, Dubai and Islamabad, each with its own page.
 - **Fast on phones:** the home page loads a small index; each section's stories load only when someone opens it.
 - **Podcasts:** 15 shows with a player that keeps playing while you browse. Audio streams from each show's own host, so Readium stores nothing.
 - **Search:** instant, in the browser, across every story and episode. Press `/` to open it.
