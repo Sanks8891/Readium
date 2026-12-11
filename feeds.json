@@ -271,16 +271,8 @@
               "url": "https://gulfnews.com/feed"
             },
             {
-              "name": "Khaleej Times",
-              "url": "https://www.khaleejtimes.com/arc/outboundfeeds/rss/?outputType=xml"
-            },
-            {
               "name": "The National",
               "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/uae/?outputType=xml"
-            },
-            {
-              "name": "What's On",
-              "url": "https://whatson.ae/feed"
             },
             {
               "name": "Gulf Today",
