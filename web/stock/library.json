@@ -20198,6 +20198,132 @@
     "h": 608,
     "by": "moraycf",
     "url": "https://pixabay.com/photos/casablanca-hassanll-morocco-4848218/"
+   },
+   {
+    "id": 2349647,
+    "src": "stock/cities_casablanca/2349647-1080.webp",
+    "sm": "stock/cities_casablanca/2349647-480.webp",
+    "w": 1080,
+    "h": 607,
+    "by": "Walkerssk",
+    "url": "https://pixabay.com/photos/morocco-city-historic-village-clay-2349647/"
+   },
+   {
+    "id": 9977957,
+    "src": "stock/cities_casablanca/9977957-1080.webp",
+    "sm": "stock/cities_casablanca/9977957-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Wolfgang_Hasselmann",
+    "url": "https://pixabay.com/photos/desert-nature-sand-landscape-9977957/"
+   },
+   {
+    "id": 3436700,
+    "src": "stock/cities_casablanca/3436700-1080.webp",
+    "sm": "stock/cities_casablanca/3436700-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "TuendeBede",
+    "url": "https://pixabay.com/photos/desert-sand-dunes-drought-3436700/"
+   },
+   {
+    "id": 4159961,
+    "src": "stock/cities_casablanca/4159961-1080.webp",
+    "sm": "stock/cities_casablanca/4159961-480.webp",
+    "w": 1080,
+    "h": 716,
+    "by": "bouassa",
+    "url": "https://pixabay.com/photos/ramadan-morocco-traditional-mosque-4159961/"
+   },
+   {
+    "id": 4030733,
+    "src": "stock/cities_casablanca/4030733-1080.webp",
+    "sm": "stock/cities_casablanca/4030733-480.webp",
+    "w": 1080,
+    "h": 721,
+    "by": "sosinda",
+    "url": "https://pixabay.com/photos/morocco-ait-benhaddou-kasbah-africa-4030733/"
+   },
+   {
+    "id": 6223778,
+    "src": "stock/cities_casablanca/6223778-1080.webp",
+    "sm": "stock/cities_casablanca/6223778-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Wolfgang_Hasselmann",
+    "url": "https://pixabay.com/photos/desert-sahara-dunes-sand-hot-6223778/"
+   },
+   {
+    "id": 1916882,
+    "src": "stock/cities_casablanca/1916882-1080.webp",
+    "sm": "stock/cities_casablanca/1916882-480.webp",
+    "w": 1080,
+    "h": 723,
+    "by": "Nasalune-FcK",
+    "url": "https://pixabay.com/photos/desert-sand-dunes-morocco-1916882/"
+   },
+   {
+    "id": 4134934,
+    "src": "stock/cities_casablanca/4134934-1080.webp",
+    "sm": "stock/cities_casablanca/4134934-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Wolfgang_Hasselmann",
+    "url": "https://pixabay.com/photos/camels-sand-dunes-desert-sahara-4134934/"
+   },
+   {
+    "id": 484481,
+    "src": "stock/cities_casablanca/484481-1080.webp",
+    "sm": "stock/cities_casablanca/484481-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "kkortmulder",
+    "url": "https://pixabay.com/photos/morocco-quranic-school-swimming-pool-484481/"
+   },
+   {
+    "id": 123978,
+    "src": "stock/cities_casablanca/123978-1080.webp",
+    "sm": "stock/cities_casablanca/123978-480.webp",
+    "w": 1080,
+    "h": 718,
+    "by": "makunin",
+    "url": "https://pixabay.com/photos/desert-sand-rally-dunes-landscape-123978/"
+   },
+   {
+    "id": 4179080,
+    "src": "stock/cities_casablanca/4179080-1080.webp",
+    "sm": "stock/cities_casablanca/4179080-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Wolfgang_Hasselmann",
+    "url": "https://pixabay.com/photos/sandstorm-desert-sand-landscape-4179080/"
+   },
+   {
+    "id": 6262547,
+    "src": "stock/cities_casablanca/6262547-1080.webp",
+    "sm": "stock/cities_casablanca/6262547-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "Wolfgang_Hasselmann",
+    "url": "https://pixabay.com/photos/desert-sand-travel-dune-sand-dune-6262547/"
+   },
+   {
+    "id": 7840321,
+    "src": "stock/cities_casablanca/7840321-1080.webp",
+    "sm": "stock/cities_casablanca/7840321-480.webp",
+    "w": 1080,
+    "h": 717,
+    "by": "Anissbnh",
+    "url": "https://pixabay.com/photos/monkeys-primates-animals-wildlife-7840321/"
+   },
+   {
+    "id": 3757166,
+    "src": "stock/cities_casablanca/3757166-1080.webp",
+    "sm": "stock/cities_casablanca/3757166-480.webp",
+    "w": 1080,
+    "h": 720,
+    "by": "2427999",
+    "url": "https://pixabay.com/photos/morocco-essaouira-fish-food-market-3757166/"
    }
   ],
   "cities/islamabad": [
@@ -20464,5 +20590,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-11T06:05:02.488Z"
+ "updatedAt": "2026-12-11T06:09:24.580Z"
 }
