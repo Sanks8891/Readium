@@ -275,10 +275,6 @@
               "url": "https://northafricapost.com/feed"
             },
             {
-              "name": "AllAfrica",
-              "url": "https://allafrica.com/tools/headlines/rdf/morocco/headlines.rdf"
-            },
-            {
               "name": "The Guardian",
               "url": "https://www.theguardian.com/world/morocco/rss"
             },
@@ -303,10 +299,6 @@
             {
               "name": "The Express Tribune",
               "url": "https://tribune.com.pk/feed/pakistan"
-            },
-            {
-              "name": "Pakistan Today",
-              "url": "https://www.pakistantoday.com.pk/feed/"
             }
           ]
         }
