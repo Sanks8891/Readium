@@ -1,5 +1,6 @@
 // Builds the Readium site: reads every feed in feeds.json, cleans the stories,
-// finds a photo for each one and writes _site/ ready for GitHub Pages.
+// keeps the photo and writer's name each publisher put in its feed, and writes
+// _site/ ready for GitHub Pages. It never visits article pages.
 //
 //   node scripts/build.mjs                 live run (used by GitHub Actions)
 //   node scripts/build.mjs --fixtures dir  offline run from saved .xml files
@@ -7,7 +8,8 @@ import { readFile, writeFile, mkdir, cp, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseFeed, findShareImage } from './lib/parse.mjs';
+import { parseFeed } from './lib/parse.mjs';
+import { assignStock, clearStock, pickBig, addFallbacks, tilePhoto } from './lib/stock.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, '_site');
@@ -79,9 +81,9 @@ async function loadFeed(url) {
   return readFile(file, 'utf8');
 }
 
-// The site that is live right now. Used to keep photos already found and to
-// carry stories from feeds that fail this run. Reads the split format, or the
-// older single-file format from before sections were split.
+// The site that is live right now. Used to carry stories from feeds that fail
+// this run. Reads the split format, or the older single-file format from
+// before sections were split.
 async function loadPrevious() {
   if (!PREV_BASE || FIXTURES) return null;
   const json = async (path) => JSON.parse(await get(`${PREV_BASE}/${path}`, { accept: 'application/json', timeout: 15000 }));
@@ -93,7 +95,7 @@ async function loadPrevious() {
     let podcasts = [];
     try { podcasts = (await json('data/podcasts.json')).podcasts || []; } catch { /* none yet */ }
     console.log(`Loaded previous edition from ${index.generatedAt}`);
-    return { items: parts.flat(), podcasts };
+    return { items: parts.flat(), podcasts, feedPhotosOnly: index.photos === 'feed' };
   } catch {
     try {
       const data = await json('data/latest.json');
@@ -108,7 +110,13 @@ async function loadPrevious() {
 
 const started = Date.now();
 const previous = await loadPrevious();
-const prevByLink = new Map((previous?.items || []).map((i) => [i.u, i]));
+// Editions built before the feed-photos-only rule could hold photos taken from
+// article pages or enlarged copies. Never carry those forward.
+for (const i of previous?.items || []) {
+  delete i.img0;
+  clearStock(i); // stock photos are handed out afresh every edition
+  if (!previous.feedPhotosOnly) { delete i.img; delete i.w; }
+}
 const prevByFeed = new Map();
 for (const i of previous?.items || []) {
   if (!prevByFeed.has(i.f)) prevByFeed.set(i.f, []);
@@ -135,8 +143,8 @@ await pool(jobs, 10, async (job, order) => {
     for (const s of fresh) {
       items.push({
         o: order, id: hash(s.link), f: job.id, cat: job.cat, sub: job.sub, src: job.name,
-        t: s.title, u: s.link, d: s.date, s: s.summary,
-        img: s.image, img0: s.imageFallback, w: s.imageWidth,
+        t: s.title, u: s.link, d: s.date, s: s.summary, by: s.author, nb: job.bigPhotos === false ? 1 : 0,
+        img: s.image, w: s.imageWidth,
       });
     }
     health.push({ id: job.id, name: job.name, cat: job.cat, sub: job.sub, url: job.url, ok: true, n: fresh.length, ms: Date.now() - t0 });
@@ -144,7 +152,7 @@ await pool(jobs, 10, async (job, order) => {
     const fortnight = Date.now() - 14 * 864e5;
     const carried = (prevByFeed.get(job.id) || [])
       .filter((i) => !i.d || Date.parse(i.d) > fortnight)
-      .map((i) => ({ ...i, o: order, cat: job.cat, sub: job.sub, stale: true }));
+      .map((i) => ({ ...i, o: order, cat: job.cat, sub: job.sub, nb: job.bigPhotos === false ? 1 : 0, stale: true }));
     items.push(...carried);
     health.push({ id: job.id, name: job.name, cat: job.cat, sub: job.sub, url: job.url, ok: false, n: carried.length, error: String(e.message || e).slice(0, 120), ms: Date.now() - t0 });
   }
@@ -154,21 +162,10 @@ await pool(jobs, 10, async (job, order) => {
 items.sort((a, b) => a.o - b.o);
 items = items.filter((i) => (seen.has(i.u) ? false : seen.add(i.u)));
 
-// ---------- 2. find photos for stories whose feed had none ----------
-let reused = 0; let fetched = 0;
-for (const i of items) {
-  if (!i.img && prevByLink.get(i.u)?.img) { i.img = prevByLink.get(i.u).img; i.w = prevByLink.get(i.u).w; reused++; }
-}
-const needPhoto = items.filter((i) => !i.img && !FIXTURES);
-await pool(needPhoto, 12, async (i) => {
-  try {
-    const html = await get(i.u, { timeout: 12000, accept: 'text/html,application/xhtml+xml', maxBytes: 3e6 });
-    const img = findShareImage(html.slice(0, 400000), i.u);
-    if (img) { i.img = img; i.w = 1200; fetched++; }
-  } catch { /* some sites refuse bots; the page draws a cover instead */ }
-});
+// Stories whose feed had no photo get a typeset cover in the browser. Nothing
+// is fetched from article pages.
 
-// ---------- 3. podcasts ----------
+// ---------- 2. podcasts ----------
 const podcasts = [];
 await pool(config.podcasts, 6, async (p) => {
   const id = feedId(p.url);
@@ -190,8 +187,16 @@ await pool(config.podcasts, 6, async (p) => {
 });
 podcasts.sort((a, b) => (b.eps[0]?.d || '').localeCompare(a.eps[0]?.d || ''));
 
-// ---------- 4. write the edition ----------
+// ---------- 3. stock photos for stories without a usable feed photo ----------
+// The library lives in web/stock/ and is filled from Pixabay by scripts/stock.mjs.
 items.sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+let library = null;
+try { library = JSON.parse(await readFile(join(ROOT, 'web', 'stock', 'library.json'), 'utf8')); } catch { /* no library yet */ }
+const TODAY = Math.floor(Date.now() / 864e5);
+const stocked = assignStock(items, library, TODAY);
+addFallbacks(items, library);
+
+// ---------- 4. write the edition ----------
 const order = new Map(config.categories.map((c, i) => [c.slug, i]));
 health.sort((a, b) => (order.get(a.cat) ?? 99) - (order.get(b.cat) ?? 99) || (a.sub || '').localeCompare(b.sub || '') || a.name.localeCompare(b.name));
 
@@ -202,14 +207,22 @@ for (const i of out) byCat.get(i.cat)?.push(i);
 
 const DAY = Date.now() - 864e5;
 const fresh = (list) => list.filter((i) => i.d && Date.parse(i.d) > DAY).length;
-const coverOf = (list) => list.find((i) => i.img && (i.w || 0) >= 600) || list.find((i) => i.img) || list[0] || null;
-const brief = (i) => i && clean({ id: i.id, cat: i.cat, sub: i.sub, src: i.src, t: i.t, u: i.u, d: i.d, s: i.s, img: i.img, img0: i.img0, w: i.w, stale: i.stale });
+// Big spots (the home cover) go to a wide real photo first.
+const coverOf = (list) => pickBig(list);
+const brief = (i) => i && clean({ id: i.id, cat: i.cat, sub: i.sub, src: i.src, by: i.by, t: i.t, u: i.u, d: i.d, s: i.s, img: i.img, sm: i.sm, w: i.w, st: i.st, cr: i.cr, cu: i.cu, fb: i.fb, nb: i.nb, stale: i.stale });
+// A tile in the rack shows its section's own stock photo, so the rack always
+// looks consistent; the line under it is still the section's newest story.
+const tileOf = (list, key) => {
+  const p = tilePhoto(library, key, TODAY);
+  if (!p || !list[0]) return brief(coverOf(list));
+  return brief({ ...list[0], img: p.src, sm: p.sm, w: p.w, st: 1, cr: p.by, cu: p.url, fb: null });
+};
 
 // The home page is put together here, so a visitor downloads one small file first.
 const COVER_CATS = new Set(['world', 'canada', 'cities', 'business', 'politics', 'tech', 'science', 'space', 'fashion', 'sports', 'film', 'music', 'travel', 'nature', 'arts', 'food']);
 const withPhoto = out.filter((i) => i.img);
 const recent = withPhoto.filter((i) => COVER_CATS.has(i.cat) && i.d && Date.parse(i.d) > DAY);
-const hero = recent.find((i) => (i.w || 0) >= 900) || recent[0] || withPhoto[0] || out[0];
+const hero = recent.find((i) => !i.st && i.w >= 900) || (recent.length ? pickBig(recent) : null) || withPhoto[0] || out[0];
 const used = new Set([hero?.id]);
 const usedCats = new Set([hero?.cat]);
 const lines = [];
@@ -231,6 +244,7 @@ const stats = {
   working: health.filter((h) => h.ok).length,
   stories: out.length,
   withPhotos: out.filter((i) => i.img).length,
+  withStock: stocked,
   sections: config.categories.length,
   subsections: config.categories.reduce((n, c) => n + (c.subs?.length || 0), 0),
   buildSeconds: Math.round((Date.now() - started) / 1000),
@@ -238,16 +252,18 @@ const stats = {
 const index = {
   site: config.site,
   generatedAt,
+  photos: 'feed', // every news photo came from the publisher's own feed; the rest are marked stock (st)
   stats,
   categories: config.categories.map((c) => {
     const list = byCat.get(c.slug);
     return {
       slug: c.slug, name: c.name, color: c.color, blurb: c.blurb,
-      count: list.length, fresh: fresh(list), cover: brief(coverOf(list)),
+      count: list.length, fresh: fresh(list),
+      cover: tileOf(list, c.subs?.length ? `${c.slug}/${list[0]?.sub || c.subs[0].slug}` : c.slug),
       sources: (c.feeds?.length || 0) + (c.subs || []).reduce((n, sb) => n + sb.feeds.length, 0),
       subs: (c.subs || []).map((sb) => {
         const sl = list.filter((i) => i.sub === sb.slug);
-        return { slug: sb.slug, name: sb.name, count: sl.length, fresh: fresh(sl), cover: brief(coverOf(sl)) };
+        return { slug: sb.slug, name: sb.name, count: sl.length, fresh: fresh(sl), cover: tileOf(sl, `${c.slug}/${sb.slug}`) };
       }),
     };
   }),
@@ -276,7 +292,7 @@ const edition = { stats };
 
 const bad = health.filter((h) => !h.ok);
 console.log(`Feeds working: ${edition.stats.working}/${edition.stats.feeds}`);
-console.log(`Stories: ${out.length} (${edition.stats.withPhotos} with photos; ${fetched} photos found on article pages, ${reused} reused)`);
+console.log(`Stories: ${out.length} (${edition.stats.withPhotos - stocked} with a feed photo, ${stocked} with a stock photo, ${out.length - edition.stats.withPhotos} with none, ${out.filter((i) => i.by).length} with a writer's name)`);
 console.log(`Podcasts: ${podcasts.length}`);
 if (bad.length) {
   console.log('\nFeeds that failed this run (older stories kept where possible):');

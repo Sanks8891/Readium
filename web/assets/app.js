@@ -54,28 +54,75 @@
   const ext = (u) => `href="${esc(u)}" target="_blank" rel="noopener"`;
   const plural = (n, one, many) => `${n.toLocaleString('en-CA')} ${n === 1 ? one : many}`;
 
-  // A photo that falls back to a larger-guess original, then to a typeset cover.
+  // Photos are the publisher's own feed image, loaded from the publisher as an
+  // ordinary request. If one fails or the publisher blocks it, a typeset cover shows.
+  // A photo that won't load (the publisher blocked or lost it) is swapped for
+  // the section's stock photo; if there is none, the typeset cover shows.
   window.rdImg = (img) => {
+    const box = img.closest('.ph');
     const fb = img.getAttribute('data-fb');
-    if (fb) { img.removeAttribute('data-fb'); img.src = fb; return; }
-    img.closest('.ph')?.classList.add('ph-none');
+    if (fb) {
+      img.removeAttribute('data-fb');
+      img.removeAttribute('onload');
+      box?.classList.remove('ph-fit');
+      img.src = fb;
+      if (box && !box.querySelector('.ph-stock')) box.insertAdjacentHTML('beforeend', '<span class="ph-stock">Stock photo</span>');
+      return;
+    }
+    box?.classList.add('ph-none');
+    box?.querySelector('.ph-stock')?.remove();
     img.remove();
+  };
+  // A feed photo of an odd shape (a banner, a wide screenshot, a tall portrait),
+  // or one much smaller than a large frame, is shown whole on a blurred copy of
+  // itself. Ordinary photos fill their frame as usual.
+  window.rdFit = (img) => {
+    const box = img.parentElement;
+    if (!box || !img.naturalWidth || !box.clientWidth) return;
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const odd = ratio > 2.2 || ratio < 0.72;
+    const small = box.clientWidth > 160 && img.naturalWidth < box.clientWidth * 0.6;
+    if (odd || small) {
+      box.style.setProperty('--bg', `url(${JSON.stringify(img.currentSrc || img.src)})`);
+      box.classList.add('ph-fit');
+    }
   };
   function photo(item, cls = '', label) {
     const color = item.color || CATS.get(item.cat)?.color || '#3a1840';
-    const img = item.img
-      ? `<img src="${esc(item.img)}"${item.img0 ? ` data-fb="${esc(item.img0)}"` : ''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="rdImg(this)">`
-      : '';
+    let img = '';
+    if (item.img && item.st) {
+      // Stock photos are Readium's own copies, in two sizes.
+      img = `<img src="${esc(item.img)}"${item.sm ? ` srcset="${esc(item.sm)} 480w, ${esc(item.img)} 1080w" sizes="(max-width: 700px) 60vw, 50vw"` : ''} alt="" loading="lazy" decoding="async" onerror="rdImg(this)"><span class="ph-stock" title="${esc(item.cr ? `Photo by ${item.cr} on Pixabay` : 'Pixabay')}">Stock photo</span>`;
+    } else if (item.img) {
+      img = `<img src="${esc(item.img)}"${item.fb ? ` data-fb="${esc(item.fb)}"` : ''} alt="" loading="lazy" decoding="async" onload="rdFit(this)" onerror="rdImg(this)">`;
+    }
     return `<div class="ph ${item.img ? '' : 'ph-none'} ${cls}" style="--c:${esc(color)}"><span class="ph-src" aria-hidden="true">${esc(label || item.src)}</span>${img}</div>`;
   }
+  // The writer's name, unless the feed only repeats the publisher's name.
+  const byline = (item) => {
+    const by = (item.by || '').trim();
+    const src = (item.src || '').toLowerCase();
+    return by && !src.includes(by.toLowerCase()) ? by : '';
+  };
   function meta(item, withCat) {
     const c = CATS.get(item.cat);
-    return `<div class="meta">${withCat && c ? `<span class="cat" style="--c:${esc(c.color)}">${esc(c.name)}</span>` : ''}<span class="src">${esc(item.src)}</span><time datetime="${esc(item.d || '')}">${esc(ago(item.d))}</time>${item.stale ? '<span class="stale">From the last good copy</span>' : ''}</div>`;
+    const by = byline(item);
+    return `<div class="meta">${withCat && c ? `<span class="cat" style="--c:${esc(c.color)}">${esc(c.name)}</span>` : ''}<span class="src">${esc(item.src)}</span>${by ? `<span class="by">By ${esc(by)}</span>` : ''}<time datetime="${esc(item.d || '')}">${esc(ago(item.d))}</time>${item.stale ? '<span class="stale">From the last good copy</span>' : ''}</div>`;
   }
   function card(item, { withCat = false, summary = true, cls = '' } = {}) {
+    // A story with no photo at all is set as a text card in its section's colour.
+    if (!item.img) {
+      const color = CATS.get(item.cat)?.color || '#3a1840';
+      return `<article class="card card-text ${cls}" style="--c:${esc(color)}"><a ${ext(item.u)}>${meta(item, withCat)}<h3>${esc(item.t)}</h3>${item.s ? `<p>${esc(item.s)}</p>` : ''}</a></article>`;
+    }
     return `<article class="card ${cls}"><a ${ext(item.u)}>${photo(item)}${meta(item, withCat)}<h3>${esc(item.t)}</h3>${summary && item.s ? `<p>${esc(item.s)}</p>` : ''}</a></article>`;
   }
-  const firstWithPhoto = (list, minW = 0) => list.find((i) => i.img && (i.w || 0) >= minW) || list.find((i) => i.img);
+  // The big lead slot: a wide real photo, then a real photo of unknown size,
+  // then a stock photo, then any story. Stories marked nb come from feeds whose
+  // photos are mostly screenshots, so they never lead with their own photo.
+  const pickLead = (list) => list.find((i) => i.img && !i.st && !i.nb && i.w >= 600)
+    || list.find((i) => i.img && !i.st && !i.nb && !i.w)
+    || list.find((i) => i.img) || list[0];
 
   // ---------- navigation ----------
   function buildNav() {
@@ -162,7 +209,7 @@
             <span class="kicker">${esc(hc?.name || 'Top story')}</span>
             <h2>${esc(hero.t)}</h2>
             ${hero.s ? `<p>${esc(hero.s)}</p>` : ''}
-            <span class="cover-by">${esc(hero.src)}, ${esc(ago(hero.d).toLowerCase())}</span>
+            <span class="cover-by">${byline(hero) ? `By ${esc(byline(hero))}, ` : ''}${esc(hero.src)}, ${esc(ago(hero.d).toLowerCase())}</span>
           </a>
           <ul class="cover-lines">${lines.map(lineHtml).join('')}</ul>
         </div>
@@ -192,7 +239,7 @@
   // ---------- podcasts ----------
   const PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
   function podArt(p) {
-    return `<div class="ph ${p.art ? '' : 'ph-none'}" style="--c:${esc(CATS.get(p.cat)?.color || '#3a1840')};aspect-ratio:1;border-radius:6px"><span class="ph-src" aria-hidden="true">${esc(p.name)}</span>${p.art ? `<img src="${esc(p.art)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="rdImg(this)">` : ''}</div>`;
+    return `<div class="ph ${p.art ? '' : 'ph-none'}" style="--c:${esc(CATS.get(p.cat)?.color || '#3a1840')};aspect-ratio:1;border-radius:6px"><span class="ph-src" aria-hidden="true">${esc(p.name)}</span>${p.art ? `<img src="${esc(p.art)}" alt="" loading="lazy" onerror="rdImg(this)">` : ''}</div>`;
   }
   function podShelf(list, title, sub) {
     if (!list?.length) return '';
@@ -273,7 +320,7 @@
           body.innerHTML = `<div class="empty"><strong>Nothing here right now.</strong>These feeds didn't send stories in the latest edition. They are checked again every ${esc(DATA.site.refreshHours)} hours. <a href="#sources" style="border-bottom:2px solid var(--rouge)">See feed health</a></div>`;
           return;
         }
-        const lead = firstWithPhoto(shown) || shown[0];
+        const lead = pickLead(shown);
         const rest = shown.filter((i) => i !== lead);
         body.innerHTML = `<div class="lead"><div class="lead-main">${card(lead, { cls: 'lead-main-card' })}</div>
           <div class="lead-side">${rest.slice(0, 2).map((i) => card(i, { summary: false })).join('')}</div></div>

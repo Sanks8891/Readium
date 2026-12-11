@@ -1136,7 +1136,8 @@
         },
         {
           "name": "One Mile at a Time",
-          "url": "https://onemileatatime.com/feed/"
+          "url": "https://onemileatatime.com/feed/",
+          "bigPhotos": false
         }
       ]
     },
